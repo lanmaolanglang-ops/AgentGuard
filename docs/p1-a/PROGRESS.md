@@ -2,6 +2,21 @@
 
 AgentGuard V2.0 · 2026-11-06
 
+## I06-S 阶段状态（2026-11-07）
+
+| 阶段 | 状态 |
+|---|---|
+| S0 设计审批 | APPROVED |
+| S1 实施 | COMPLETED |
+| S1 远程 Windows CI | PASS |
+| S1 最终验收 | ACCEPTED |
+| S1 最终代码 SHA | LOCKED · `39f4da80aeb6dcd99df309855ab7a9ebd562f002` |
+| S2 | BLOCKED，等待负责人独立批准 |
+
+S1 验收覆盖合成授权账本、事务一致性、受控恢复及其验证证据。七款 Agent 均为 L0，五项能力标志均为 `false`。 [S1 正式验收与证据索引](i06-s/I06-S-S1-FINAL-ACCEPTANCE.md) · [远程 Windows CI](https://github.com/lanmaolanglang-ops/AgentGuard/actions/runs/42350924634)
+
+## P1-A 第一批历史记录（2026-11-06）
+
 | 节点 | 状态 | 交付与证据 |
 |---|---|---|
 | I01 | PASS | [验收](I01-ACCEPTANCE.md)、[设计哈希](evidence/I01/design-baseline.json)、[身份清单](evidence/I01/agent-inventory.json)、[环境](evidence/I01/environment.json) |

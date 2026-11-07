@@ -1,6 +1,6 @@
 # I06-S S1 实现与核验入口
 
-本候选实现 [负责人批准的 S1](I06-S-S0-OWNER-APPROVAL.md)。S0 的接口、时序、迁移和故障矩阵保留为审批时的设计记录。四个验收 SHA 以及 42 份冻结设计文件由验证入口核对。
+S1 实施为 **COMPLETED**，正式验收为 **ACCEPTED**。最终代码 SHA `39f4da80aeb6dcd99df309855ab7a9ebd562f002` 已通过远程 Windows CI 并锁定。S0 的接口、时序、迁移和故障矩阵保留为审批时的设计记录。 [S0 负责人审批](I06-S-S0-OWNER-APPROVAL.md) · [S1 正式验收与证据索引](I06-S-S1-FINAL-ACCEPTANCE.md)
 
 | 实际变更 | 路径与行为 |
 |---|---|
@@ -24,6 +24,6 @@ python -B tools/verify_i06_s.py --baseline-worktree D:\AgentGuard-I06-D
 
 省略 `--baseline-worktree` 时，脚本从验收 SHA 建立独立临时工作树。脚本在 I06-D 验收 SHA 运行原验收脚本，再对候选运行原有测试、C2、第一批测试、冻结设计校验、F01–F24、Schema 对照，以及用验收版 G0 代码编译的 v3/v4 回退探针。证据 ZIP 与外部 SHA-256 文件写入 `.work/i06-s/verified`，包内另含逐文件 `SHA256SUMS`。
 
-`.github/workflows/p1-a-i06-s.yml` 在 Windows 2022 使用同一入口。远程工作流结论以该候选 SHA 对应的 GitHub Actions 结果为准。发布候选遵循负责人审查后的推送门禁。
+`.github/workflows/p1-a-i06-s.yml` 在 Windows 2022 使用同一入口。最终代码 SHA 对应的远程运行 `42350924634` 为 **PASS**。S2 为 **BLOCKED**，等待负责人独立批准。 [远程运行](https://github.com/lanmaolanglang-ops/AgentGuard/actions/runs/42350924634)
 
 S1 的证据范围限于合成 fixture、数据级一次性和受控恢复。审计仅核验当前 activation 的 MAC，历史段核验结构和链接元数据。测试 Marker 不覆盖同主体同时回滚数据库与 Marker。真实 Agent、真实 Peer／休眠／跨进程时钟、真实文件读取、真实 Broker／Worker、副作用单次性、生产密钥、生产恢复、物理掉电及 Windows 系统隔离均超出该证据范围。F25–F28 留在后续阶段。

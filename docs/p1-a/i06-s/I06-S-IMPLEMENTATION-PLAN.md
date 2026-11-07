@@ -1,6 +1,8 @@
 # I06-S 实施计划与待批准接口
 
-**S0 设计尚未冻结。** 以下为负责人可复核的解阻方案，具体接口和迁移未实施。[依赖与偏差证据](I06-S-DEPENDENCY-REPORT.md)
+S0 设计审批为 **APPROVED**。S1 实施为 **COMPLETED**，远程 Windows CI 为 **PASS**，正式验收为 **ACCEPTED**，最终代码 SHA 为 **LOCKED**。S2 为 **BLOCKED**，等待负责人独立批准。 [S0 负责人审批](I06-S-S0-OWNER-APPROVAL.md) · [S1 正式验收与代码锁定](I06-S-S1-FINAL-ACCEPTANCE.md)
+
+以下保留 S0 审批前的提案。当时的状态为「S0 设计尚未冻结」，具体接口和迁移尚未实施。依赖核验、架构预检、接口 ADR、迁移设计、时序与故障矩阵中的待审或未验证描述均属于当时的设计快照。S1 实际交付和实测结论以正式验收记录为准。 [依赖与偏差证据](I06-S-DEPENDENCY-REPORT.md)
 
 ## 最小接口提案
 
@@ -22,7 +24,7 @@
 
 ## 原 AT 条目映射
 
-以下为计划映射，当前 I06-S 结果均为 **NOT VERIFIED**。已验收阶段各自的测试证据仍独立有效。[冻结验收计划](../../p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md)
+以下为 S0 的计划映射，记录编制时结果为 **NOT VERIFIED**。S1 的 F01–F24 现已通过。跨阶段的完整 AT 项与 F25–F28 仍需后续证据。 [冻结验收计划](../../p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md) · [S1 实测结果](I06-S-S1-FINAL-ACCEPTANCE.md)
 
 | 条目 | 合成检查和证据边界 |
 |---|---|
