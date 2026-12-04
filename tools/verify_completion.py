@@ -314,7 +314,7 @@ def main():
         log = (out / "first-batch/rust-tests.log").read_text(encoding="utf-8")
         summary["historical_regressions"] = historical_tests(log)
         links = list((ROOT / "target/debug/build").glob("libsqlite3-sys-*/output"))
-        require(links and all("cargo:rustc-link-lib=static=sqlite3" in p.read_text() for p in links), "SQLite static link evidence missing")
+        require(links and all("cargo:rustc-link-lib=static=sqlite3" in p.read_text(encoding="utf-8") for p in links), "SQLite static link evidence missing")
         summary["sqlite_static_link_outputs"] = [{"path": str(p.relative_to(ROOT)), "sha256": sha(p)} for p in links]
         gate("sqlite-crate-directory-entry", ["cargo", "test", "--locked", "--offline", "-p",
              "agentguard-synthetic-ledger", "--lib", "tests::sqlite_build_omits_extension_loading_and_enforces_writer_pragmas",
@@ -391,7 +391,7 @@ def main():
             historical_env = {k: v for k, v in environment.items() if k not in ("GITHUB_SHA", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "AG_S1_OBSERVATIONS")}
             gate("original-s1-d-g0-wrappers", [sys.executable, "-B", "tools/verify_i06_s.py", "--baseline-worktree", str(baseline)], cwd=historical, timeout=3600, process_env=historical_env)
             results = sorted((historical / ".work/i06-s/verified").glob("s1-*/summary.json"), key=lambda p: p.stat().st_mtime)
-            require(results and json.loads(results[-1].read_text())["result"] == "PASS", "historical S1 wrapper failed")
+            require(results and json.loads(results[-1].read_text(encoding="utf-8"))["result"] == "PASS", "historical S1 wrapper failed")
             archive = results[-1].parent.with_suffix(".zip")
             shutil.copyfile(archive, out / "historical-wrappers.zip")
             summary["historical_wrappers"] = {"result": "PASS", "sha256": sha(archive)}
