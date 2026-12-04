@@ -1,0 +1,4 @@
+# Required for every workspace entry point, including `cargo ... --manifest-path`.
+# The runtime ledger checks also reject binaries without these compile options.
+[env]
+LIBSQLITE3_FLAGS = { value = "-USQLITE_ENABLE_LOAD_EXTENSION -DSQLITE_OMIT_LOAD_EXTENSION", force = true }

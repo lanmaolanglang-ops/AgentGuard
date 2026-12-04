@@ -1,0 +1,30 @@
+{
+  "scope": "Historical synthetic evidence, preserved byte for byte",
+  "archives": [
+    {
+      "path": "evidence/historical/audit-2026-12-04.zip",
+      "sha256": "f04f494daaf353b55cd4e9f129e42b154b6f12238c9aa50c20519947f5538bde",
+      "bytes": 176208,
+      "entries": 138,
+      "inner_sha256_entries_verified": 0
+    },
+    {
+      "path": "evidence/historical/s1/s1-39f4da80aeb6-f6c25bfa.zip",
+      "sha256": "bc69a85c0f931cfe1aeb2e2e8ef99b41ada5181dd9909b9e75fae18fc49110f2",
+      "bytes": 1791204,
+      "entries": 249,
+      "inner_sha256_entries_verified": 248
+    },
+    {
+      "path": "evidence/historical/reverified-2026-12-04/s1-39f4da80aeb6-6b851d92.zip",
+      "sha256": "a5a696ff14bb9d5aa93736707d1d19b9b552191a91b2d19fce8cb3f7441a2f44",
+      "bytes": 1790710,
+      "entries": 248,
+      "inner_sha256_entries_verified": 247,
+      "purpose": "Full original S1-D-G0-C2-first-batch wrappers rerun on original accepted commits, 2026-12-04"
+    }
+  ],
+  "audit_files": 138,
+  "audit_source": "D:\\AgentGuard\\docs\\audits\\2026-12-04",
+  "restored_byte_differences": []
+}

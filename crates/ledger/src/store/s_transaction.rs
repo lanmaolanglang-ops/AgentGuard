@@ -24,6 +24,24 @@ impl Runtime {
         rejected: &HashSet<Id>,
         request: SRequest,
     ) -> Result<SOutcome> {
+        if preparations::is_early_command(db, &request.command)? {
+            return preparations::execute(self, db, epoch, rejected, request);
+        }
+        let attesting_grant = match &request.command {
+            SCommand::AttestPreparation { candidate } => Some(id(candidate.input().grant)),
+            _ => None,
+        };
+        if let SCommand::RecordResult { result } = request.command {
+            return results::execute(
+                self,
+                db,
+                epoch,
+                rejected,
+                request.request,
+                request.activation,
+                result,
+            );
+        }
         self.reap_abandoned_slots();
         self.check_marker()?;
         if request.request.0 == [0; 16] || request.activation != self.activation.core {
@@ -31,6 +49,11 @@ impl Runtime {
         }
         let fingerprint = request_fingerprint(&request)?;
         let tx = db.transaction_with_behavior(TransactionBehavior::Immediate)?;
+        if results::has_request(&tx, request.request)?
+            || preparations::has_request(&tx, request.request)?
+        {
+            return Err(Error::Conflict);
+        }
         if db::find_receipt(&tx, request.request)?.is_some() {
             return Err(Error::Conflict);
         }
@@ -80,6 +103,9 @@ impl Runtime {
             self.verify_audits(&tx)?;
             self.reach(FaultPoint::BeforeCommit, &tx)?;
             let now = self.now()?;
+            if let Some(grant) = attesting_grant {
+                preparations::check_open_deadline(&tx, grant, now)?;
+            }
             if pending.slot.as_ref().is_some_and(|slot| {
                 now.utc >= slot.deadline.utc || now.monotonic_ms >= slot.deadline.monotonic_ms
             }) {
@@ -131,7 +157,7 @@ impl Runtime {
             SCommand::InvalidatePrepared { prepared } => {
                 ("SELECT grant_id FROM s_grants WHERE prepared=?", *prepared)
             }
-            SCommand::Cancel { grant } => {
+            SCommand::Cancel { grant } | SCommand::ExpirePreparation { grant } => {
                 ("SELECT grant_id FROM s_grants WHERE grant_id=?", *grant)
             }
             _ => return Ok(()),
@@ -153,7 +179,20 @@ impl Runtime {
         command: SCommand,
         now: d::ClockSample,
     ) -> Result<Pending> {
+        let register_prepared = matches!(&command, SCommand::RegisterPrepared { .. });
         let (kind, grant, reservation, launch, g0_seq, slot) = match command {
+            SCommand::AttestPreparation { candidate } => {
+                self.verify_context(&candidate, epoch, now)?;
+                preparations::attest(self, tx, request, &candidate, now)?;
+                (
+                    "policy",
+                    Some(id(candidate.input().grant)),
+                    None,
+                    None,
+                    None,
+                    None,
+                )
+            }
             SCommand::Policy { candidate } => {
                 self.verify_context(&candidate, epoch, now)?;
                 tx.execute(
@@ -230,7 +269,19 @@ impl Runtime {
             SCommand::Register {
                 candidate,
                 approval,
+            }
+            | SCommand::RegisterPrepared {
+                candidate,
+                approval,
             } => {
+                if db::recognized_version(tx)? >= 6 {
+                    if !register_prepared {
+                        return Err(Error::Scope);
+                    }
+                    preparations::require_attested(tx, &candidate, self.activation.sequence)?;
+                } else if register_prepared {
+                    return Err(Error::Version);
+                }
                 self.verify_context(&candidate, epoch, now)?;
                 let input = candidate.input();
                 if approval.fingerprint != Bytes(typed(candidate.request_fingerprint())?)
@@ -439,7 +490,7 @@ impl Runtime {
                 self.reach(FaultPoint::Quota, tx)?;
                 let wall = integer(signed.deadline.utc.unix_millis())?;
                 let mono = integer(signed.deadline.monotonic_ms)?;
-                tx.execute("INSERT INTO g0_reservations(grant_id,decision_id,operation_digest,boot,policy,grant_epoch,nonce_hash,wall_deadline,mono_deadline) VALUES(?,?,?,?,?,?,?,?,?)",params![g,id(input.decision.id),Bytes(candidate.fingerprint()),epoch.boot,epoch.policy,epoch.grant,Bytes(signed.nonce_hash),wall,mono])?;
+                tx.execute("INSERT INTO g0_reservations(grant_id,decision_id,operation_digest,boot,policy,grant_epoch,nonce_hash,wall_deadline,mono_deadline) VALUES(?,?,?,?,?,?,?,?,?)",params![g,id(input.decision.id),preparations::initial_binding(tx,g)?,epoch.boot,epoch.policy,epoch.grant,Bytes(signed.nonce_hash),wall,mono])?;
                 self.reach(FaultPoint::G0Reservation, tx)?;
                 tx.execute(
                     "INSERT INTO nonces VALUES(?,?)",
@@ -526,7 +577,7 @@ impl Runtime {
                 }
                 tx.execute(
                     "INSERT INTO g0_execution_bindings(grant_id,operation_digest) VALUES(?,?)",
-                    (g, Bytes(context.fingerprint())),
+                    (g, preparations::initial_binding(tx, g)?),
                 )?;
                 tx.execute("INSERT INTO execution VALUES(?,'unknown',0)", [g])?;
                 self.reach(FaultPoint::Execution, tx)?;
@@ -617,6 +668,7 @@ impl Runtime {
                 let previous: State =
                     tx.query_row("SELECT state FROM grants WHERE id=?", [g], |r| r.get(0))?;
                 super::super::transition(tx, g, previous, State::Invalidated, None)?;
+                preparations::close(tx, g)?;
                 let g0 = super::super::insert_audit(
                     tx,
                     g,
@@ -656,8 +708,18 @@ impl Runtime {
                         None,
                     )?
                 };
+                if previous != State::Consumed {
+                    preparations::close(tx, g)?;
+                }
                 ("cancel", Some(g), None, None, Some(g0.sequence), None)
             }
+            SCommand::ExpirePreparation { grant } => {
+                let g = id(grant);
+                let seq = preparations::expire(tx, g, self.activation.sequence, now)?;
+                ("invalidate", Some(g), None, None, Some(seq), None)
+            }
+            SCommand::BeginPreparation { .. } => return Err(Error::Scope),
+            SCommand::RecordResult { .. } => return Err(Error::Scope),
         };
         self.reach(FaultPoint::G0Audit, tx)?;
         let audit = self.audit(tx, kind, grant, g0_seq, Some(request))?;
@@ -720,6 +782,9 @@ impl Runtime {
         budget: bool,
     ) -> Result<()> {
         let i = candidate.input();
+        if db::recognized_version(tx)? >= 6 {
+            preparations::require_attested(tx, candidate, self.activation.sequence)?;
+        }
         let (binding,scope,activation,current):(Digest,Digest,i64,State)=tx.query_row("SELECT s.binding,s.scope,s.activation,g.state FROM s_grants s JOIN grants g ON g.id=s.grant_id WHERE s.grant_id=?",[id(i.grant)],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?)))?;
         if binding != Bytes(candidate.fingerprint())
             || activation != self.activation.sequence
@@ -835,6 +900,8 @@ impl Runtime {
     }
     pub(super) fn verify_audits(&self, db: &Connection) -> Result<()> {
         verify_structure(db)?;
+        results::verify_current(self, db)?;
+        preparations::verify_current(self, db)?;
         let rows = audit_rows(db)?;
         let mut prior: HashMap<i64, String> = HashMap::new();
         for row in rows {
@@ -924,15 +991,28 @@ fn audit_rows(db: &Connection) -> Result<Vec<AuditRow>> {
     Ok(db.prepare("SELECT seq,activation,kind,grant_id,g0_seq,request,event_digest,previous_mac,mac FROM s_audit ORDER BY seq")?.query_map([],|r|Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?,r.get(5)?,r.get(6)?,r.get(7)?,r.get(8)?)))?.collect::<rusqlite::Result<_>>()?)
 }
 fn request_fingerprint(request: &SRequest) -> Result<Digest> {
+    let register_prepared = matches!(&request.command, SCommand::RegisterPrepared { .. });
     let value = match &request.command {
+        SCommand::AttestPreparation { candidate } => json!([
+            "attest_preparation",
+            typed(candidate.request_fingerprint())?
+        ]),
         SCommand::Policy { candidate } => {
             json!(["policy", typed(candidate.request_fingerprint())?])
         }
         SCommand::Register {
             candidate,
             approval,
+        }
+        | SCommand::RegisterPrepared {
+            candidate,
+            approval,
         } => json!([
-            "register",
+            if register_prepared {
+                "register_prepared"
+            } else {
+                "register"
+            },
             typed(candidate.request_fingerprint())?,
             approval.actor.0,
             approval.event.0,
@@ -971,6 +1051,9 @@ fn request_fingerprint(request: &SRequest) -> Result<Digest> {
         SCommand::RevokeRule { rule } => json!(["revoke_rule", rule.to_string()]),
         SCommand::InvalidatePrepared { prepared } => json!(["invalidate", prepared.to_string()]),
         SCommand::Cancel { grant } => json!(["cancel", grant.to_string()]),
+        SCommand::ExpirePreparation { grant } => json!(["expire_preparation", grant.to_string()]),
+        SCommand::BeginPreparation { .. } => return Err(Error::Scope),
+        SCommand::RecordResult { .. } => return Err(Error::Scope),
     };
     Ok(digest(
         &serde_json::to_vec(&(request.activation.0, value)).map_err(|_| Error::Input)?,

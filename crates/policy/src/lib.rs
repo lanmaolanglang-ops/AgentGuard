@@ -6,6 +6,7 @@ mod fixtures;
 mod tests;
 
 pub use fixtures::FixtureId;
+pub mod runtime;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Risk {

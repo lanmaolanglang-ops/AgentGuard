@@ -5,8 +5,6 @@ edition = "2024"
 rust-version = "1.97"
 publish = false
 
-[workspace]
-
 [dependencies]
 agentguard-protocol = { path = "../protocol" }
 serde_json = "=1.0.151"

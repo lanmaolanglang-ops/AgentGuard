@@ -56,6 +56,110 @@ async fn serve(name: &str, expected_client_hash: &str) -> Result<()> {
 async fn run() -> Result<()> {
     let args: Vec<_> = std::env::args().collect();
     match args.get(1).map(String::as_str) {
+        #[cfg(windows)]
+        Some("completion-core")
+            if (args.len() == 5 || args.len() == 6) && args[2] == "--session" =>
+        {
+            let test_control = args.len() == 5 && args[4] == "--test-control";
+            let ui_image = if args.len() == 6 && args[4] == "--ui-image" {
+                Some(std::path::Path::new(&args[5]))
+            } else {
+                None
+            };
+            agentguard_core::completion::control::serve(
+                std::path::Path::new(&args[3]),
+                ui_image,
+                test_control,
+            )
+            .await
+        }
+        #[cfg(windows)]
+        Some("completion-client")
+            if args.len() == 6 && args[2] == "--session" && args[4] == "--request" =>
+        {
+            let value = agentguard_core::completion::control::request(
+                std::path::Path::new(&args[3]),
+                parse_json(args[5].as_bytes())?,
+            )
+            .await?;
+            println!("{value}");
+            Ok(())
+        }
+        #[cfg(windows)]
+        Some("completion-protocol-probe")
+            if args.len() == 6 && args[2] == "--session" && args[4] == "--mode" =>
+        {
+            let value = agentguard_core::completion::control::invalid_probe(
+                std::path::Path::new(&args[3]),
+                &args[5],
+            )
+            .await?;
+            println!("{value}");
+            Ok(())
+        }
+        #[cfg(windows)]
+        Some("completion-peer-probe") if args.len() == 4 && args[2] == "--session" => {
+            let value =
+                agentguard_core::completion::peer_probe::run(std::path::Path::new(&args[3]))
+                    .await?;
+            println!("{value}");
+            Ok(())
+        }
+        #[cfg(windows)]
+        Some("completion-peer-probe-child") if args.len() == 6 => {
+            let parent = args[4]
+                .parse()
+                .map_err(|_| ProtocolError::new("parent", "父进程无效。"))?;
+            agentguard_core::completion::peer_probe::child(
+                std::path::Path::new(&args[2]),
+                &args[3],
+                parent,
+                &args[5],
+            )
+            .await
+        }
+        #[cfg(windows)]
+        Some("completion-broker") if args.len() == 8 => {
+            let parent = args[3]
+                .parse()
+                .map_err(|_| ProtocolError::new("parent", "父进程无效。"))?;
+            let boot = uuid::Uuid::parse_str(&args[5])
+                .map_err(|_| ProtocolError::new("boot", "启动域无效。"))?;
+            agentguard_core::completion::execution::broker(
+                &args[2],
+                parent,
+                std::path::Path::new(&args[4]),
+                boot,
+                &args[6],
+                &args[7],
+            )
+            .await
+        }
+        #[cfg(windows)]
+        Some("completion-worker") if args.len() == 6 => {
+            let parent = args[3]
+                .parse()
+                .map_err(|_| ProtocolError::new("parent", "父进程无效。"))?;
+            agentguard_core::completion::execution::worker(
+                &args[2],
+                parent,
+                std::path::Path::new(&args[4]),
+                &args[5],
+            )
+            .await
+        }
+        #[cfg(windows)]
+        Some("completion-observer") if args.len() == 5 => {
+            let parent = args[3]
+                .parse()
+                .map_err(|_| ProtocolError::new("parent", "父进程无效。"))?;
+            agentguard_core::completion::execution::observer(
+                &args[2],
+                parent,
+                std::path::Path::new(&args[4]),
+            )
+            .await
+        }
         Some("validate") if args.len() == 4 => {
             use std::io::Read;
             let file = std::fs::File::open(&args[3])

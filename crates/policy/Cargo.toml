@@ -1,9 +1,11 @@
-[workspace]
-resolver = "3"
-
 [package]
 name = "agentguard-synthetic-policy"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.97"
 publish = false
+
+[dependencies]
+agentguard-protocol = { path = "../protocol" }
+serde_json.workspace = true
+sha2.workspace = true

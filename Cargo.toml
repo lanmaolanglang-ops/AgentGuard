@@ -1,5 +1,6 @@
 [workspace]
-members = ["crates/protocol", "crates/core"]
+members = ["crates/*"]
+exclude = ["probes/i05-c2", "ui/src-tauri"]
 resolver = "3"
 
 [workspace.package]
@@ -16,4 +17,4 @@ hmac = "=0.12.1"
 sha2 = "=0.10.9"
 uuid = { version = "=1.26.0", features = ["v4", "v5"] }
 tokio = { version = "=1.54.1", default-features = false, features = ["rt", "time", "net", "io-util", "macros"] }
-windows-sys = { version = "=0.61.2", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_Security_Cryptography", "Win32_Storage_FileSystem", "Win32_System_Threading", "Win32_System_Pipes", "Win32_System_Memory"] }
+windows-sys = { version = "=0.61.2", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_Security_Cryptography", "Win32_Storage_FileSystem", "Win32_System_Threading", "Win32_System_Pipes", "Win32_System_Memory", "Win32_System_JobObjects", "Win32_System_SystemInformation", "Win32_System_Diagnostics_ToolHelp", "Win32_System_LibraryLoader"] }

@@ -17,6 +17,8 @@ pub(crate) const V1: &str = include_str!("../migrations/001-grants.sql");
 const V2: &str = include_str!("../migrations/002-events.sql");
 const V3: &str = include_str!("../migrations/003-g0-integrity.sql");
 pub(crate) const V4: &str = include_str!("../migrations/004-s-atomic.sql");
+pub(crate) const V5: &str = include_str!("../migrations/005-p1a-results.sql");
+pub(crate) const V6: &str = include_str!("../migrations/006-p1a-preparations.sql");
 pub(crate) const DB: &str = "ledger.sqlite3";
 const ARCHIVE: &str = "history.sqlite3";
 const STAGING: &str = "history.pending";
@@ -142,7 +144,7 @@ pub(crate) fn version(db: &Connection) -> Result<i64> {
 pub(crate) fn recognized_version(db: &Connection) -> Result<i64> {
     let id: i64 = db.query_row("PRAGMA application_id", [], |r| r.get(0))?;
     let version: i64 = db.query_row("PRAGMA user_version", [], |r| r.get(0))?;
-    if id != APPLICATION_ID || !(1..=4).contains(&version) {
+    if id != APPLICATION_ID || !(1..=6).contains(&version) {
         return Err(Error::Version);
     }
     Ok(version)
@@ -202,14 +204,20 @@ pub(crate) fn integrity(db: &Connection) -> Result<()> {
     if version >= 3 {
         reference.execute_batch(V3)?;
     }
-    if version == 4 {
+    if version >= 4 {
         reference.execute_batch(V4)?;
+    }
+    if version >= 5 {
+        reference.execute_batch(V5)?;
+    }
+    if version >= 6 {
+        reference.execute_batch(V6)?;
     }
     if schema_objects(db)? != schema_objects(&reference)? {
         return Err(Error::Corrupt);
     }
     domain_integrity(db)?;
-    if version == 4 {
+    if version >= 4 {
         crate::s::domain_integrity(db)?;
     }
     Ok(())

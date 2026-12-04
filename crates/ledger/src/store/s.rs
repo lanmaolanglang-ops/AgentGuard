@@ -19,11 +19,24 @@ use std::{
 };
 use uuid::Uuid;
 
+#[path = "p1a_preparations.rs"]
+mod preparations;
+#[path = "p1a_results.rs"]
+mod results;
 #[cfg(test)]
-#[path = "s_tests.rs"]
-mod tests;
+mod tests {
+    include!("s_tests.rs");
+    mod p1a_result_tests {
+        include!("p1a_result_tests.rs");
+    }
+    mod p1a_preparation_tests {
+        include!("p1a_preparation_tests.rs");
+    }
+}
 #[path = "s_transaction.rs"]
 mod transaction;
+pub use preparations::PreparationProposal;
+pub use results::{ExecutionResult, FixedFixtureEvidence, ReportedState, ResultReconcile};
 
 pub(super) fn typed<T>(value: d::Result<T>) -> Result<T> {
     value.map_err(|error| match error {
@@ -178,6 +191,19 @@ impl RuleApproval {
 }
 
 pub enum SCommand {
+    BeginPreparation {
+        proposal: PreparationProposal,
+    },
+    AttestPreparation {
+        candidate: PrecommitCandidate,
+    },
+    RegisterPrepared {
+        candidate: PrecommitCandidate,
+        approval: UiApproval,
+    },
+    ExpirePreparation {
+        grant: Uuid,
+    },
     Policy {
         candidate: PrecommitCandidate,
     },
@@ -208,6 +234,9 @@ pub enum SCommand {
     },
     Cancel {
         grant: Uuid,
+    },
+    RecordResult {
+        result: ExecutionResult,
     },
 }
 pub struct SRequest {
@@ -401,7 +430,7 @@ impl Ledger {
         let root = db::fixture_dir(path)?;
         let lock = db::lock(&root)?;
         let connection = db::connection(&root.join(db::DB), OpenFlags::SQLITE_OPEN_READ_WRITE)?;
-        if db::recognized_version(&connection)? != 4 {
+        if !matches!(db::recognized_version(&connection)?, 4..=6) {
             return Err(Error::Version);
         }
         db::integrity(&connection)?;
@@ -564,9 +593,12 @@ impl Ledger {
                 State::Invalidated,
                 None,
             )?;
-            if owns_grant(&tx, grant)? {
+            if preparations::unattested(&tx, grant)? {
+                preparations::recover(&runtime, &tx, grant, g0.sequence)?;
+            } else if owns_grant(&tx, grant)? {
                 runtime.audit(&tx, "invalidate", Some(grant), Some(g0.sequence), None)?;
             }
+            preparations::close(&tx, grant)?;
         }
         tx.execute(
             "UPDATE meta SET boot=?,policy=?,grant_epoch=? WHERE singleton=1",
@@ -688,14 +720,15 @@ pub(crate) fn owns_grant(db: &Connection, grant: Id) -> Result<bool> {
         "SELECT EXISTS(SELECT 1 FROM s_grants WHERE grant_id=?)",
         [grant],
         |r| r.get(0),
-    )?)
+    )? || preparations::owns(db, grant)?)
 }
 pub(crate) fn has_request(db: &Connection, request: Id) -> Result<bool> {
     Ok(db.query_row(
         "SELECT EXISTS(SELECT 1 FROM s_requests WHERE id=?)",
         [request],
         |r| r.get(0),
-    )?)
+    )? || results::has_request(db, request)?
+        || preparations::has_request(db, request)?)
 }
 fn read_activation(db: &Connection) -> Result<Activation> {
     Ok(db.query_row("SELECT a.seq,a.lineage,a.core,a.clock_domain,a.os_boot,a.generation FROM s_activation_history a JOIN s_meta m ON m.activation=a.seq",[],|r|Ok(Activation {sequence:r.get(0)?,lineage:r.get(1)?,core:r.get(2)?,clock_domain:r.get(3)?,os_boot:r.get(4)?,generation:r.get::<_,i64>(5)? as u64}))?)
@@ -712,6 +745,8 @@ pub(crate) fn domain_integrity(db: &Connection) -> Result<()> {
     }
     if db.query_row::<bool,_,_>("SELECT (SELECT activation FROM s_meta)!=(SELECT max(seq) FROM s_activation_history) OR EXISTS(SELECT 1 FROM s_activation_history a WHERE a.seq!=(SELECT count(*) FROM s_activation_history b WHERE b.seq<=a.seq) OR a.lineage!=(SELECT lineage FROM s_activation_history WHERE seq=1) OR (SELECT count(*) FROM s_key_history k WHERE k.activation=a.seq)!=6)",[],|r|r.get(0))? {return Err(Error::Corrupt);}
     transaction::verify_structure(db)?;
+    results::verify_structure(db)?;
+    preparations::verify_structure(db)?;
     Ok(())
 }
 
@@ -732,11 +767,14 @@ impl crate::Inspection {
     pub fn reconcile_s(&self, request: Id, grant: Id) -> ReconcileView {
         let query = || -> Result<ReconcileView> {
             let tx = self.0.unchecked_transaction()?;
-            if db::recognized_version(&tx)? != 4 {
+            if !matches!(db::recognized_version(&tx)?, 4..=6) {
                 return Ok(ReconcileView::Unavailable);
             }
             db::integrity(&tx)?;
-            let Some(receipt) = transaction::find_request(&tx, request)?.map(|r| r.0) else {
+            let Some(receipt) = transaction::find_request(&tx, request)?
+                .map(|r| r.0)
+                .or(preparations::find_request(&tx, request)?.map(|r| r.0))
+            else {
                 return Ok(ReconcileView::NotObserved);
             };
             if receipt.grant != Some(grant) {
