@@ -3,6 +3,8 @@ on:
   push:
     branches: ['codex/p1a-completion']
     paths:
+      - 'Cargo.toml'
+      - 'Cargo.lock'
       - 'crates/core/**'
       - 'tools/test_completion.py'
       - '.github/workflows/p1-a-process-diagnostic.yml'
@@ -30,12 +32,12 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo build --workspace --locked --offline
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Original four result-path assertions
+      - name: Original result paths and lease lifecycle assertions
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Path .work/process-diagnostic -Force | Out-Null
           @{head=(git rev-parse HEAD); scope='Diagnostic subset only; not full acceptance'; run_id=$env:GITHUB_RUN_ID} | ConvertTo-Json | Set-Content -Encoding utf8 .work/process-diagnostic/identity.json
-          python -B tools/test_completion.py --output .work/process-diagnostic --case normal --case observer-missing --case forged-worker-success --case duplicate-launch
+          python -B tools/test_completion.py --output .work/process-diagnostic --case normal --case observer-missing --case forged-worker-success --case duplicate-launch --case heartbeat-timeout --case cancel --case crash-running --case restart-broker --case restart-worker
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

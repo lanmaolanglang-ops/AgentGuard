@@ -18,3 +18,9 @@ sha2 = "=0.10.9"
 uuid = { version = "=1.26.0", features = ["v4", "v5"] }
 tokio = { version = "=1.54.1", default-features = false, features = ["rt", "time", "net", "io-util", "macros"] }
 windows-sys = { version = "=0.61.2", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_Security_Cryptography", "Win32_Storage_FileSystem", "Win32_System_Threading", "Win32_System_Pipes", "Win32_System_Memory", "Win32_System_JobObjects", "Win32_System_SystemInformation", "Win32_System_Diagnostics_ToolHelp", "Win32_System_LibraryLoader"] }
+
+# Peer identity checks hash the complete image on every verification, including
+# within the fixed two-second heartbeat exchange. Optimize only that dependency;
+# retain debug checks, full revalidation and every authorization/lease deadline.
+[profile.dev.package."sha2:0.10.9"]
+opt-level = 3
