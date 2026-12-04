@@ -1,8 +1,14 @@
 # AgentGuard
 
-Windows 优先的多 Agent 行为解释、监控和风险权限管理。当前分支为 P1-A 统一集成候选，包含 Core、策略、授权账本、固定配方 Broker/Worker/Observer、三窗口桌面和独立 Observe。七款真实 Agent 均为 L0，五项能力标志全部 false。
+Windows 优先的多 Agent 行为解释、监控和风险权限管理。当前候选包含 Core、策略、授权账本、固定配方 Broker/Worker/Observer、三窗口桌面和独立 Observe。
 
-当前进度以 [completion-state.json](completion-state.json) 和 [27 节点验收矩阵](docs/p1-a/completion/ACCEPTANCE-MATRIX.md) 为准。历史正式验收为 7/27；新增 I06、I08、I09、I22 必须在同一提交完成完整门禁后才能计入。开发诊断通过不代表 P1-A 全阶段通过。
+正式验收覆盖：**P1-A 11/11、P1-B 0/14、P1-C 0/2、全计划 11/27**。主审 `root; participating engineering team cross-review, not external certification` 于 2026-12-04T21:39:29+08:00 裁决；P1-A：PASS。 节点数只表示验收覆盖，不表示工程或安全完成百分比。
+
+候选 `8926e8423e442dac41179f68c690cc10d48293c8` 的完整本地 32 项门禁、远端完整 CI `47335954088` 的 32 项门禁、各自原历史包装和同提交 clean-room 均通过。27 组进程、20 项浏览器契约、4 项 Rust UI 边界、18 项原生 GUI 与 Observe 27/1248/0/6 覆盖已由实际回执核验。
+
+验收限冻结 P1-A 合成范围和已批准固定文件/受控进程链。parent rule 的管理合同已有实现，实际准备链仍为精确单次许可并拒绝 parent rule；有限连续授权表单、规则管理和真实多会话/证书管理未完整交付。本次没有宣告完整 09 UI 产品规范通过。七款真实 Agent 仍为 L0，35 项能力标志全部 false。
+
+节点、AT 子范围和八维结论见 [最终验收报告](docs/p1-a/completion/FINAL-ACCEPTANCE.md)，并以 [27 节点矩阵](docs/p1-a/completion/ACCEPTANCE-MATRIX.md) 与 [状态记录](completion-state.json) 为准；46 项全局 AT 均未完整接受。
 
 ## 设计基线
 

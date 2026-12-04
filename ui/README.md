@@ -30,7 +30,7 @@ cargo build --locked --manifest-path src-tauri/Cargo.toml
 - 仅 status 可在 Tauri 内复用不超过一秒的近期响应；任何变更请求先清除该缓存。变更操作必须重新到达 Core。隐藏窗口暂停周期轮询，显示时刷新；原生桥在变更完成或结果未知时广播失效，隐藏窗口也立即禁许可并重新取状态。
 - 设置修改 I08 留存天数与容量；关键授权/执行记录不会因观察记录过期而被静默清除。Observe 的独立留存规则见 `observe/README.md`。
 
-本候选没有托盘、通知中心、签名安装包、真实 Agent 接入或 OS 隔离认证。浮窗显示聚合状态，不把 UUID 字典顺序误作事件时间。
+有限连续授权按钮保持禁用，授权表单与规则管理未完整交付；实际请求链只使用精确单次许可。真实多会话、版本和证书管理尚无实际接入数据。本候选没有托盘、通知中心、签名安装包、真实 Agent 接入或 OS 隔离认证。浮窗显示聚合状态，不把 UUID 字典顺序误作事件时间。I09 的合成状态验收与完整 UI 产品规范分别说明，未完成界面功能不能全部归为 I19 的可用性实测。
 
 ## 验收
 
@@ -38,8 +38,12 @@ cargo build --locked --manifest-path src-tauri/Cargo.toml
 python -B tools/test_ui.py --output .work/completion/ui
 ```
 
-从仓库根运行。包含前端构建、19项 Playwright 契约测试、4项 Rust 定位符/导出边界测试、原生构建和17项真实 GUI / Core 联调。`--contract-only` 仅运行浏览器契约测试，不能代替原生验收。`--skip-build` 使用已有构建。可设置 `AG_UI_EVIDENCE_DIR` 指定 Playwright 独立证据目录。打包目录的日常启动、退出与重连步骤见 [中文运行说明](../docs/p1-a/completion/START-AND-STOP-ZH.md)。
+从仓库根运行。当前完整验收集合要求前端构建、20 项 Playwright 契约测试、4 项 Rust 定位符/导出边界测试、原生构建和 18 项真实 GUI / Core 联调；这是必需覆盖集合，实际是否通过以同候选证据为准。`--contract-only` 仅运行浏览器契约测试，不能代替原生验收。`--skip-build` 使用已有构建。可设置 `AG_UI_EVIDENCE_DIR` 指定 Playwright 独立证据目录。打包目录的日常启动、退出与重连步骤见 [中文运行说明](../docs/p1-a/completion/START-AND-STOP-ZH.md)。
 
 原生脚本复制两个 EXE 到本次证据 `bin`，记录 SHA-256，并只启动专用 UUID 会话；使用 Windows UI Automation 识别/点击控件，WebView2 CDP 读取实际 DOM、截图和验证状态。调试端口环境变量只注入测试子进程，产品配置不启用端口。测试不访问真实 Agent 账户或已有聊天。
 
 输出包含 `tests.json`、`playwright.json`、`native.json`、`native-uia.json`、截图、执行证据、EXE 摘要及每项命令日志。debug 原生桥计时仅含操作名与耗时，不记录操作参数或响应内容。
+
+候选 `8926e8423e442dac41179f68c690cc10d48293c8` 的完整本地 32 项门禁、远端完整 CI `47335954088` 的 32 项门禁、各自原历史包装和同提交 clean-room 均通过。27 组进程、20 项浏览器契约、4 项 Rust UI 边界、18 项原生 GUI 与 Observe 27/1248/0/6 覆盖已由实际回执核验。 I09 节点裁决：已接受，仅按冻结计划的合成 UI 状态范围。验收限冻结 P1-A 合成范围和已批准固定文件/受控进程链。parent rule 的管理合同已有实现，实际准备链仍为精确单次许可并拒绝 parent rule；有限连续授权表单、规则管理和真实多会话/证书管理未完整交付。本次没有宣告完整 09 UI 产品规范通过。七款真实 Agent 仍为 L0，35 项能力标志全部 false。
+
+原生身份负例分为两个独立会话。实际 UI 会话中的未受信 Node 客户端必须被拒绝；若在父映像检查前因 token privilege attributes 差异被拒绝，必须保留完整身份布尔证据、空 stdout、exit 1、限定末次重试码 `server_identity` 或 `connect`，并证明前后 Core 健康且无授权变化。另一个同 principal 的 `ui_bridge` 夹具必须 exit 0 并返回精确 `ui_image_mismatch`，单独证明父映像谓词；两层结果不能相互替代。
