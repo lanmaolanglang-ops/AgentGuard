@@ -46,6 +46,12 @@ NATIVE_CHECKS = {
     "ui_close_preserves_core_and_reopen_reconnects",
     "actual_core_audit_canary_redacted_end_to_end",
 }
+AUTHORITY_TABLES = {"grants", "s_grants", "s_approval_claims", "s_reservations", "s_launch_once",
+                    "execution", "s_execution_facts", "p1a_preparations", "p1a_results"}
+PRINCIPAL_FIELDS = {name + "_matches" for name in (
+    "sid", "logon_sid", "authentication_luid", "integrity_sid", "restricted", "restricting_sids",
+    "deny_only_sids", "token_groups", "token_privileges", "token_has_restrictions", "token_elevation",
+    "token_app_container", "token_mandatory_policy")}
 FORBIDDEN_PARTS = {".git", ".work", ".venv", "node_modules", "target", "__pycache__",
                    "sessions", "session", "captures", "capture", "raw", "raw-logs", "credentials"}
 FORBIDDEN_SUFFIXES = {".db", ".sqlite", ".sqlite3", ".pem", ".key", ".pfx", ".p12",
@@ -180,6 +186,115 @@ def complete_checks(values, expected, message):
             and len(values) == len(expected) and set(values) == expected, message)
 
 
+def validate_native_parent_boundaries(archive, native, core_sha, ui_sha):
+    def load(name):
+        require("product-gui/" + name in archive.namelist(), "native parent boundary evidence is absent: " + name)
+        value = json_member(archive, "product-gui/" + name)
+        require(isinstance(value, dict), "native parent boundary evidence is not an object")
+        return value
+
+    def parsed(text):
+        try:
+            return json.loads(text)
+        except (TypeError, ValueError) as cause:
+            raise RuntimeError("native parent boundary process output is not JSON") from cause
+
+    def no_authority(counts):
+        return (isinstance(counts, dict) and set(counts) == AUTHORITY_TABLES
+                and all(type(value) is int and value == 0 for value in counts.values()))
+
+    def valid_epoch(value):
+        return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", value)
+
+    def attempt_valid(attempt):
+        return (isinstance(attempt, dict) and attempt.get("request") == {"op": "status"}
+                and type(attempt.get("status")) is int and "error" in attempt and attempt["error"] is None
+                and "signal" in attempt and attempt["signal"] is None
+                and isinstance(attempt.get("stdout"), str) and isinstance(attempt.get("stderr"), str)
+                and type(attempt.get("elapsed_ms")) is int and attempt["elapsed_ms"] >= 0)
+
+    def exact_denial(reply):
+        return (isinstance(reply, dict) and reply.get("ok") is False
+                and "result" in reply and reply["result"] is None
+                and isinstance(reply.get("error"), dict) and reply["error"].get("code") == "ui_image_mismatch")
+
+    parent = load("native-parent-predicate.json")
+    direct = load("native-direct-boundary.json")
+    attempt = load("native-untrusted-parent-attempt.json")
+    require(parent.get("result") == "PASS" and parent.get("scope") == "independent_ui_parent_predicate_fixture"
+            and parent.get("core_sha256") == core_sha and parent.get("ui_sha256") == ui_sha
+            and isinstance(parent.get("session"), str) and bool(parent["session"])
+            and isinstance(native.get("session"), str) and bool(native["session"])
+            and os.path.normcase(os.path.abspath(parent["session"])) != os.path.normcase(os.path.abspath(native["session"])),
+            "independent parent predicate does not bind distinct session and actual binaries")
+    manifest = parent.get("manifest", {})
+    require(isinstance(manifest, dict) and manifest.get("control_mode") == "ui_bridge"
+            and manifest.get("ui_image_sha256") == ui_sha
+            and type(manifest.get("pid")) is int and manifest["pid"] > 0
+            and valid_epoch(manifest.get("core_epoch")),
+            "independent parent predicate manifest is invalid")
+    predicate_attempt = parent.get("attempt")
+    require(attempt_valid(predicate_attempt) and predicate_attempt["status"] == 0,
+            "independent parent predicate requires an actual exit-0 denial")
+    reply = parsed(predicate_attempt["stdout"])
+    require(exact_denial(reply) and parent.get("reply") == reply
+            and load("native-untrusted-parent.json") == reply,
+            "independent parent predicate must return exact ui_image_mismatch")
+    cleanup = parent.get("cleanup", {})
+    require(parent.get("authenticated_core_client_principal") is True
+            and no_authority(parent.get("authority_table_counts_before"))
+            and no_authority(parent.get("authority_table_counts_after"))
+            and isinstance(cleanup, dict) and cleanup.get("owned_process_stopped") is True
+            and cleanup.get("forced") is True and type(cleanup.get("exit_code")) is int,
+            "independent parent predicate authority or owned cleanup is incomplete")
+    require(direct.get("scope") == "actual_ui_session_direct_node_client"
+            and direct.get("counts_as_parent_predicate_pass") is False and attempt_valid(attempt),
+            "actual UI direct boundary scope or process attempt is invalid")
+    for phase in ("before", "after"):
+        status = direct.get(phase, {})
+        require(isinstance(status, dict) and type(status.get("pid")) is int and status["pid"] > 0
+                and valid_epoch(status.get("core_epoch"))
+                and status.get("control_mode") == "ui_bridge"
+                and all(type(status.get(key)) is int and status[key] == expected for key, expected in
+                        (("pending_count", 0), ("execution_count", 0), ("real_agents_l0", 7), ("false_capability_flags", 35)))
+                and status.get("status_cache_invalidated_by_readonly_history") is True
+                and no_authority(status.get("authority_table_counts")),
+                "actual UI direct boundary changed authority or lacks fresh status")
+    require(direct["before"]["pid"] == direct["after"]["pid"] != manifest["pid"]
+            and direct["before"]["core_epoch"] == direct["after"]["core_epoch"] != manifest["core_epoch"],
+            "native parent boundaries reuse a Core or direct Core identity changed")
+    if direct.get("classification") == "ui_parent_predicate_rejected":
+        require(attempt["status"] == 0, "direct parent refusal must match actual exit status")
+        reply = parsed(attempt["stdout"])
+        require(exact_denial(reply) and direct.get("reply") == reply, "direct parent refusal differs from actual stdout")
+        return
+    require(direct.get("classification") == "token_privilege_attributes_rejected_before_parent_predicate"
+            and attempt["status"] == 1 and attempt["stdout"] == "",
+            "direct connection failure is not an accepted parent predicate or token-only boundary")
+    lines = attempt["stderr"].strip().splitlines()
+    require(len(lines) == 3 and lines[0].startswith("server_identity_mismatch:"),
+            "direct token boundary must retain the actual three stderr lines")
+    identity = parsed(lines[0][len("server_identity_mismatch:"):])
+    require(isinstance(identity, dict) and set(identity) == {
+                "expected_server_pid_matches", "principal_matches", "image_sha256_matches",
+                "principal_fields", "privilege_luid_set_matches"}
+            and identity["expected_server_pid_matches"] is True and identity["image_sha256_matches"] is True
+            and identity["principal_matches"] is False and identity["privilege_luid_set_matches"] is True
+            and isinstance(identity["principal_fields"], dict) and set(identity["principal_fields"]) == PRINCIPAL_FIELDS
+            and all(value is (name != "token_privileges_matches") for name, value in identity["principal_fields"].items())
+            and direct.get("identity") == identity,
+            "direct token boundary must prove only privilege attributes differ")
+    transport = re.fullmatch(r"control_connect_failed attempts=([1-9]\d*) last_error=server_identity elapsed_ms=(\d+)", lines[1])
+    require(transport is not None, "direct token boundary transport stderr is invalid")
+    reported = direct.get("transport", {})
+    require(isinstance(reported, dict) and type(reported.get("attempts")) is int
+            and type(reported.get("elapsed_ms")) is int
+            and reported == {"attempts": int(transport[1]), "last_error": "server_identity", "elapsed_ms": int(transport[2])}
+            and parsed(lines[2]) == {"code": "control_connect", "message": "受控测试未满足条件；已停止新的派发。"}
+            and direct.get("error_code") == "control_connect",
+            "direct token boundary report differs from actual transport failure")
+
+
 def validate_audit_canary(archive, native, core_sha):
     report = json_member(archive, "product-gui/native-audit-canary.json")
     require(report.get("result") == "PASS" and report.get("same_session") is True
@@ -280,6 +395,7 @@ def validate_binaries(archive, manifest, core, ui):
     complete_checks(native.get("checks"), NATIVE_CHECKS,
                     "actual native GUI verification does not contain every unique required check")
     require(native.get("errors") == [], "native GUI evidence contains errors or omits error status")
+    validate_native_parent_boundaries(archive, native, core_sha, ui_sha)
     validate_audit_canary(archive, native, core_sha)
     binaries = json_member(archive, "product-gui/native-binaries.json")
     actual = {}

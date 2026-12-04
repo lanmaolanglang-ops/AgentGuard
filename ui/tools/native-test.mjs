@@ -103,6 +103,58 @@ async function uiaVisibleButton(page,name){
   return uiaInspect(name,true);
 }
 const request=(page,body)=>page.evaluate(body=>window.__TAURI_INTERNALS__.invoke('core_request',{body}),body);
+const principalFieldNames=['sid','logon_sid','authentication_luid','integrity_sid','restricted','restricting_sids','deny_only_sids','token_groups','token_privileges','token_has_restrictions','token_elevation','token_app_container','token_mandatory_policy'].map(name=>name+'_matches');
+const authorityTableNames=['grants','s_grants','s_approval_claims','s_reservations','s_launch_once','execution','s_execution_facts','p1a_preparations','p1a_results'];
+const agentFlagNames=['os_isolation_verified','parameter_binding_verified','pre_execution_block_verified','single_use_grant_verified','telemetry_verified'];
+function exactKeys(value,names){return value!==null&&typeof value==='object'&&!Array.isArray(value)&&JSON.stringify(Object.keys(value).sort())===JSON.stringify([...names].sort());}
+function noAuthority(counts){return exactKeys(counts,authorityTableNames)&&authorityTableNames.every(name=>counts[name]===0);}
+async function parentHelper(args,evidenceName){
+  const started=Date.now();
+  const result=spawnSync(process.env.AG_UI_TEST_PYTHON||'python',['-B',join(root,'tools/test_ui_parent.py'),...args],{cwd:root,windowsHide:true,encoding:'utf8',timeout:150000,maxBuffer:1024*1024});
+  scanBytes(result.stdout||'');scanBytes(result.stderr||'');if(result.error)scanBytes(result.error.message);
+  const attempt={scope:args[0]==='--authority-session'?'readonly_fixture_authority':'independent_ui_parent_predicate_fixture',elapsed_ms:Date.now()-started,status:result.status??null,signal:result.signal??null,error:result.error?{code:result.error.code??null,message:result.error.message}:null,stdout:result.stdout||'',stderr:result.stderr||''};
+  scanBytes(JSON.stringify(attempt));
+  await writeSafeJson(`${evidenceName}-attempt.json`,attempt);
+  let facts,parsed=false;try{facts=JSON.parse(attempt.stdout);parsed=true;}catch{}
+  await writeSafeJson(`${evidenceName}.json`,parsed?facts:{result:'FAIL',error_code:'parent_predicate_helper_json'});
+  requireFact(!result.error&&result.status===0&&result.signal===null,'parent_predicate_helper_process');
+  requireFact(parsed,'parent_predicate_helper_json');
+  requireFact(facts!==null&&typeof facts==='object'&&!Array.isArray(facts)&&facts.result==='PASS','parent_predicate_helper_failed');return facts;
+}
+async function freshBoundaryStatus(page,phase){
+  // A read-only history call invalidates the UI status cache before this read.
+  const history=await request(page,{op:'history',after:0});
+  requireFact(history.ok===true&&history.result.read_only===true&&history.result.authorization_available===false,'direct_boundary_history');
+  const envelope=await request(page,{op:'status'});scanBytes(JSON.stringify(envelope));
+  const status=envelope.result;
+  requireFact(envelope.ok===true&&envelope.error===null&&status?.connected===true&&status.control_mode==='ui_bridge'&&Number.isInteger(status.pid)&&typeof status.core_epoch==='string','direct_boundary_status');
+  requireFact(Array.isArray(status.pending)&&status.pending.length===0&&Array.isArray(status.executions)&&status.executions.length===0&&status.last_error===null,'direct_boundary_activity');
+  requireFact(Array.isArray(status.agents)&&status.agents.length===7&&status.agents.every((agent,index)=>agent.id===`A0${index+1}`&&agent.level==='L0'&&exactKeys(agent.flags,agentFlagNames)&&agentFlagNames.every(name=>agent.flags[name]===false)),'direct_boundary_agent_scope');
+  const authority=await parentHelper(['--authority-session',session],`native-direct-authority-${phase}`);
+  requireFact(authority.scope==='readonly_fixture_authority'&&noAuthority(authority.authority_table_counts),'direct_boundary_authority');
+  return {pid:status.pid,core_epoch:status.core_epoch,control_mode:status.control_mode,pending_count:0,execution_count:0,real_agents_l0:7,false_capability_flags:35,authority_table_counts:authority.authority_table_counts,status_cache_invalidated_by_readonly_history:true};
+}
+function classifyDirectBoundary(attempt){
+  requireFact(attempt.error===null&&attempt.signal===null,'untrusted_cli_process_failed');
+  if(attempt.status===0){
+    requireFact(attempt.stdout.trim().length>0,'untrusted_cli_empty_stdout');
+    const reply=JSON.parse(attempt.stdout);
+    requireFact(reply.ok===false&&reply.result===null&&reply.error?.code==='ui_image_mismatch','direct_boundary_reply');
+    return {classification:'ui_parent_predicate_rejected',reply};
+  }
+  requireFact(attempt.status===1&&attempt.stdout==='','untrusted_cli_process_failed');
+  const lines=attempt.stderr.trim().split(/\r?\n/);
+  requireFact(lines.length===3&&lines[0].startsWith('server_identity_mismatch:'),'direct_boundary_diagnostic_shape');
+  const identity=JSON.parse(lines[0].slice('server_identity_mismatch:'.length));
+  requireFact(exactKeys(identity,['expected_server_pid_matches','principal_matches','image_sha256_matches','principal_fields','privilege_luid_set_matches']),'direct_boundary_identity_keys');
+  requireFact(identity.expected_server_pid_matches===true&&identity.image_sha256_matches===true&&identity.principal_matches===false&&identity.privilege_luid_set_matches===true,'direct_boundary_identity');
+  requireFact(exactKeys(identity.principal_fields,principalFieldNames)&&principalFieldNames.every(name=>identity.principal_fields[name]===(name!=='token_privileges_matches')),'direct_boundary_principal_fields');
+  const transport=lines[1].match(/^control_connect_failed attempts=([1-9]\d*) last_error=server_identity elapsed_ms=(\d+)$/);
+  requireFact(transport!==null,'direct_boundary_transport');
+  const error=JSON.parse(lines[2]);
+  requireFact(exactKeys(error,['code','message'])&&error.code==='control_connect'&&error.message==='受控测试未满足条件；已停止新的派发。','direct_boundary_error');
+  return {classification:'token_privilege_attributes_rejected_before_parent_predicate',identity,transport:{attempts:Number(transport[1]),last_error:'server_identity',elapsed_ms:Number(transport[2])},error_code:error.code};
+}
 async function poll(test,ms=20000){const end=Date.now()+ms;let last;do{try{const value=await test();if(value)return value;}catch(e){last=e;}await new Promise(r=>setTimeout(r,150));}while(Date.now()<end);throw last||new Error('native_poll_timeout');}
 try{
   canarySeed=canaryHelper('seed',['--core',core]);
@@ -130,6 +182,7 @@ try{
   requireFact(canaryRecord?.verification==='historical_structure_only'&&canaryRecord.event.event_type==='task.updated','reopened_canary_history_record');
   requireFact(typeof canaryRecord.event.correlation_id==='string','canary_history_correlation');
   canaryReopened=canaryHelper('scan',['--ingest-seq',String(canarySeed.ingest_seq)]);
+  const directBefore=await freshBoundaryStatus(main,'before');
   const unauthorizedStarted=Date.now();
   const unauthorized=spawnSync(core,['completion-client','--session',session,'--request','{"op":"status"}'],{windowsHide:true,encoding:'utf8',timeout:35000});
   scanBytes(unauthorized.stdout||'');scanBytes(unauthorized.stderr||'');
@@ -137,9 +190,24 @@ try{
   const unauthorizedAttempt={request:{op:'status'},elapsed_ms:Date.now()-unauthorizedStarted,status:unauthorized.status??null,signal:unauthorized.signal??null,error:unauthorized.error?{code:unauthorized.error.code??null,message:unauthorized.error.message}:null,stdout:unauthorized.stdout||'',stderr:unauthorized.stderr||''};
   scanBytes(JSON.stringify(unauthorizedAttempt));
   await writeSafeJson('native-untrusted-parent-attempt.json',unauthorizedAttempt);
-  requireFact(!unauthorized.error&&unauthorized.status===0,'untrusted_cli_process_failed');
-  requireFact(unauthorizedAttempt.stdout.trim().length>0,'untrusted_cli_empty_stdout');
-  const deniedBridge=JSON.parse(unauthorizedAttempt.stdout);expect(deniedBridge.ok).toBe(false);expect(deniedBridge.error.code).toBe('ui_image_mismatch');
+  const directBoundary=classifyDirectBoundary(unauthorizedAttempt);
+  const directAfter=await freshBoundaryStatus(main,'after');
+  requireFact(directAfter.pid===directBefore.pid&&directAfter.core_epoch===directBefore.core_epoch,'direct_boundary_core_changed');
+  await writeSafeJson('native-direct-boundary.json',{scope:'actual_ui_session_direct_node_client',counts_as_parent_predicate_pass:false,...directBoundary,before:directBefore,after:directAfter});
+  // Isolate the UI-parent predicate with a same-principal Python-owned Core/CLI.
+  // Transport rejection in the actual UI session never satisfies this check.
+  const parentPredicate=await parentHelper(['--core',core,'--ui',exe],'native-parent-predicate');
+  requireFact(parentPredicate.scope==='independent_ui_parent_predicate_fixture'&&typeof parentPredicate.session==='string'&&resolve(parentPredicate.session)!==resolve(session),'parent_predicate_scope');
+  requireFact(parentPredicate.core_sha256===binaryEvidence.find(item=>item.path===core).sha256&&parentPredicate.ui_sha256===binaryEvidence.find(item=>item.path===exe).sha256,'parent_predicate_binary_binding');
+  requireFact(parentPredicate.manifest?.control_mode==='ui_bridge'&&parentPredicate.manifest.ui_image_sha256===parentPredicate.ui_sha256&&Number.isInteger(parentPredicate.manifest.pid)&&parentPredicate.manifest.pid!==directAfter.pid&&typeof parentPredicate.manifest.core_epoch==='string'&&parentPredicate.manifest.core_epoch!==directAfter.core_epoch,'parent_predicate_manifest');
+  const predicateAttempt=parentPredicate.attempt;
+  requireFact(predicateAttempt?.status===0&&predicateAttempt.error===null&&predicateAttempt.signal===null&&exactKeys(predicateAttempt.request,['op'])&&predicateAttempt.request.op==='status'&&typeof predicateAttempt.stdout==='string'&&typeof predicateAttempt.stderr==='string','parent_predicate_process');
+  scanBytes(predicateAttempt.stdout);scanBytes(predicateAttempt.stderr);
+  const deniedBridge=JSON.parse(predicateAttempt.stdout);
+  requireFact(deniedBridge.ok===false&&deniedBridge.result===null&&deniedBridge.error?.code==='ui_image_mismatch','parent_predicate_exact_reply');
+  expect(parentPredicate.reply).toEqual(deniedBridge);
+  requireFact(parentPredicate.authenticated_core_client_principal===true&&noAuthority(parentPredicate.authority_table_counts_before)&&noAuthority(parentPredicate.authority_table_counts_after),'parent_predicate_authority');
+  requireFact(parentPredicate.cleanup?.owned_process_stopped===true&&Number.isInteger(parentPredicate.cleanup.exit_code)&&parentPredicate.cleanup.forced===true,'parent_predicate_cleanup');
   await writeSafeJson('native-untrusted-parent.json',deniedBridge);addCheck('untrusted_cli_parent_rejected');
   await expect(main.locator('.level')).toHaveText(Array(7).fill('L0 · 未接入'));addCheck('seven_real_agents_l0');
   uiaInspect('提出固定测试读取');
@@ -236,7 +304,7 @@ finally{
   await writeSafeJson('native-uia.json',uia);
   await writeSafeJson('native-browser-errors.json',browserErrors);
   closeSync(bridgeLog);
-  const result={result:errors.length?'FAIL':'PASS',checks,errors:errors.map(redactCanaries),scope:'Actual Tauri windows, Windows UIA, actual Core/Broker/Worker/Observer dedicated synthetic fixture, plus fixed audit canaries across DB/WAL, history and export. No real agent account.',session};
+  const result={result:errors.length?'FAIL':'PASS',checks,errors:errors.map(redactCanaries),scope:'Actual Tauri/UIA main session with Core/Broker/Worker/Observer synthetic integration and a separately recorded direct Node-client boundary check; independent Python-owned ui_bridge Core/CLI fixture for exact UI-parent predicate rejection; fixed audit canaries across DB/WAL, history and export. No real agent account.',session};
   await writeFile(join(output,'native.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));
 }
 if(errors.length)process.exitCode=1;

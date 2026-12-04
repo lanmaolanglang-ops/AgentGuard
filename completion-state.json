@@ -3,7 +3,7 @@
   "branch": "codex/p1a-completion",
   "baseline_commit": "f379dad",
   "objective": "P1-A integrated completion under unchanged frozen acceptance contracts",
-  "status": "in_progress_server_identity_diagnostic",
+  "status": "in_progress_native_parent_fixture_validation",
   "tasks": {
     "T01": "integration worktree created; I04 merged into S1; Observe and audit/source evidence saved in local commit",
     "T02": "0944d66 complete local 32-gate suite, original historical wrappers and same-HEAD clean-room PASS; 627 outer ZIP members / 626 manifest hashes verified. Remote full acceptance remains blocked at the native CLI negative case; remote historical/clean-room did not run.",
@@ -23,8 +23,8 @@
     "observe_security_audit": "Observe productization, native Tauri UI, GUI validation"
   },
   "blockers": [
-    "0944d663a6960ba6e17690e2e81b56b37084457a full local PASS but remote run 47312818669 product-gui FAIL: untrusted CLI exit 1 after 10047 ms, empty stdout, control_connect_failed attempts=259 last_error=server_identity elapsed_ms=10024. The expected ui_image_mismatch denial was not reached; the failing identity predicate and root cause are unresolved.",
-    "Remote historical wrappers and clean-room did not run after the native failure. Boolean-only server identity diagnostic changes are in progress and are not covered by the 0944d66 evidence; a reviewed committed candidate needs complete local/remote acceptance and final artifact review."
+    "a1702223 diagnostic run47320173294 proved only token privilege attributes differ between Node CLI and UI-owned Core; all other 12 principal fields/PID/image/privilege LUID set match. Original direct CLI cannot reach parent predicate on this runner. Product identity checks stay unchanged.",
+    "Revised two-layer native harness passed local 18 checks; reviewed committed narrow remote rerun and complete same-candidate local/remote acceptance, packaging and final adjudication remain pending."
   ],
   "formal_accepted_nodes": [
     "I01",
@@ -37,7 +37,7 @@
   ],
   "formal_agent_level": "L0",
   "next_actions": [
-    "inspect boolean-only server identity diagnostics and identify the failed predicate without weakening identity or negative-case assertions",
+    "freeze reviewed two-layer native boundary harness and run remote native diagnostic before full candidate acceptance",
     "review and freeze the minimal repair in a new committed candidate",
     "run complete same-candidate local and remote acceptance, including 27 process groups, 18 native GUI checks, historical wrappers and clean-room reproduction",
     "adjudicate the unchanged 27-node/46-AT matrix against final same-commit evidence before changing accepted nodes or final P1-A status",
@@ -153,6 +153,21 @@
       "design": ".work/completion/0944-SERVER-IDENTITY-DIAGNOSTIC-DESIGN.md",
       "status": "IN PROGRESS; no diagnostic outcome or root cause established",
       "scope": "Boolean-only identity-predicate diagnostics; current uncommitted changes are outside the tested 0944d66 candidate; identity checks and final native assertions remain required"
+    },
+    "a170222_native_identity": {
+      "head": "a1702223f2caafe7f9ad5f06105ebf0b2b5fa288",
+      "run_id": 47320173294,
+      "result": "FAIL_DIAGNOSTIC_ONLY",
+      "artifact_id": 15834305524,
+      "artifact_sha256": "5ac28afa9d5117cf5730d510d5c38bcf443dc5d2fcd02bbe34f3890d8cede8ca",
+      "audit": ".work/completion/ci-47320173294/native-artifact-audit.json",
+      "finding": "Only token_privileges_matches false; privilege LUID set, other twelve principal fields, expected PID and Core image match. Component causing attribute change not established."
+    },
+    "native_parent_fixture_development": {
+      "path": ".work/completion/native-parent-boundaries-local/native.json",
+      "result": "PASS",
+      "checks": 18,
+      "scope": "Development harness only; subsequent evidence-capture/package changes require new candidate validation. Actual UI session denial and independent same-parent UI-image predicate fixture are separate."
     }
   },
   "disclosures": [
@@ -161,7 +176,7 @@
     "UI supply-chain review occurred after initial prototype execution; reviewed fixed candidate verification remains required.",
     "2244e325 diagnostic and integrated runs have different verified binary hashes; each result belongs to its own artifact. Neither covers subsequent cache, canary or other worktree changes."
   ],
-  "last_verified_remote_head": "0944d663a6960ba6e17690e2e81b56b37084457a",
+  "last_verified_remote_head": "a1702223f2caafe7f9ad5f06105ebf0b2b5fa288",
   "final_p1a_pass": false,
   "engineering_milestone_commit": "d62171b"
 }

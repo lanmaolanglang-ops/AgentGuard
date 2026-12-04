@@ -25,6 +25,13 @@ def archive_of(files):
 
 
 def binary_evidence(core_hash, ui_hash):
+    denial = {"ok": False, "result": None, "error": {"code": "ui_image_mismatch"}}
+    attempt = {"request": {"op": "status"}, "elapsed_ms": 5, "status": 0,
+               "signal": None, "error": None, "stdout": json.dumps(denial), "stderr": ""}
+    authority = {name: 0 for name in package.AUTHORITY_TABLES}
+    direct_status = {"pid": 100, "core_epoch": "11111111-1111-4111-8111-111111111111", "control_mode": "ui_bridge",
+                     "pending_count": 0, "execution_count": 0, "real_agents_l0": 7, "false_capability_flags": 35,
+                     "authority_table_counts": authority, "status_cache_invalidated_by_readonly_history": True}
     export_page = {"format": "agentguard-redacted-audit-page-v1", "authorization_available": False,
                    "read_only": True, "partial_page": True,
                    "entries": [{"ingest_seq": 2, "verification": "historical_structure_only",
@@ -48,6 +55,22 @@ def binary_evidence(core_hash, ui_hash):
         },
         "product-gui/tests.json": {"result": "PASS", "contract_only": False},
         "product-gui/native.json": {"result": "PASS", "checks": sorted(package.NATIVE_CHECKS), "errors": [], "session": "synthetic-session"},
+        "product-gui/native-untrusted-parent-attempt.json": deepcopy(attempt),
+        "product-gui/native-untrusted-parent.json": deepcopy(denial),
+        "product-gui/native-direct-boundary.json": {
+            "scope": "actual_ui_session_direct_node_client", "counts_as_parent_predicate_pass": False,
+            "classification": "ui_parent_predicate_rejected", "reply": deepcopy(denial),
+            "before": deepcopy(direct_status), "after": deepcopy(direct_status),
+        },
+        "product-gui/native-parent-predicate.json": {
+            "result": "PASS", "scope": "independent_ui_parent_predicate_fixture", "session": "independent-session",
+            "core_sha256": core_hash, "ui_sha256": ui_hash,
+            "manifest": {"pid": 200, "core_epoch": "22222222-2222-4222-8222-222222222222",
+                         "control_mode": "ui_bridge", "ui_image_sha256": ui_hash},
+            "attempt": deepcopy(attempt), "reply": deepcopy(denial), "authenticated_core_client_principal": True,
+            "authority_table_counts_before": deepcopy(authority), "authority_table_counts_after": deepcopy(authority),
+            "cleanup": {"owned_process_stopped": True, "exit_code": 1, "forced": True},
+        },
         "product-gui/native-audit-canary.json": {
             "result": "PASS", "same_session": True, "session": "synthetic-session", "core_sha256": core_hash,
             "coverage": ["command", "arguments", "url", "diagnostic", "tool_result"], "canary_count": 5, "canary_hits": 0, "ingest_seq": 2, "source_sequence": 2,
@@ -166,6 +189,101 @@ class PackagingBoundaries(unittest.TestCase):
                 manifest[f"product-gui/bin/{name}"] = expected
                 with binary_archive(evidence) as archive, patch.object(package, "sha", side_effect=[core_hash, ui_hash]), self.assertRaisesRegex(RuntimeError, "retained exactly"):
                     package.validate_binaries(archive, manifest, Path("core"), Path("ui"))
+
+    def test_independent_parent_predicate_cannot_be_replaced_or_rebound(self):
+        core_hash, ui_hash = "a" * 64, "b" * 64
+        evidence = binary_evidence(core_hash, ui_hash)
+        mutations = (("session", (), "session", "synthetic-session"),
+                     ("core", (), "core_sha256", "c" * 64),
+                     ("ui", (), "ui_sha256", "c" * 64),
+                     ("mode", ("manifest",), "control_mode", "test_control"),
+                     ("same-pid", ("manifest",), "pid", 100),
+                     ("invalid-epoch", ("manifest",), "core_epoch", "not-an-epoch"),
+                     ("same-epoch", ("manifest",), "core_epoch", "11111111-1111-4111-8111-111111111111"),
+                     ("exit", ("attempt",), "status", 1),
+                     ("authority", ("authority_table_counts_after",), "s_launch_once", 1),
+                     ("missing-table", (), "authority_table_counts_before", {}),
+                     ("cleanup", ("cleanup",), "owned_process_stopped", False))
+        for name, path, field, value in mutations:
+            changed = deepcopy(evidence)
+            target = changed["product-gui/native-parent-predicate.json"]
+            for key in path:
+                target = target[key]
+            target[field] = value
+            with self.subTest(name=name), binary_archive(changed) as archive, self.assertRaises(RuntimeError):
+                package.validate_native_parent_boundaries(archive, changed["product-gui/native.json"], core_hash, ui_hash)
+        for code in ("control_connect", "server_identity"):
+            changed = deepcopy(evidence)
+            report = changed["product-gui/native-parent-predicate.json"]
+            report["reply"]["error"]["code"] = code
+            report["attempt"]["stdout"] = json.dumps(report["reply"])
+            changed["product-gui/native-untrusted-parent.json"] = deepcopy(report["reply"])
+            with self.subTest(code=code), binary_archive(changed) as archive, self.assertRaisesRegex(RuntimeError, "exact ui_image_mismatch"):
+                package.validate_native_parent_boundaries(archive, changed["product-gui/native.json"], core_hash, ui_hash)
+
+    def test_direct_ui_boundary_requires_fresh_unchanged_state_and_actual_attempt(self):
+        core_hash, ui_hash = "a" * 64, "b" * 64
+        evidence = binary_evidence(core_hash, ui_hash)
+        mutations = (("scope", (), "scope", "independent_ui_parent_predicate_fixture"),
+                     ("counted-as-parent", (), "counts_as_parent_predicate_pass", True),
+                     ("changed-pid", ("after",), "pid", 101),
+                     ("changed-epoch", ("after",), "core_epoch", "33333333-3333-4333-8333-333333333333"),
+                     ("pending", ("after",), "pending_count", 1),
+                     ("executions", ("before",), "execution_count", 1),
+                     ("agents", ("after",), "real_agents_l0", 6),
+                     ("flags", ("after",), "false_capability_flags", 34),
+                     ("stale", ("after",), "status_cache_invalidated_by_readonly_history", False),
+                     ("authority", ("after", "authority_table_counts"), "s_grants", 1),
+                     ("classification", (), "classification", "control_connect"))
+        for name, path, field, value in mutations:
+            changed = deepcopy(evidence)
+            target = changed["product-gui/native-direct-boundary.json"]
+            for key in path:
+                target = target[key]
+            target[field] = value
+            with self.subTest(name=name), binary_archive(changed) as archive, self.assertRaises(RuntimeError):
+                package.validate_native_parent_boundaries(archive, changed["product-gui/native.json"], core_hash, ui_hash)
+        for field, value in (("status", 1), ("stdout", json.dumps({"ok": True, "result": {}})), ("error", {"code": "ETIMEDOUT"})):
+            changed = deepcopy(evidence)
+            changed["product-gui/native-untrusted-parent-attempt.json"][field] = value
+            with self.subTest(attempt=field), binary_archive(changed) as archive, self.assertRaises(RuntimeError):
+                package.validate_native_parent_boundaries(archive, changed["product-gui/native.json"], core_hash, ui_hash)
+
+    def test_token_only_direct_rejection_is_derived_from_actual_stderr(self):
+        core_hash, ui_hash = "a" * 64, "b" * 64
+        evidence = binary_evidence(core_hash, ui_hash)
+        identity = {"expected_server_pid_matches": True, "principal_matches": False, "image_sha256_matches": True,
+                    "principal_fields": {name: name != "token_privileges_matches" for name in package.PRINCIPAL_FIELDS},
+                    "privilege_luid_set_matches": True}
+        direct = evidence["product-gui/native-direct-boundary.json"]
+        direct.pop("reply")
+        direct.update(classification="token_privilege_attributes_rejected_before_parent_predicate", identity=identity,
+                      transport={"attempts": 259, "last_error": "server_identity", "elapsed_ms": 10024}, error_code="control_connect")
+        attempt = evidence["product-gui/native-untrusted-parent-attempt.json"]
+        lines = ["server_identity_mismatch:" + json.dumps(identity),
+                 "control_connect_failed attempts=259 last_error=server_identity elapsed_ms=10024",
+                 json.dumps({"code": "control_connect", "message": "受控测试未满足条件；已停止新的派发。"})]
+        attempt.update(status=1, stdout="", stderr="\n".join(lines) + "\n", elapsed_ms=10047)
+        with binary_archive(evidence) as archive:
+            package.validate_native_parent_boundaries(archive, evidence["product-gui/native.json"], core_hash, ui_hash)
+        for variant in ("extra-line", "missing-line", "transport", "report-only", "pid", "image", "luid-set", "sid", "attributes", "missing-independent"):
+            changed = deepcopy(evidence)
+            report = changed["product-gui/native-direct-boundary.json"]
+            output = changed["product-gui/native-untrusted-parent-attempt.json"]
+            if variant == "extra-line": output["stderr"] += "unexplained\n"
+            elif variant == "missing-line": output["stderr"] = "\n".join(lines[1:])
+            elif variant == "transport": output["stderr"] = output["stderr"].replace("attempts=259", "attempts=260")
+            elif variant == "report-only": report["transport"]["elapsed_ms"] = 1
+            elif variant == "missing-independent": changed.pop("product-gui/native-parent-predicate.json")
+            else:
+                comparison = report["identity"]
+                if variant in ("pid", "image", "luid-set"):
+                    comparison[{"pid":"expected_server_pid_matches", "image":"image_sha256_matches", "luid-set":"privilege_luid_set_matches"}[variant]] = False
+                else:
+                    comparison["principal_fields"]["sid_matches" if variant == "sid" else "token_privileges_matches"] = variant == "attributes"
+                output["stderr"] = "\n".join(["server_identity_mismatch:" + json.dumps(comparison), *lines[1:]])
+            with self.subTest(variant=variant), binary_archive(changed) as archive, self.assertRaises(RuntimeError):
+                package.validate_native_parent_boundaries(archive, changed["product-gui/native.json"], core_hash, ui_hash)
 
     def test_audit_canary_requires_same_session_full_chain_and_zero_authority(self):
         core_hash, ui_hash = "a" * 64, "b" * 64
