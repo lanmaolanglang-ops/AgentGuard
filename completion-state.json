@@ -3,17 +3,17 @@
   "branch": "codex/p1a-completion",
   "baseline_commit": "f379dad",
   "objective": "P1-A integrated completion under unchanged frozen acceptance contracts",
-  "status": "in_progress",
+  "status": "in_progress_remote_native_cli_diagnosis",
   "tasks": {
     "T01": "integration worktree created; I04 merged into S1; Observe and audit/source evidence saved in local commit",
-    "T02": "unified workspace, SQLite configuration, original historical wrappers and verification entry implemented; 2244e325 remote passed 19 gates, then failed ui-install; historical and clean-room stages were not reached in that run",
+    "T02": "6ce55e8 full local historical wrappers and same-HEAD clean-room PASS; independently verified 609 outer members and nested historical/reproduction archives. Remote full acceptance still blocked at native CLI negative case.",
     "T03": "actual runtime policy and typed ledger connected; parameter/native/hard-deny classification tests passed",
-    "T04": "S2-S4 approved; strict Cancel execution/generation/reason/original-deadline contract implemented and independently reviewed. Six new unit tests, strict workspace Clippy and four actual process groups (normal/cancel/cancel-ack-only/expired-before-launch) PASS. Final same-candidate 26-group regression pending.",
-    "T05": "I08 fixed five-field canary passed through actual Core append, DB/WAL scan, same-session reopened native UI and real export in audit-canary-native-4; retained artifacts pass packaging validation; final candidate rerun required. WAL observed after append checkpoint, 0 bytes.",
-    "T06": "20 browser contracts PASS including source-gap/truncated/pruned warnings; 4 native boundary tests and 18 native GUI checks PASS in development diagnostics; final same-commit rerun pending.",
-    "T07": "independent lease runtimes, nonrenewable deadlines and Job lifecycle implemented; 2244e325 sha2-only dev optimization retained all identity checks and deadlines; remote diagnostic 47288986338 passed 9/9 with initial lease exchanges 39-53 ms; final updated-candidate acceptance pending",
-    "T08": "2244e325 remote integrated run passed 27 Observe tests, 1248 event-v2 checks with zero invalid outputs, and all 6 native Observe GUI checks; final updated-candidate rerun pending",
-    "T09": "C2 adapter passed remotely. After 330c899 initial-heartbeat timeouts, 2244e325 diagnostic run 47288986338 passed 9/9; integrated run 47288986362 passed 19 gates and 26/26 process groups, then FAILED ui-install with ENOTCACHED for vite-8.4.1.tgz. Explicit shared npm cache and consistent npm.cmd/cwd preparation fix is not validated by these runs. No final same-candidate P1-A PASS.",
+    "T04": "6ce55e8 local original and clean-room 26/26 process groups PASS, including strict Cancel and all approved S2-S4 cases; final remote candidate acceptance pending.",
+    "T05": "6ce55e8 local original and clean-room same-record five-field Core/DB/WAL/reopened UI/export canary PASS; WAL observed after ordinary append checkpoint, 0 bytes. Final remote native path incomplete.",
+    "T06": "6ce55e8 local original and clean-room: 20 browser, 4 native unit, 18 actual native GUI PASS. Same SHA remote native fails parsing untrusted CLI empty stdout after first three checks; process facts instrumentation added without relaxing assertions.",
+    "T07": "6ce55e8 full local and clean-room process lifecycle PASS; original local withheld heartbeat observed stop 3091 ms including control IPC. Full remote product GUI acceptance pending.",
+    "T08": "6ce55e8 local original/clean-room and remote: Observe 27 tests, 1248 schema checks, zero invalid, 6 native GUI checks PASS. Real-client certification remains untested.",
+    "T09": "6ce55e8 complete local PASS including original historical wrappers and clean-room; ZIP a0d3ea46f27479622f52e84c6eb08a7d38d7ec46dc4f6ea5619a308315c74b90 independently verified. Remote run 47302110394 FAIL at product-gui after 27 PASS gates; historical/clean-room NOT RUN. No final P1-A PASS.",
     "T10": "read-only preflight completed; no verified VM rollback environment, I02-B/I07-A NOT-TESTED"
   },
   "owners": {
@@ -23,8 +23,8 @@
     "observe_security_audit": "Observe productization, native Tauri UI, GUI validation"
   },
   "blockers": [
-    "No single final committed candidate has passed full local and remote integrated acceptance with original historical wrappers and clean-room reproduction.",
-    "cafbee8 full CI 47301610239 rejected runner.temp in job.env before creating any jobs. Runtime cache initialization via RUNNER_TEMP/GITHUB_ENV is fixed locally and requires a new committed run."
+    "Remote native untrusted CLI negative case failed on 6ce55e8; original child process status/stderr were not retained, so transport root cause is unresolved.",
+    "No candidate has complete passing local and remote acceptance plus final artifact review."
   ],
   "formal_accepted_nodes": [
     "I01",
@@ -37,11 +37,11 @@
   ],
   "formal_agent_level": "L0",
   "next_actions": [
-    "commit runtime npm-cache environment initialization and rerun complete same-commit local and remote acceptance",
-    "freeze and commit all released candidate sources after final CI/independent review",
-    "run tools/verify_completion.py --historical --clean-room from clean committed candidate",
-    "verify candidate remote CI conclusion and commit identity; update 27-node/46-AT acceptance mapping from final evidence",
-    "produce reviewed runnable package and SHA256 evidence with accurate remaining boundaries"
+    "capture exact native untrusted CLI process facts and reproduce the remote failure without weakening ui_image_mismatch assertions",
+    "fix any identified transport or harness defect and freeze a committed candidate",
+    "run complete same-commit local and remote historical/clean-room acceptance",
+    "update 27-node/46-AT matrix and eight dimensions only after final evidence adjudication",
+    "produce final reviewed runtime package, privacy receipt, hashes and integration PR"
   ],
   "diagnostic_evidence": {
     "preparation_lease": ".work/completion/preparation-lease-3/summary.json (3 PASS; before final closure changes)",
@@ -70,7 +70,15 @@
     "ui_gap_contract": ".work/completion/ui-gap-contract-20/playwright.json: 20/20 PASS, no unexpected/flaky/skipped; SHA256 2751f5a6ae5bd38eef91aeaad3d26f75a833b7239b61af6253b06f01ba20184f",
     "packaging_canary": "13 packaging tests PASS, including content/hash/session/ingest/source-sequence/history-boundary tamper rejection; actual native-4 artifacts validated against the same rules.",
     "strict_cancel_contract": ".work/completion/cancel-contract-process-1/summary.json: 4/4 PASS; Core SHA256 8f81e670324d7ef18d83edd663c9ae540aefffc4e03f2b6d057cc86a586ea007. Six unit tests, fmt and strict workspace/all-targets Clippy PASS; independent read-only review found no remaining blocking defect. Final full regression pending.",
-    "cafbee8_invalid_ci": "Remote 47301610239: workflow syntax/expressions rejected at line 16 runner.temp, jobs=0, artifacts=0; no tests ran. Local .work/completion/cafbee8cd877-06d34902/interruption.json records deliberate stop after first-batch PASS. This is not final candidate evidence."
+    "cafbee8_invalid_ci": "Remote 47301610239: workflow syntax/expressions rejected at line 16 runner.temp, jobs=0, artifacts=0; no tests ran. Local .work/completion/cafbee8cd877-06d34902/interruption.json records deliberate stop after first-batch PASS. This is not final candidate evidence.",
+    "6ce55e8_local_complete": {
+      "archive": ".work/completion/6ce55e8920d4-52f1645d.zip",
+      "sha256": "a0d3ea46f27479622f52e84c6eb08a7d38d7ec46dc4f6ea5619a308315c74b90",
+      "audit": ".work/completion/6ce55e8-local-complete-audit.json",
+      "result": "PASS; 609 member hashes and nested historical/clean-room validated; package --check PASS"
+    },
+    "6ce55e8_remote_native_failure": ".work/completion/ci-47302110394/analysis.json: exact head/dirty=false, platform digest and 605 member hashes verified; native JSON.parse at line 135 on untrusted CLI stdout failed. Exit/status/stderr absent; root cause unresolved.",
+    "6ce55e8_relocated_package": ".work/completion/6ce55e8-relocated-diagnostic/summary.json: 9/9 PASS, sibling Core discovered without override, real fixed denial, clean shutdown, runtime bytes unchanged. Diagnostic candidate only; remote failed."
   },
   "disclosures": [
     "Heartbeat confirms only its authenticated channel health; a stalled business thread with live lease thread remains bounded by absolute 120-second deadline.",
@@ -78,7 +86,7 @@
     "UI supply-chain review occurred after initial prototype execution; reviewed fixed candidate verification remains required.",
     "2244e325 diagnostic and integrated runs have different verified binary hashes; each result belongs to its own artifact. Neither covers subsequent cache, canary or other worktree changes."
   ],
-  "last_verified_remote_head": "2244e32587b7529d9ff433f0b70deeb48f18faa7",
+  "last_verified_remote_head": "6ce55e8920d4c4b8521a81d80358936c4f30b1c2",
   "final_p1a_pass": false,
   "engineering_milestone_commit": "d62171b"
 }

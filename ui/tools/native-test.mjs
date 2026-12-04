@@ -130,9 +130,16 @@ try{
   requireFact(canaryRecord?.verification==='historical_structure_only'&&canaryRecord.event.event_type==='task.updated','reopened_canary_history_record');
   requireFact(typeof canaryRecord.event.correlation_id==='string','canary_history_correlation');
   canaryReopened=canaryHelper('scan',['--ingest-seq',String(canarySeed.ingest_seq)]);
+  const unauthorizedStarted=Date.now();
   const unauthorized=spawnSync(core,['completion-client','--session',session,'--request','{"op":"status"}'],{windowsHide:true,encoding:'utf8',timeout:35000});
   scanBytes(unauthorized.stdout||'');scanBytes(unauthorized.stderr||'');
-  const deniedBridge=JSON.parse(unauthorized.stdout);expect(deniedBridge.ok).toBe(false);expect(deniedBridge.error.code).toBe('ui_image_mismatch');
+  if(unauthorized.error)scanBytes(unauthorized.error.message);
+  const unauthorizedAttempt={request:{op:'status'},elapsed_ms:Date.now()-unauthorizedStarted,status:unauthorized.status??null,signal:unauthorized.signal??null,error:unauthorized.error?{code:unauthorized.error.code??null,message:unauthorized.error.message}:null,stdout:unauthorized.stdout||'',stderr:unauthorized.stderr||''};
+  scanBytes(JSON.stringify(unauthorizedAttempt));
+  await writeSafeJson('native-untrusted-parent-attempt.json',unauthorizedAttempt);
+  requireFact(!unauthorized.error&&unauthorized.status===0,'untrusted_cli_process_failed');
+  requireFact(unauthorizedAttempt.stdout.trim().length>0,'untrusted_cli_empty_stdout');
+  const deniedBridge=JSON.parse(unauthorizedAttempt.stdout);expect(deniedBridge.ok).toBe(false);expect(deniedBridge.error.code).toBe('ui_image_mismatch');
   await writeSafeJson('native-untrusted-parent.json',deniedBridge);addCheck('untrusted_cli_parent_rejected');
   await expect(main.locator('.level')).toHaveText(Array(7).fill('L0 · 未接入'));addCheck('seven_real_agents_l0');
   uiaInspect('提出固定测试读取');
