@@ -5,7 +5,7 @@
   "scope": "Frozen 27-node plan and 46 global ATs; current P1-A development candidate only",
   "worktree": "D:\\AgentGuard-P1A",
   "branch": "codex/p1a-completion",
-  "observed_head": "92d610e61e2743fc37a0e0e3a53c5bdd54e7d47a",
+  "observed_head": "16c2baca64729a6ff4f84f2fbde49c6a4780feca",
   "observed_worktree_dirty": true,
   "final_commit": null,
   "final_evidence_sha256": null,
@@ -201,6 +201,22 @@
       "head": "92d610e61e2743fc37a0e0e3a53c5bdd54e7d47a",
       "final_candidate_evidence": false,
       "error": "RuntimeError: historical test missing or not passed: S1/f04_nonce_collision_bound_and_request_conflicts"
+    },
+    {
+      "path": ".work/completion/16c2baca6472-554b925c/summary.json",
+      "sha256": "54659a843397df8e7560b28b228e206e8cc6c0e9fad82d90bf37802f801f5f52",
+      "status": "FAIL",
+      "head": "16c2baca64729a6ff4f84f2fbde49c6a4780feca",
+      "final_candidate_evidence": false,
+      "scope": "Unmodified unified run stopped at localized C2 output decoding"
+    },
+    {
+      "path": ".work/completion/c2-adapter-independent-20261204/c2.stdout.json",
+      "sha256": "301a735a003e90c330a248ed65d974fd42a1a5621b45dd602cf02a474873be19",
+      "status": "PASS",
+      "head": "16c2baca64729a6ff4f84f2fbde49c6a4780feca",
+      "final_candidate_evidence": false,
+      "scope": "Equivalent original C2 runtime assertions; byte-preserving static-link adapter in development checkout"
     }
   ],
   "nodes": [

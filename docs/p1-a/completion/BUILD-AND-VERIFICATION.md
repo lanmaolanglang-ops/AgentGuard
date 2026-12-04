@@ -40,7 +40,7 @@ Core 进程、Observe 原生窗口和产品 GUI 的 JSON、日志及截图均通
 | I04、I05、G0、I06-D | 从相应历史 Git 提交提取原测试函数名，逐一要求通过；保留 36 个 G0 编号、7 个强退点、64 状态对及 SQLite 扩展关闭/静态链接证据 |
 | S1 F01–F24 | 原 S1 测试与独立 Python SQLite 只读快照；直接调用原 report_schema 和 old_writer_probe 检查 schema、快照摘要、旧 writer 拒绝 v4 且原文件字节不变 |
 | Python/Node/Rust 加密一致性 | 原 21 向量及 6 个组合域验证 |
-| C2 | 原完整 run.py，额外 fmt/Clippy，固定源及候选 HEAD 校验 |
+| C2 | 原 run.py 保持原字节；候选使用 verify_c2_candidate.py 等效构建入口，静态链接标记按精确 ASCII 字节核验，保留原始编译输出与哈希。原全部来源、固定版本、锁、运行正反例、WAL/回退及候选 HEAD 检查不变；额外 5 项适配测试及 fmt/Clippy，差异与等效性依据见 [C2-OUTPUT-ADAPTER.md](C2-OUTPUT-ADAPTER.md) |
 | Observe、新 Core、产品 UI | `tools/test_observe.py` 同轮运行至少 27 个回归测试及 1,248 条 event-v2 校验，要求零不合格输出；进程/GUI验收、前端 test/build、Tauri fmt/Clippy/build/test 分别记录结果 |
 | UI 增量供应链 | 核对归档证据清单、405 个 Rust registry pins 与本地归档摘要、85 个 npm 锁条目与 30 个当前安装包、构建脚本/原生文件摘要、公告查询与维护告警处置；固定审查快照不冒充本次在线查询 |
 | 历史包装流程 | --historical 在固定原 S1 和 I06-D 提交的短路径 checkout 原样执行完整 verify_i06_s（内部包括 I06-D、G0、C2、首批），保存完整原包装证据 |

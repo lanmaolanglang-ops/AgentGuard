@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -20,11 +21,29 @@ ROOT = Path(__file__).resolve().parents[1]
 GUIDE = "docs/p1-a/completion/START-AND-STOP-ZH.md"
 REQUIRED_GATES = {
     "ancestry-s1", "ancestry-i04", "workspace-metadata", "workspace-and-first-batch", "workspace-evidence",
-    "sqlite-crate-directory-entry", "six-domains", "frozen-vectors", "c2-probe",
+    "sqlite-crate-directory-entry", "six-domains", "frozen-vectors", "c2-adapter-tests", "c2-probe",
     "c2-format", "c2-clippy", "observe-tests", "core-processes", "observe-gui",
     "ui-install", "ui-metadata", "ui-test", "ui-build", "tauri-fmt",
     "tauri-clippy", "tauri-build", "tauri-test", "product-gui",
     "original-s1-d-g0-wrappers", "clean-reproduction", "packaging-tests",
+}
+REPRODUCTION_GATES = REQUIRED_GATES - {"original-s1-d-g0-wrappers", "clean-reproduction"}
+PROCESS_CHECKS = {
+    "normal", "denied-and-stale", "protocol", "forged-preparation", "prepare-before-spawn",
+    "heartbeat-timeout", "preparation-closure-failure", "approval-ledger-failure",
+    "broker-after-reserve", "broker-before-launch", "consume-response-lost", "consume-take-lost",
+    "observer-missing", "forged-worker-success", "worker-failure", "duplicate-launch",
+    "expired-before-launch", "cancel", "cancel-ack-only", "crash-pending", "crash-running",
+    "restart-broker", "restart-worker", "audit-before-approve", "audit-after-reserve", "pending-expiry",
+}
+NATIVE_CHECKS = {
+    "native_windows_uia_identity", "native_least_privilege_capabilities", "actual_core_start_via_uia",
+    "untrusted_cli_parent_rejected", "seven_real_agents_l0", "native_approval_default_reject_focus",
+    "actual_core_deny_before_launch", "actual_single_use_approval_and_observed_execution",
+    "native_floating_window", "approval_window_reopens_after_close", "actual_i08_readonly_replay",
+    "actual_redacted_page_export", "actual_core_retention_settings", "actual_disconnect_disables_permission",
+    "actual_restart_no_authorization_restoration", "historical_replay_explicit_mac_boundary",
+    "ui_close_preserves_core_and_reopen_reconnects",
 }
 FORBIDDEN_PARTS = {".git", ".work", ".venv", "node_modules", "target", "__pycache__",
                    "sessions", "session", "captures", "capture", "raw", "raw-logs", "credentials"}
@@ -124,13 +143,16 @@ def checked_manifest(archive, entries):
     return manifest
 
 
-def validate_summary(summary, head):
+def validate_summary(summary, head, *, reproduction=False):
     require(summary.get("result") == "PASS" and summary.get("dirty") is False,
             "only clean, final PASS evidence is eligible")
     require(summary.get("head") == head, "verification HEAD differs from candidate HEAD")
     gates = summary.get("gates", {})
-    require(REQUIRED_GATES <= set(gates), "a required unified acceptance gate is absent")
+    required = REPRODUCTION_GATES if reproduction else REQUIRED_GATES
+    require(required <= set(gates), "a required unified acceptance gate is absent")
     require(all(value.get("result") == "PASS" for value in gates.values()), "an acceptance gate did not pass")
+    if reproduction:
+        return
     require(isinstance(summary.get("historical_wrappers"), dict)
             and summary["historical_wrappers"].get("result") == "PASS",
             "final packaging requires passing original historical wrappers")
@@ -144,11 +166,27 @@ def json_member(archive, name):
     return json.loads(archive.read(name).decode("utf-8-sig"))
 
 
+def validate_clean_reproduction(archive, head):
+    require("clean-reproduction.zip" in archive.namelist(), "clean-room reproduction archive is absent")
+    with ZipFile(io.BytesIO(archive.read("clean-reproduction.zip"))) as clean:
+        entries = archive_index(clean)
+        checked_manifest(clean, entries)
+        validate_summary(json_member(clean, "summary.json"), head, reproduction=True)
+
+
+def complete_checks(values, expected, message):
+    require(isinstance(values, list) and all(isinstance(value, str) for value in values)
+            and len(values) == len(expected) and set(values) == expected, message)
+
+
 def validate_binaries(archive, manifest, core, ui):
     process = json_member(archive, "core-processes/summary.json")
-    require(process.get("status") == "PASS" and process.get("checks")
+    require(process.get("status") == "PASS" and isinstance(process.get("checks"), list)
+            and all(isinstance(row, dict) for row in process["checks"])
             and all(row.get("status") == "PASS" for row in process["checks"]),
             "actual process verification failed or is absent")
+    complete_checks([row.get("id") for row in process["checks"]], PROCESS_CHECKS,
+                    "actual process verification does not contain every unique required case")
     require(process.get("real_agents_tested") is False and process.get("os_isolation_verified") is False,
             "package scope differs from reviewed synthetic scope")
     core_sha = sha(core)
@@ -160,6 +198,9 @@ def validate_binaries(archive, manifest, core, ui):
     native = json_member(archive, "product-gui/native.json")
     require(tests.get("result") == native.get("result") == "PASS" and tests.get("contract_only") is False,
             "actual native GUI evidence is missing")
+    complete_checks(native.get("checks"), NATIVE_CHECKS,
+                    "actual native GUI verification does not contain every unique required check")
+    require(native.get("errors") == [], "native GUI evidence contains errors or omits error status")
     binaries = json_member(archive, "product-gui/native-binaries.json")
     actual = {}
     for row in binaries:
@@ -168,6 +209,9 @@ def validate_binaries(archive, manifest, core, ui):
         actual[name] = row["sha256"]
     require(actual.get("agentguard-core.exe") == core_sha, "GUI used a different Core binary")
     require(actual.get("agentguard-desktop.exe") == ui_sha, "UI differs from native-tested binary")
+    require(manifest.get("product-gui/bin/agentguard-core.exe") == core_sha
+            and manifest.get("product-gui/bin/agentguard-desktop.exe") == ui_sha,
+            "native-tested binaries were not retained exactly in the verified evidence")
     return {"agentguard-core.exe": core_sha, "agentguard-desktop.exe": ui_sha}
 
 
@@ -189,6 +233,7 @@ def validate(args):
         manifest = checked_manifest(archive, entries)
         summary = json_member(archive, "summary.json")
         validate_summary(summary, head)
+        validate_clean_reproduction(archive, head)
         binaries = validate_binaries(archive, manifest, core, ui)
     tracked = set(git("ls-tree", "-r", "--name-only", "-z", head).decode("utf-8").rstrip("\0").split("\0"))
     require({GUIDE, "requirements-ci.lock", "observe/README.md", "observe/launch.py",
@@ -223,7 +268,7 @@ def filtered_evidence(source, destination, head, source_sha):
             else:
                 excluded.append(record)
         provenance = {"head": head, "original_evidence_sha256": source_sha,
-                      "scope": "Selected synthetic verification facts and screenshots; no live session stores, raw agent captures, databases, keys, binaries or process logs",
+                      "scope": "Selected synthetic verification artifacts and screenshots; filtered by path and extension, with included and excluded members recorded below",
                       "included": included, "excluded": excluded}
         provenance_bytes = (json.dumps(provenance, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
         result.writestr("PACKAGED-EVIDENCE.json", provenance_bytes)

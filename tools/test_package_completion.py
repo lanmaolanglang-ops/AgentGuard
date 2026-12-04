@@ -1,6 +1,7 @@
 """In-memory packaging boundary checks; never create a release package."""
 import io
 import json
+from copy import deepcopy
 from pathlib import Path
 import tempfile
 import unittest
@@ -10,14 +11,43 @@ from zipfile import ZipFile
 from tools import package_completion as package
 
 
-def archive_of(files):
+def archive_bytes(files):
     target = io.BytesIO()
     with ZipFile(target, "w") as archive:
         for name, data in files.items():
             archive.writestr(name, data)
         archive.writestr("SHA256SUMS", "".join(f"{package.digest(data)}  {name}\n" for name, data in files.items()))
-    target.seek(0)
-    return ZipFile(target)
+    return target.getvalue()
+
+
+def archive_of(files):
+    return ZipFile(io.BytesIO(archive_bytes(files)))
+
+
+def binary_evidence(core_hash, ui_hash):
+    return {
+        "core-processes/summary.json": {
+            "status": "PASS", "exe_sha256": core_hash,
+            "checks": [{"id": name, "status": "PASS"} for name in sorted(package.PROCESS_CHECKS)],
+            "real_agents_tested": False, "os_isolation_verified": False,
+        },
+        "product-gui/tests.json": {"result": "PASS", "contract_only": False},
+        "product-gui/native.json": {"result": "PASS", "checks": sorted(package.NATIVE_CHECKS), "errors": []},
+        "product-gui/native-binaries.json": [
+            {"path": "C:\\test\\agentguard-core.exe", "sha256": core_hash},
+            {"path": "C:\\test\\agentguard-desktop.exe", "sha256": ui_hash},
+        ],
+    }
+
+
+def binary_manifest(core_hash, ui_hash):
+    return {"core-processes/bin/agentguard-core.exe": core_hash,
+            "product-gui/bin/agentguard-core.exe": core_hash,
+            "product-gui/bin/agentguard-desktop.exe": ui_hash}
+
+
+def binary_archive(evidence):
+    return archive_of({name: json.dumps(value).encode() for name, value in evidence.items()})
 
 
 class PackagingBoundaries(unittest.TestCase):
@@ -66,19 +96,66 @@ class PackagingBoundaries(unittest.TestCase):
 
     def test_core_ui_and_gui_core_hashes_must_match(self):
         core_hash, ui_hash = "a" * 64, "b" * 64
-        process = {"status": "PASS", "exe_sha256": core_hash, "checks": [{"status": "PASS"}],
-                   "real_agents_tested": False, "os_isolation_verified": False}
-        files = {"core-processes/summary.json": json.dumps(process).encode(),
-                 "product-gui/tests.json": b'{"result":"PASS","contract_only":false}',
-                 "product-gui/native.json": b'{"result":"PASS"}',
-                 "product-gui/native-binaries.json": json.dumps([
-                     {"path": "C:\\test\\agentguard-core.exe", "sha256": core_hash},
-                     {"path": "C:\\test\\agentguard-desktop.exe", "sha256": ui_hash}]).encode()}
-        manifest = {"core-processes/bin/agentguard-core.exe": core_hash}
-        with archive_of(files) as archive, patch.object(package, "sha", side_effect=[core_hash, ui_hash]):
+        evidence = binary_evidence(core_hash, ui_hash)
+        manifest = binary_manifest(core_hash, ui_hash)
+        with binary_archive(evidence) as archive, patch.object(package, "sha", side_effect=[core_hash, ui_hash]):
             package.validate_binaries(archive, manifest, Path("core"), Path("ui"))
-        with archive_of(files) as archive, patch.object(package, "sha", side_effect=["c" * 64, ui_hash]), self.assertRaises(RuntimeError):
+        with binary_archive(evidence) as archive, patch.object(package, "sha", side_effect=["c" * 64, ui_hash]), self.assertRaises(RuntimeError):
             package.validate_binaries(archive, manifest, Path("core"), Path("ui"))
+
+    def test_process_case_coverage_cannot_be_partial_duplicated_or_unnamed(self):
+        core_hash, ui_hash = "a" * 64, "b" * 64
+        evidence = binary_evidence(core_hash, ui_hash)
+        checks = evidence["core-processes/summary.json"]["checks"]
+        for replacement in (checks[:1], checks[:-1] + [checks[0]], [{"status": "PASS"}],
+                            [{**row, "id": "unknown"} if i == 0 else row for i, row in enumerate(checks)]):
+            changed = deepcopy(evidence)
+            changed["core-processes/summary.json"]["checks"] = replacement
+            with binary_archive(changed) as archive, self.assertRaisesRegex(RuntimeError, "every unique required case"):
+                package.validate_binaries(archive, binary_manifest(core_hash, ui_hash), Path("core"), Path("ui"))
+
+    def test_native_coverage_and_error_status_are_required(self):
+        core_hash, ui_hash = "a" * 64, "b" * 64
+        evidence = binary_evidence(core_hash, ui_hash)
+        checks = evidence["product-gui/native.json"]["checks"]
+        for replacement in ({"result": "PASS"}, {"checks": checks[:1]},
+                            {"checks": checks[:-1] + [checks[0]]}, {"errors": ["failed"]}, {"errors": None}):
+            changed = deepcopy(evidence)
+            changed["product-gui/native.json"].update(replacement)
+            if replacement == {"result": "PASS"}:
+                changed["product-gui/native.json"] = replacement
+            with binary_archive(changed) as archive, patch.object(package, "sha", side_effect=[core_hash, ui_hash]), self.assertRaises(RuntimeError):
+                package.validate_binaries(archive, binary_manifest(core_hash, ui_hash), Path("core"), Path("ui"))
+
+    def test_retained_gui_binaries_must_match_tested_hashes(self):
+        core_hash, ui_hash = "a" * 64, "b" * 64
+        evidence = binary_evidence(core_hash, ui_hash)
+        for name in ("agentguard-core.exe", "agentguard-desktop.exe"):
+            for expected in (None, "c" * 64):
+                manifest = binary_manifest(core_hash, ui_hash)
+                manifest[f"product-gui/bin/{name}"] = expected
+                with binary_archive(evidence) as archive, patch.object(package, "sha", side_effect=[core_hash, ui_hash]), self.assertRaisesRegex(RuntimeError, "retained exactly"):
+                    package.validate_binaries(archive, manifest, Path("core"), Path("ui"))
+
+    def test_nested_clean_reproduction_must_be_complete_and_same_head(self):
+        head = "a" * 40
+        good = {"result": "PASS", "dirty": False, "head": head,
+                "gates": {name: {"result": "PASS"} for name in package.REPRODUCTION_GATES}}
+        with archive_of({"clean-reproduction.zip": archive_bytes({"summary.json": json.dumps(good).encode()})}) as archive:
+            package.validate_clean_reproduction(archive, head)
+        for changes in ({"head": "b" * 40}, {"dirty": True}, {"result": "DEVELOPMENT PASS"},
+                        {"gates": {}}, {"gates": {**good["gates"], "core-processes": {"result": "FAIL"}}}):
+            nested = archive_bytes({"summary.json": json.dumps({**good, **changes}).encode()})
+            with archive_of({"clean-reproduction.zip": nested}) as archive, self.assertRaises(RuntimeError):
+                package.validate_clean_reproduction(archive, head)
+        with archive_of({"summary.json": b"{}"}) as archive, self.assertRaisesRegex(RuntimeError, "archive is absent"):
+            package.validate_clean_reproduction(archive, head)
+        corrupt = io.BytesIO()
+        with ZipFile(corrupt, "w") as archive:
+            archive.writestr("summary.json", json.dumps(good))
+            archive.writestr("SHA256SUMS", f"{'f' * 64}  summary.json\n")
+        with archive_of({"clean-reproduction.zip": corrupt.getvalue()}) as archive, self.assertRaisesRegex(RuntimeError, "member changed"):
+            package.validate_clean_reproduction(archive, head)
 
     def test_filtered_evidence_retains_original_and_derived_digests(self):
         with tempfile.TemporaryDirectory(prefix="agentguard-package-test-") as temp:

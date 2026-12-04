@@ -321,7 +321,7 @@ def main():
         evidence_log = gate("workspace-evidence", ["cargo", "test", "--workspace", "--locked", "--offline", "--", "--show-output"])
         summary["historical_regressions"] = historical_tests(log, evidence_log)
         links = list((ROOT / "target/debug/build").glob("libsqlite3-sys-*/output"))
-        require(links and all("cargo:rustc-link-lib=static=sqlite3" in p.read_text(encoding="utf-8") for p in links), "SQLite static link evidence missing")
+        require(links and all(b"cargo:rustc-link-lib=static=sqlite3" in p.read_bytes() for p in links), "SQLite static link evidence missing")
         summary["sqlite_static_link_outputs"] = [{"path": str(p.relative_to(ROOT)), "sha256": sha(p)} for p in links]
         gate("sqlite-crate-directory-entry", ["cargo", "test", "--locked", "--offline", "-p",
              "agentguard-synthetic-ledger", "--lib", "tests::sqlite_build_omits_extension_loading_and_enforces_writer_pragmas",
@@ -336,8 +336,8 @@ def main():
         paths = sorted((out / "observations").glob("F*.json"))
         observations = [(p, json.loads(p.read_text(encoding="utf-8"))) for p in paths]
         s1.report_schema(out, observations)
-        # A short sibling path avoids MSVC ANSI diagnostics caused by deeply
-        # nested checkout paths, and cannot inherit the candidate Cargo config.
+        # A short sibling path avoids nested build-path limits and cannot
+        # inherit the candidate Cargo configuration.
         baseline = ROOT.parent / f"AGD-{head[:8]}"
         if not baseline.exists():
             gate("baseline-checkout", ["git", "worktree", "add", "--detach", str(baseline), D])
@@ -352,7 +352,8 @@ def main():
             require(evidence, f"missing {label} independent SQLite evidence")
             matrix[label] = evidence
         summary["s1"] = {"cases": 24, "read_only_snapshots": len(observations), "matrix": matrix, "old_writer_v3_v4": "PASS"}
-        c2 = json.loads(gate("c2-probe", [sys.executable, "-B", "probes/i05-c2/run.py"]))
+        gate("c2-adapter-tests", [sys.executable, "-B", "tools/test_verify_c2_candidate.py", "-v"])
+        c2 = json.loads(gate("c2-probe", [sys.executable, "-B", "tools/verify_c2_candidate.py", "--output", str(out / "c2-build-evidence")]))
         require(c2["result"] == "PASS" and c2["head"] == head, "C2 candidate mismatch")
         require(c2["build"]["sqlite_amalgamation_sha3_256"] == summary["supply_chain"]["sqlite_amalgamation_sha3_256"], "C2/ledger SQLite differ")
         gate("c2-format", ["cargo", "fmt", "--manifest-path", "probes/i05-c2/Cargo.toml", "--", "--check"])
