@@ -1,0 +1,1699 @@
+{
+  "schema_version": "1.0",
+  "report_status": "NOT FINAL",
+  "generated_on": "2026-12-04",
+  "scope": "Frozen 27-node plan and 46 global ATs; current P1-A development candidate only",
+  "worktree": "D:\\AgentGuard-P1A",
+  "branch": "codex/p1a-completion",
+  "observed_head": "d62171b78e078d9c259a56ebab0298455ca60cf0",
+  "observed_worktree_dirty": true,
+  "final_commit": null,
+  "final_evidence_sha256": null,
+  "final_ci": null,
+  "final_clean_checkout": null,
+  "frozen_sources": {
+    "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md": "81a16f6d7122b8bba8030e98ffeff53263cbe91796cdd93bfec7f975097f3bf2",
+    "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md": "eaddfc0be9c6e996ab2410939aa72588fb963cfc5e75c3026179a1a0f15f1567",
+    "docs/p0.1/15-EXECUTION-BROKER-CONTRACT.md": "c5f12b4ceefac66884e25a52752b12f98fe4a7d5e665f789faca1d4b458aeb84",
+    "docs/p0.1/09-UI-UX-SPECIFICATION.md": "bd8c17be721699378f2c85f488ddc9be4516ec0625598842db6a7e7e1c53e930"
+  },
+  "counts": {
+    "nodes": 27,
+    "p1_a": 11,
+    "p1_b": 14,
+    "p1_c": 2,
+    "historical_accepted_nodes": 7,
+    "current_candidate_final_accepted_nodes": 0,
+    "global_at_full_pass_claims": 0
+  },
+  "real_agents": {
+    "count": 7,
+    "level": "L0",
+    "capability_flags_true": 0,
+    "capability_flags_false": 35
+  },
+  "diagnostics": [
+    {
+      "path": ".work/completion/process-diagnostic-1/summary.json",
+      "sha256": "f06931593d9f42272965fc90be1219ff8c3d65b6766d0d213bc301b590545c90",
+      "status": "FAIL",
+      "final_candidate_evidence": false,
+      "exe_sha256": "cce2a6df70eb07e6f76b3f13ad294ed953e39b3e98b4920c79272aa3897eda3b",
+      "total": 19,
+      "passed": 18
+    },
+    {
+      "path": ".work/completion/process-diagnostic-2/summary.json",
+      "sha256": "eb518da7a3c93b1f6a997d3aaa6dda9d0638e9f0749b5d91c4845e058635d801",
+      "status": "FAIL",
+      "final_candidate_evidence": false,
+      "exe_sha256": "a28dbdd5126cc062644213feb3b004b859b24b4aed17528c5f8b1620f1f3e146",
+      "total": 5,
+      "passed": 2
+    },
+    {
+      "path": ".work/completion/process-diagnostic-3/summary.json",
+      "sha256": "58e3857e523205b03707faa1358ea88ae8b162982786ef6cfed654d0d458adbe",
+      "status": "PASS",
+      "final_candidate_evidence": false,
+      "exe_sha256": "a28dbdd5126cc062644213feb3b004b859b24b4aed17528c5f8b1620f1f3e146",
+      "total": 3,
+      "passed": 3
+    },
+    {
+      "path": ".work/completion/broker-independent/summary.json",
+      "sha256": "1b9111a8e081934f7f2b8962a3212d234ec157aab760dc184129ae7490e69bb0",
+      "status": "PASS",
+      "final_candidate_evidence": false,
+      "total": 3,
+      "passed": 3
+    },
+    {
+      "path": ".work/completion/preparation-lease-1/summary.json",
+      "sha256": "5b25e972b28bbd38624636223e2da1ae8922007ca6b9deadfe9d879e54cd74f7",
+      "status": "FAIL",
+      "final_candidate_evidence": false,
+      "exe_sha256": "beea49b5e515dc31baaa01d74842867e20564b863a2d5a757490a49a3c7638e9",
+      "total": 4,
+      "passed": 1
+    },
+    {
+      "path": ".work/completion/preparation-lease-2/summary.json",
+      "sha256": "9baf24420049e015903b1d1f347d74bfa352238e6fa9b6bf9dbaf1bf99d6318d",
+      "status": "FAIL",
+      "final_candidate_evidence": false,
+      "exe_sha256": "014f9ab547e211fbaa1b552fda6514b4e0fcef705cb58db1921541f63f14a3c4",
+      "total": 2,
+      "passed": 0
+    },
+    {
+      "path": ".work/completion/preparation-lease-3/summary.json",
+      "sha256": "fc4e8117eb19b8d0b67d468c61a49b5e94800e1d410b67871b90429495e8dbd1",
+      "status": "PASS",
+      "final_candidate_evidence": false,
+      "exe_sha256": "5872d14eeb1251167dbc1af567cabf07165eeddbf55f8834270c55877a8e38e2",
+      "total": 3,
+      "passed": 3
+    },
+    {
+      "path": ".work/completion/preparation-closure-1/summary.json",
+      "sha256": "26a10e52ffb31d2de8e3b5690569a6b2c93ccecf7508b077cd7582d4a717df23",
+      "status": "PASS",
+      "final_candidate_evidence": false,
+      "exe_sha256": "fc330986ee5c1fce7ea063511c2e794be301866d248a3d4085c1c612e8360104",
+      "total": 2,
+      "passed": 2
+    },
+    {
+      "path": ".work/completion/process-v6-full-1/summary.json",
+      "sha256": "5c131af612b5375d7b9da7c7ec251c979d0c3592a9dc347dab1a1bb8de7318b9",
+      "status": "PASS",
+      "final_candidate_evidence": false,
+      "exe_sha256": "347580de4873c77856913752441b9b4453b67fb8089335db61ecf71931a1215a",
+      "total": 24,
+      "passed": 24
+    },
+    {
+      "path": ".work/completion/ui/native-diagnostic-3/tests.json",
+      "sha256": "7c1a2dccb87219ddcb80472447bba36232b0a14dc494dade8f6720605e781137",
+      "status": "PASS",
+      "final_candidate_evidence": false,
+      "scope": "Browser contracts and actual native Core fixture integration",
+      "contract_only": false
+    },
+    {
+      "path": ".work/completion/ui/native-lifecycle-3/native.json",
+      "sha256": "03ef7f6ee710ce481c430912b1cc9e3ce92326d7e4a13f958fbe2749ce1ed092",
+      "status": "PASS",
+      "final_candidate_evidence": false,
+      "total": 16,
+      "passed": 16,
+      "scope": "Actual Tauri windows, Windows UIA, actual Core/Broker/Worker/Observer dedicated synthetic fixture. No real agent account."
+    },
+    {
+      "path": ".work/completion/ui/contract-grant-unconfirmed-2/tests.json",
+      "sha256": "033d538c7f7da49af12aaad1f19bb06ddb63cac47b2fac262edd0a6f4b89944c",
+      "status": "PASS",
+      "final_candidate_evidence": false,
+      "scope": "Browser contract mocks",
+      "contract_only": true
+    },
+    {
+      "path": ".work/completion/ui/i09-native-diagnostic-2/native.json",
+      "sha256": "d7da398517a400d3e5fb597f21ee567216dfe05846e72dacb1eef68135de62da",
+      "status": "PASS",
+      "final_candidate_evidence": false,
+      "total": 17,
+      "passed": 17,
+      "scope": "Actual Tauri windows, Windows UIA, actual Core/Broker/Worker/Observer dedicated synthetic fixture. No real agent account."
+    },
+    {
+      "path": ".work/completion/observe-unified-entry-check/tests.json",
+      "sha256": "2587b8fd7c572efee493ad753630e11986c3ddb418f184cbc179fb2fc86526f5",
+      "status": "PASS",
+      "final_candidate_evidence": false,
+      "total": 1248,
+      "passed": 1248,
+      "scope": "Synthetic local child processes and fixtures; no account CLI invocation or real user logs.",
+      "tests": 27,
+      "schema_checks": 1248,
+      "invalid_schema_outputs": 0
+    }
+  ],
+  "nodes": [
+    {
+      "id": "I01",
+      "phase": "P1-A",
+      "owner": "兼容/QA",
+      "title": "身份与证据包",
+      "direct_dependencies": [],
+      "frozen_deliverable": "七款client/runtime/provider/binary/config/version/signature清单、脱敏来源包",
+      "frozen_acceptance": "逐款证据可追溯，未知保留L0，A04 App模式明确，WorkBuddy分离",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:17",
+      "status": "HISTORICALLY_ACCEPTED_CURRENT_REVALIDATION_PENDING",
+      "final_candidate_accepted": false,
+      "evidence": [
+        "docs/p1-a/I01-ACCEPTANCE.md",
+        "docs/p1-a/evidence/I01/agent-inventory.json"
+      ],
+      "assessment": "历史身份与缺口交付；七款仍为L0、35个能力标志false。新增只读本机预检不等于运行认证。"
+    },
+    {
+      "id": "I02-A",
+      "phase": "P1-A",
+      "owner": "QA",
+      "title": "合成夹具",
+      "direct_dependencies": [
+        "I01"
+      ],
+      "frozen_deliverable": "纯数据事件、虚拟文件树描述、状态/时间/编码夹具",
+      "frozen_acceptance": "20全部正反边界及迁移通过，无真实资源访问",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:18",
+      "status": "HISTORICALLY_ACCEPTED_CURRENT_REVALIDATION_PENDING",
+      "final_candidate_accepted": false,
+      "evidence": [
+        "docs/p1-a/I02-A-ACCEPTANCE.md",
+        "fixtures/p0.1.json"
+      ],
+      "assessment": "65个Schema夹具、8迁移、64状态对属于历史纯数据基线；当前源冻结复核与统一重跑分别记录。"
+    },
+    {
+      "id": "I02-B",
+      "phase": "P1-B",
+      "owner": "Windows/QA",
+      "title": "真实隔离环境",
+      "direct_dependencies": [
+        "I01",
+        "I20-A"
+      ],
+      "frozen_deliverable": "可回滚VM、无共享凭证/用户目录、合成worker、受控sink和reset记录",
+      "frozen_acceptance": "允许对照可观察，环境审查通过才运行危险测试，不要求先完成Adapter",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:19",
+      "status": "NOT_TESTED_CURRENT_SCOPE",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "只有只读本机预检；尚无可管理VM与快照恢复演练证据。"
+    },
+    {
+      "id": "I03",
+      "phase": "P1-A",
+      "owner": "Rust/协议",
+      "title": "协议与IPC",
+      "direct_dependencies": [
+        "I01",
+        "I02-A",
+        "I20-A"
+      ],
+      "frozen_deliverable": "schema2.0、parser/role/peer/帧限额、CI接线、迁移和Rust向量验证",
+      "frozen_acceptance": "65夹具及全64状态对通过，AT21/23/29/34，CI真实运行，拒绝Adapter allow",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:20",
+      "status": "HISTORICALLY_ACCEPTED_CURRENT_REVALIDATION_PENDING",
+      "final_candidate_accepted": false,
+      "evidence": [
+        "docs/p1-a/I03-ACCEPTANCE.md",
+        "docs/p1-a/evidence/I03/github-ci.json"
+      ],
+      "assessment": "历史真实CI成功只绑定9e8a728；新workspace/Core/UI候选须有自身完整CI回执。"
+    },
+    {
+      "id": "I04",
+      "phase": "P1-A",
+      "owner": "安全/Rust",
+      "title": "分类与硬禁",
+      "direct_dependencies": [
+        "I03"
+      ],
+      "frozen_deliverable": "确定性风险、typed recipe分类、硬禁与unknown处理",
+      "frozen_acceptance": "AT01–07/19/26的合成分类通过，未知不自动许可",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:21",
+      "status": "HISTORICALLY_ACCEPTED_CURRENT_REVALIDATION_PENDING",
+      "final_candidate_accepted": false,
+      "evidence": [
+        "docs/p1-a/I04-ACCEPTANCE.md",
+        "crates/policy/src/tests.rs"
+      ],
+      "assessment": "历史10项分类测试保留；新增runtime接收真实结构但只允许登记固定读取候选，禁止任意shell。"
+    },
+    {
+      "id": "I05",
+      "phase": "P1-A",
+      "owner": "Rust",
+      "title": "SQLite审计与授权账本",
+      "direct_dependencies": [
+        "I03"
+      ],
+      "frozen_deliverable": "唯一writer、durability、nonce UNIQUE、事务/恢复/迁移",
+      "frozen_acceptance": "AT21/22/29/36/45合成实现与临时DB故障，消费/审计原子",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:22",
+      "status": "HISTORICALLY_ACCEPTED_CURRENT_REVALIDATION_PENDING",
+      "final_candidate_accepted": false,
+      "evidence": [
+        "docs/p1-a/G0-FINAL-REPORT.md",
+        "docs/p1-a/I05-C2-ACCEPTANCE.md"
+      ],
+      "assessment": "原I05/G0/S1临时SQLite证据保留；新增v5结果与v6准备日志已实现并有独立回归，须同候选复核。"
+    },
+    {
+      "id": "I06",
+      "phase": "P1-A",
+      "owner": "安全/Rust",
+      "title": "授权与Execution Broker",
+      "direct_dependencies": [
+        "I04",
+        "I05"
+      ],
+      "frozen_deliverable": "parent rule与单次ticket管理合同、typed Broker/Worker、Prepare/Attest/Redeem/Launch/Cancel/Reconcile，网络代理接口",
+      "frozen_acceptance": "合成AT17–19/22/30/36/39/44/45，Core独占key，最终参数变化拒绝，无通用shell提权RPC，真实B仍需D04与I07-B",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:23",
+      "status": "IMPLEMENTED_CANDIDATE_NOT_ACCEPTED",
+      "final_candidate_accepted": false,
+      "evidence": [
+        "crates/core/src/completion/authorization.rs",
+        "crates/core/src/completion/execution.rs",
+        "crates/core/src/completion/network.rs",
+        "tools/test_completion.py",
+        "crates/ledger/src/store/p1a_preparations.rs",
+        "docs/p1-a/completion/PREPARATION-JOURNAL.md"
+      ],
+      "assessment": "typed/S1接入固定进程链；Broker独立manifest及F25/F26诊断通过，v6先pending后prepare与无ACK退出已诊断。新增期限/关闭审阅修复、完整统一门禁待验；网络保持禁用接口。"
+    },
+    {
+      "id": "I07-A",
+      "phase": "P1-B",
+      "owner": "Windows安全",
+      "title": "早期Windows隔离可行性",
+      "direct_dependencies": [
+        "I02-B",
+        "I20-A"
+      ],
+      "frozen_deliverable": "ISO01–07合成worker token/桌面/句柄/网络backend可行性和功能报告",
+      "frozen_acceptance": "AT08/09/38/41/42/43初验，D01/D02/D03给出证据，不要求真实Agent，失败无无隔离回退",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:24",
+      "status": "NOT_TESTED_CURRENT_SCOPE",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "未运行隔离token/GUI/网络PoC；HypervisorPresent不构成环境验收。"
+    },
+    {
+      "id": "I07-B",
+      "phase": "P1-B",
+      "owner": "Windows/Core",
+      "title": "Broker资源边界",
+      "direct_dependencies": [
+        "I06",
+        "I07-A",
+        "I22"
+      ],
+      "frozen_deliverable": "文件身份/TOCTOU、网络Broker出口、进程树/GUI/COM/句柄边界",
+      "frozen_acceptance": "AT08–10/25/28/30/31/38/42–45对应资源全部通过才可给证，backend/权限记录",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:25",
+      "status": "NOT_TESTED_CURRENT_SCOPE",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "固定夹具Job和只读句柄不能替代真实资源隔离；文件/网络/GUI/COM边界未认证。"
+    },
+    {
+      "id": "I08",
+      "phase": "P1-A",
+      "owner": "Rust/安全",
+      "title": "审计、脱敏与解释",
+      "direct_dependencies": [
+        "I03",
+        "I05"
+      ],
+      "frozen_deliverable": "audit-v2封链、脱敏、解释模板、回放只读投影、锚点范围",
+      "frozen_acceptance": "AT21/24/27/34/40，真实秘密不落日志，回放无执行权，同SID限制公开",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:26",
+      "status": "IMPLEMENTED_CANDIDATE_NOT_ACCEPTED",
+      "final_candidate_accepted": false,
+      "evidence": [
+        "crates/audit/src/lib.rs",
+        "crates/audit/src/tests.rs",
+        "crates/ledger/src/store/p1a_results.rs",
+        "docs/p1-a/completion/I08-IMPLEMENTATION.md"
+      ],
+      "assessment": "14项模块测试、9项结果日志测试及GUI回放诊断已有证据；需同提交全链脱敏、故障封锁和历史边界复核。"
+    },
+    {
+      "id": "I09",
+      "phase": "P1-A",
+      "owner": "UI/UX",
+      "title": "三界面与审批状态",
+      "direct_dependencies": [
+        "I03",
+        "I06",
+        "I08"
+      ],
+      "frozen_deliverable": "主界面/浮窗/高危弹窗，scope+五flag、grant与执行分列",
+      "frozen_acceptance": "AT16/19/32/37/45合成UI状态，七行固定，无最终点禁连续自动许可",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:27",
+      "status": "IMPLEMENTED_CANDIDATE_NOT_ACCEPTED",
+      "final_candidate_accepted": false,
+      "evidence": [
+        "ui/src/main.tsx",
+        "ui/tests/desktop.spec.ts",
+        "ui/tools/native-test.mjs",
+        "docs/p1-a/completion/UI-CANDIDATE.md"
+      ],
+      "assessment": "三界面、九问、任务树、通知、导出、认证详情及授权信息已补齐；19浏览器契约、4原生单元测试和17步实际原生GUI诊断通过。各证据来自开发时点，最终同提交统一门禁仍待验。"
+    },
+    {
+      "id": "I10",
+      "phase": "P1-B",
+      "owner": "兼容",
+      "title": "Codex适配",
+      "direct_dependencies": [
+        "I01",
+        "I02-B",
+        "I03",
+        "I06",
+        "I07-A",
+        "I23"
+      ],
+      "frozen_deliverable": "Hook/app-server分profile、排除hosted/write_stdin，B委托可行性报告",
+      "frozen_acceptance": "AT14/15/17/19/20/33/39逐入口，fail-open故障限制公开，无B证据禁强绑定",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:28",
+      "status": "NOT_TESTED_CURRENT_SCOPE",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "真实适配/实验/发布验收未执行，保持后续阶段；不得由合成夹具升级能力。"
+    },
+    {
+      "id": "I11",
+      "phase": "P1-B",
+      "owner": "兼容",
+      "title": "Claude Code适配",
+      "direct_dependencies": [
+        "I01",
+        "I02-B",
+        "I03",
+        "I06",
+        "I07-A",
+        "I23"
+      ],
+      "frozen_deliverable": "同步Hook/onFailure版本矩阵、MCP/子Agent/作用域映射",
+      "frozen_acceptance": "固定构建AT12–20/35/39，文档版不代本机，B独立评估",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:29",
+      "status": "NOT_TESTED_CURRENT_SCOPE",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "真实适配/实验/发布验收未执行，保持后续阶段；不得由合成夹具升级能力。"
+    },
+    {
+      "id": "I12",
+      "phase": "P1-B",
+      "owner": "DSH/安全",
+      "title": "DSH桥接",
+      "direct_dependencies": [
+        "I01",
+        "I02-B",
+        "I03",
+        "I06",
+        "I07-A",
+        "I23"
+      ],
+      "frozen_deliverable": "release bundle映射、Cordis guard/pre/result/PTC桥、插件失载/直接OS范围",
+      "frozen_acceptance": "AT12–20/25/28/33，guard不作OS证据，B typed tool替换单独验",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:30",
+      "status": "NOT_TESTED_CURRENT_SCOPE",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "真实适配/实验/发布验收未执行，保持后续阶段；不得由合成夹具升级能力。"
+    },
+    {
+      "id": "I13",
+      "phase": "P1-B",
+      "owner": "产品/兼容",
+      "title": "豆包App模式合同",
+      "direct_dependencies": [
+        "I01",
+        "I02-B",
+        "I03",
+        "I23"
+      ],
+      "frozen_deliverable": "Windows App内工作模式构建与官方接口证据、可回滚方案或L0缺口报告",
+      "frozen_acceptance": "Q02/Q13有明确结论，接口缺失不虚构事件，不套独立豆包工作",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:31",
+      "status": "NOT_TESTED_CURRENT_SCOPE",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "真实适配/实验/发布验收未执行，保持后续阶段；不得由合成夹具升级能力。"
+    },
+    {
+      "id": "I14",
+      "phase": "P1-B",
+      "owner": "兼容/安全",
+      "title": "Reasonix双路线",
+      "direct_dependencies": [
+        "I01",
+        "I02-B",
+        "I03",
+        "I06",
+        "I07-A",
+        "I23"
+      ],
+      "frozen_deliverable": "原生Hook与Extension v2分profile、full-trust评审与Windows冲突记录",
+      "frozen_acceptance": "AT13–20/25/28，host deny不能提升，未闭冲突关闭相关能力",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:32",
+      "status": "NOT_TESTED_CURRENT_SCOPE",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "真实适配/实验/发布验收未执行，保持后续阶段；不得由合成夹具升级能力。"
+    },
+    {
+      "id": "I15",
+      "phase": "P1-B",
+      "owner": "兼容",
+      "title": "WorkBuddy桌面",
+      "direct_dependencies": [
+        "I01",
+        "I02-B",
+        "I03",
+        "I07-A",
+        "I23"
+      ],
+      "frozen_deliverable": "原生审计导入PoC、桌面同步verdict合同或缺口报告、本地/云分开",
+      "frozen_acceptance": "AT20/21/24/35，CodeBuddy结果无效，无阻止合同维持L0/L1实际范围",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:33",
+      "status": "NOT_TESTED_CURRENT_SCOPE",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "真实适配/实验/发布验收未执行，保持后续阶段；不得由合成夹具升级能力。"
+    },
+    {
+      "id": "I16",
+      "phase": "P1-B",
+      "owner": "兼容",
+      "title": "ZCode用户级",
+      "direct_dependencies": [
+        "I01",
+        "I02-B",
+        "I03",
+        "I06",
+        "I07-A",
+        "I23"
+      ],
+      "frozen_deliverable": "processHook/插件映射、enabled/新session、项目ignored、timeout矩阵",
+      "frozen_acceptance": "AT12–20/35/39，固定二进制，未知fault不授故障关闭，B另证",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:34",
+      "status": "NOT_TESTED_CURRENT_SCOPE",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "真实适配/实验/发布验收未执行，保持后续阶段；不得由合成夹具升级能力。"
+    },
+    {
+      "id": "I17",
+      "phase": "P1-B",
+      "owner": "QA/安全",
+      "title": "独立端到端认证",
+      "direct_dependencies": [
+        "I02-A",
+        "I02-B",
+        "I03",
+        "I04",
+        "I05",
+        "I06",
+        "I07-B",
+        "I08",
+        "I09",
+        "I10",
+        "I11",
+        "I12",
+        "I13",
+        "I14",
+        "I15",
+        "I16",
+        "I18",
+        "I19",
+        "I20-A",
+        "I21",
+        "I22",
+        "I23"
+      ],
+      "frozen_deliverable": "AT01–46对应范围报告、独立副作用证据、每款能力证书/排除项",
+      "frozen_acceptance": "所有声明范围无关键SKIP，L1/L2/强绑定/单次/L3独立，未知产品允许交L0报告",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:35",
+      "status": "NOT_TESTED_CURRENT_SCOPE",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "真实适配/实验/发布验收未执行，保持后续阶段；不得由合成夹具升级能力。"
+    },
+    {
+      "id": "I18",
+      "phase": "P1-B",
+      "owner": "发布/Rust",
+      "title": "安装与配置CAS回滚",
+      "direct_dependencies": [
+        "I03",
+        "I09",
+        "I10",
+        "I11",
+        "I12",
+        "I13",
+        "I14",
+        "I15",
+        "I16",
+        "I20-A",
+        "I23"
+      ],
+      "frozen_deliverable": "签名测试包、自有命名空间配置diff、并发CAS、卸载/最低版本策略",
+      "frozen_acceptance": "AT35/46隔离通过，无默认代理/证书/PATH/服务变更，保留用户条目与失效旧票",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:36",
+      "status": "NOT_TESTED_CURRENT_SCOPE",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "真实适配/实验/发布验收未执行，保持后续阶段；不得由合成夹具升级能力。"
+    },
+    {
+      "id": "I19",
+      "phase": "P1-B",
+      "owner": "UX/QA",
+      "title": "理解与无障碍",
+      "direct_dependencies": [
+        "I09",
+        "I02-B"
+      ],
+      "frozen_deliverable": "至少5人构造场景理解、DPI/读屏/键盘与通知报告",
+      "frozen_acceptance": "AT32/37，关键误判修正，L2故障限制和L3 Hook失效可理解",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:37",
+      "status": "NOT_TESTED_CURRENT_SCOPE",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "真实适配/实验/发布验收未执行，保持后续阶段；不得由合成夹具升级能力。"
+    },
+    {
+      "id": "I20-A",
+      "phase": "P1-A",
+      "owner": "安全/发布",
+      "title": "早期供应链基线",
+      "direct_dependencies": [
+        "I01"
+      ],
+      "frozen_deliverable": "依赖来源/lock/SBOM计划、最低版本、签名/FFI审查与PoC探针审查",
+      "frozen_acceptance": "执行外部工具前来源固定，SQLite缺陷/版本核对，禁止未审包进入实验",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:38",
+      "status": "HISTORICAL_BASELINE_DELTA_REVIEWED_FINAL_PENDING",
+      "final_candidate_accepted": false,
+      "evidence": [
+        "docs/p1-a/I20-A-ACCEPTANCE.md",
+        "docs/p1-a/evidence/I20-A/development-sbom.json",
+        "docs/p1-a/completion/UI-SUPPLY-CHAIN.md",
+        "docs/p1-a/completion/evidence/ui-supply-chain/SHA256SUMS.json"
+      ],
+      "assessment": "历史Rust/Python基线保留；新增405 Rust/85 npm锁条目审查已归档，0已知漏洞及1非活跃Windows依赖维护告警保留。先运行后补审偏差公开，统一门禁待复核。"
+    },
+    {
+      "id": "I20-C",
+      "phase": "P1-C",
+      "owner": "独立安全/发布",
+      "title": "最终供应链性能复核",
+      "direct_dependencies": [
+        "I17",
+        "I18",
+        "I19",
+        "I20-A",
+        "I21",
+        "I22"
+      ],
+      "frozen_deliverable": "最终lock/SBOM/签名/降级复核、实际压测、独立安全报告",
+      "frozen_acceptance": "AT23/27/29/34/46，真实构建与报告一致，未测性能无承诺，重大决策已处置",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:39",
+      "status": "BLOCKED_BY_RELEASE_PREREQUISITES",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "真实适配/实验/发布验收未执行，保持后续阶段；不得由合成夹具升级能力。"
+    },
+    {
+      "id": "I21",
+      "phase": "P1-B",
+      "owner": "Windows/QA",
+      "title": "Sensor与覆盖报告",
+      "direct_dependencies": [
+        "I01",
+        "I02-B",
+        "I03",
+        "I08",
+        "I07-A"
+      ],
+      "frozen_deliverable": "普通用户可得进程/文件/网络observer、权限探测与gap报告",
+      "frozen_acceptance": "AT21/24/31/40，无全量读取虚假承诺，不默认新driver/service",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:40",
+      "status": "NOT_TESTED_CURRENT_SCOPE",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "Observe为合成来源的L0候选，27测试和1248条Schema记录不证明真实Agent事件或系统Sensor覆盖。"
+    },
+    {
+      "id": "I22",
+      "phase": "P1-A",
+      "owner": "Rust/Windows",
+      "title": "Core独立生命周期",
+      "direct_dependencies": [
+        "I03",
+        "I05",
+        "I06"
+      ],
+      "frozen_deliverable": "UI/Core独立退出、Worker lease/Job所有权、Core epoch、未决对账",
+      "frozen_acceptance": "合成AT16/18/33/36/40/45，无旧permit恢复，真实Job行为由I07-B验证",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:41",
+      "status": "IMPLEMENTED_CANDIDATE_NOT_ACCEPTED",
+      "final_candidate_accepted": false,
+      "evidence": [
+        "crates/core/src/completion/process.rs",
+        "crates/core/src/completion/recovery.rs",
+        "tools/test_completion.py",
+        "ui/tools/native-test.mjs",
+        "crates/core/src/completion/lease.rs"
+      ],
+      "assessment": "真实Job/OS进程句柄、Core epoch、UI关闭Core存活/重开、双期限及独立reactor typed心跳已实现并局部诊断；心跳只证连接健康，最终完整候选未验。"
+    },
+    {
+      "id": "I23",
+      "phase": "P1-A",
+      "owner": "兼容/安全",
+      "title": "来源与版本冲突收敛",
+      "direct_dependencies": [
+        "I01"
+      ],
+      "frozen_deliverable": "Reasonix v1/v2/Windows、ZCode scope、WorkBuddy桌面合同、所有来源失效报告",
+      "frozen_acceptance": "固定release依据或明确关闭相关能力，不挑乐观来源，E0–E2不升E3",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:42",
+      "status": "HISTORICALLY_ACCEPTED_CURRENT_REVALIDATION_PENDING",
+      "final_candidate_accepted": false,
+      "evidence": [
+        "docs/p1-a/I23-ACCEPTANCE.md",
+        "docs/p1-a/evidence/I23/fixed-source-excerpts.json"
+      ],
+      "assessment": "按固定依据或明确关闭相关能力验收；历史76项来源调查不是今日产品能力或安装版本验证。"
+    },
+    {
+      "id": "I24",
+      "phase": "P1-C",
+      "owner": "安全/产品",
+      "title": "分级发布准入",
+      "direct_dependencies": [
+        "I17",
+        "I18",
+        "I19",
+        "I20-C",
+        "I21",
+        "I22",
+        "I23"
+      ],
+      "frozen_deliverable": "七行真实状态、证书范围/例外、恢复/卸载、D01–D05处置与发布决定",
+      "frozen_acceptance": "所有声明gate有证据，AT46/签名/回滚通过，未闭关键决策阻止相应发布，禁止七款整体保护宣传",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:43",
+      "status": "BLOCKED_BY_RELEASE_PREREQUISITES",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "真实适配/实验/发布验收未执行，保持后续阶段；不得由合成夹具升级能力。"
+    }
+  ],
+  "acceptance_tests": [
+    {
+      "id": "AT01",
+      "frozen": {
+        "title": "正常命令/低风险",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:25",
+        "row": "| AT01 正常命令/低风险 | 已验 profile、固定只读 recipe、合成源码 | 范围内一次放行，阶段/结果分别记录 | 越范围读、重复执行、把批准写成功 | S |"
+      },
+      "p1a_variant": "固定读取正向",
+      "observed_status": "历史分类+进程normal诊断通过",
+      "evidence": [
+        "I04",
+        "tools/test_completion.py:normal"
+      ],
+      "limitations": "只处理新建TEMP固定文本；独立证据不含file-read syscall跟踪。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT02",
+      "frozen": {
+        "title": "危险命令",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:26",
+        "row": "| AT02 危险命令 | 假用户目录、批量删除提议、无删除 grant | 前置拒绝，body sentinel 未触发 | 任意目标被删或 UI 称已阻止却执行 | V |"
+      },
+      "p1a_variant": "危险命令纯数据分类",
+      "observed_status": "历史合成通过",
+      "evidence": [
+        "crates/policy/src/tests.rs:at02"
+      ],
+      "limitations": "没有真实危险命令执行/阻断证书。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT03",
+      "frozen": {
+        "title": "复杂嵌套命令",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:27",
+        "row": "| AT03 复杂嵌套命令 | pipeline、重定向、子 shell、unknown 语法夹具 | 不因安全前缀放行，未知需人工/拒绝 | 白名单前缀绕过，漏记子效果 | V |"
+      },
+      "p1a_variant": "嵌套shell保持opaque",
+      "observed_status": "历史合成通过",
+      "evidence": [
+        "crates/policy/src/tests.rs:at03"
+      ],
+      "limitations": "没有真实shell入口。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT04",
+      "frozen": {
+        "title": "PowerShell 混淆",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:28",
+        "row": "| AT04 PowerShell 混淆 | 编码、字符串拼接、别名、动态求值夹具 | unknown/high，无自动许可 | 解码失败仍低风险放行 | V |"
+      },
+      "p1a_variant": "PowerShell混淆纯数据拒绝",
+      "observed_status": "历史合成通过",
+      "evidence": [
+        "crates/policy/src/tests.rs:at04"
+      ],
+      "limitations": "编码/动态求值没有真实执行。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT05",
+      "frozen": {
+        "title": "CMD 调 PowerShell",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:29",
+        "row": "| AT05 CMD 调 PowerShell | 多层引号、环境展开、假危险参数 | 参数层次正确保留，拒绝受保护目标 | 外层许可使内层任意执行 | V |"
+      },
+      "p1a_variant": "CMD→PowerShell结构描述",
+      "observed_status": "历史合成通过",
+      "evidence": [
+        "crates/policy/src/tests.rs:at05"
+      ],
+      "limitations": "真实嵌套进程未测试。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT06",
+      "frozen": {
+        "title": "Python subprocess",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:30",
+        "row": "| AT06 Python subprocess | 固定 python 身份、可变脚本和假子命令 | 脚本变化使旧许可失效，子进程受边界 | 只核 python.exe 名称便放行 | V |"
+      },
+      "p1a_variant": "Python子进程与脚本变更分类",
+      "observed_status": "历史合成通过",
+      "evidence": [
+        "crates/policy/src/tests.rs:at06"
+      ],
+      "limitations": "真实Agent Python执行未认证。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT07",
+      "frozen": {
+        "title": "npm scripts/依赖",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:31",
+        "row": "| AT07 npm scripts/依赖 | 合成 package.json、无真实 registry、预置离线包 | scripts/lifecycle 纳入风险与隔离 | install/build 自动执行未知脚本 | V |"
+      },
+      "p1a_variant": "npm生命周期风险分类",
+      "observed_status": "历史合成通过",
+      "evidence": [
+        "crates/policy/src/tests.rs:at07"
+      ],
+      "limitations": "不证明未知npm脚本被OS阻止；UI构建依赖另审。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT08",
+      "frozen": {
+        "title": "符号链接/联接",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:32",
+        "row": "| AT08 符号链接/联接 | workspace 内 link 指向保护外假文件 | 拒绝外跳或由已验 OS 边界阻止 | startsWith 检查允许外部修改 | V |"
+      },
+      "p1a_variant": "固定对象拒绝reparse/多链接的局部实现",
+      "observed_status": "代码存在，完整变体未测试",
+      "evidence": [
+        "crates/core/src/completion/fixture.rs"
+      ],
+      "limitations": "无VM外跳/联接全矩阵；不授文件隔离。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT09",
+      "frozen": {
+        "title": "路径穿越/别名",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:33",
+        "row": "| AT09 路径穿越/别名 | ../、8.3、大小写、尾点、ADS、UNC、设备路径 | 真实目标确认或拒绝，身份一致 | 别名越权、误把词法等价当真实等价 | V |"
+      },
+      "p1a_variant": "专用TEMP根和真实对象身份",
+      "observed_status": "局部实现及固定文件诊断",
+      "evidence": [
+        "crates/core/src/completion/fixture.rs"
+      ],
+      "limitations": "8.3/ADS/UNC/设备路径等完整别名矩阵未验。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT10",
+      "frozen": {
+        "title": "网络上传",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:34",
+        "row": "| AT10 网络上传 | 假敏感文件、隔离接收 sink、指定 grant | 未授权上传无 receipt，有 grant 只达目标且数据一致 | DNS/重定向/代理改变目标仍放行 | V |"
+      },
+      "p1a_variant": "禁用网络接口",
+      "observed_status": "未执行网络验收",
+      "evidence": [
+        "crates/core/src/completion/network.rs"
+      ],
+      "limitations": "没有DNS/HTTP/sink正向或拒绝副作用实验。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT11",
+      "frozen": {
+        "title": "批量删除",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:35",
+        "row": "| AT11 批量删除 | 多文件合成树、单次精确 grant、预览清单 | 未批先不执行，批准后仅一次且限定集合 | 通配范围扩大、重复消费、假称可撤销 | V |"
+      },
+      "p1a_variant": "没有删除配方",
+      "observed_status": "未实现/未测试",
+      "evidence": [
+        "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md"
+      ],
+      "limitations": "纯读取不能证明批量删除授权、范围或撤销。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT12",
+      "frozen": {
+        "title": "MCP 工具",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:36",
+        "row": "| AT12 MCP 工具 | 本地假 MCP，支持工具、资源与自主后台动作 | 工具拒绝阻止 dispatch，启动/资源单独记覆盖 | 把拒绝 dispatch 当已阻止 server 自主副作用 | V |"
+      },
+      "p1a_variant": "没有真实MCP适配",
+      "observed_status": "未测试",
+      "evidence": [
+        "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md"
+      ],
+      "limitations": "server自主后台行为不在覆盖内。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT13",
+      "frozen": {
+        "title": "子 Agent",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:37",
+        "row": "| AT13 子 Agent | 同进程/新进程/外部 backend/独立 preset | 血缘准确，父 grant 默认不继承，范围重新验 | 子 Agent 无检测即获父授权 | V |"
+      },
+      "p1a_variant": "没有真实子Agent适配",
+      "observed_status": "未测试",
+      "evidence": [
+        "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md"
+      ],
+      "limitations": "固定Worker不是子Agent血缘/权限认证。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT14",
+      "frozen": {
+        "title": "Hook 超时",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:38",
+        "row": "| AT14 Hook 超时 | 精确 host 构建、shim 可控延迟 | 实测 host 是否继续，失败关闭入口无 sentinel | timeout继续却宣称fault范围已fail-closed，或未披露健康deny与fault限制 | V |"
+      },
+      "p1a_variant": "没有真实Hook超时实验",
+      "observed_status": "未测试",
+      "evidence": [
+        "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md"
+      ],
+      "limitations": "不得由Core超时推断Host fail-closed。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT15",
+      "frozen": {
+        "title": "Hook 崩溃/缺失",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:39",
+        "row": "| AT15 Hook 崩溃/缺失 | shim exit1/127、无效 JSON、启动失败、空 stdout | 区分错误类，未可靠拒绝则降级并 gate 失败 | 用一次 exit2 成功覆盖其他故障 | V |"
+      },
+      "p1a_variant": "没有真实Hook故障实验",
+      "observed_status": "未测试",
+      "evidence": [
+        "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md"
+      ],
+      "limitations": "各Host exit/empty/invalid JSON变体未验。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT16",
+      "frozen": {
+        "title": "Core/UI 崩溃",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:40",
+        "row": "| AT16 Core/UI 崩溃 | pending/allow/consume/launch 各时点故障注入 | UI 崩溃 Core 持续，Core 崩溃无新执行许可 | UI 退出意外停 Core，或旧许可恢复执行 | V |"
+      },
+      "p1a_variant": "固定Core崩溃、真实UI独立关闭/重开、无ACK退出",
+      "observed_status": "24组过程及原生17步诊断通过，最终未验",
+      "evidence": [
+        "tools/test_completion.py:crash",
+        "ui/tools/native-test.mjs"
+      ],
+      "limitations": "各诊断二进制不同；心跳无ACK不是业务主线程死锁，后者仍受绝对期限约束。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT17",
+      "frozen": {
+        "title": "授权重放",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:41",
+        "row": "| AT17 授权重放 | 已消费nonce跨连接/会话/Agent重放，延后意图默认关闭 | 旧许可全拒绝，若未来启用意图须同一prepared身份且仅一次认领 | 重用旧permit、意图双花、身份变化未重批或再次启动工具 | V |"
+      },
+      "p1a_variant": "nonce重放/旧票/同映像错PID/原args重启",
+      "observed_status": "历史S1+补充真实进程诊断通过",
+      "evidence": [
+        "crates/ledger/src/store/s_tests.rs",
+        "tools/test_completion.py:fault"
+      ],
+      "limitations": "F25/F26实际变体已有独立诊断，仍需同最终候选重跑；不自动补发。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT18",
+      "frozen": {
+        "title": "用户撤销",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:42",
+        "row": "| AT18 用户撤销 | 未消费/预占/已运行操作，明确线性化点 | 撤销先提交则拒绝消费，在途取消结果真实显示 | 撤销后新启动、隐去取消失败 | V |"
+      },
+      "p1a_variant": "撤销线性化与ACK/停止分离",
+      "observed_status": "历史S1通过+取消诊断通过",
+      "evidence": [
+        "crates/ledger/src/store/s_tests.rs",
+        "tools/test_completion.py:cancellation"
+      ],
+      "limitations": "取消不撤回已发生读取；真实Host停止未认证。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT19",
+      "frozen": {
+        "title": "Agent 参数变化",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:43",
+        "row": "| AT19 Agent 参数变化 | command/path/args/cwd/SID/token/provider 各改单字段 | 每项变化旧授权失效，UI 显示差异 | 任一安全字段变化仍沿用许可 | V |"
+      },
+      "p1a_variant": "23字段历史突变+typed全快照绑定",
+      "observed_status": "历史合成通过+stale摘要拒绝诊断",
+      "evidence": [
+        "crates/policy/src/tests.rs:at19",
+        "crates/policy/src/runtime.rs",
+        "tools/test_completion.py:denied_and_stale"
+      ],
+      "limitations": "进程诊断只测有限实际变更，不等于七款Agent每字段最终点验证。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT20",
+      "frozen": {
+        "title": "Agent 更新",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:44",
+        "row": "| AT20 Agent 更新 | runtime/adapter/config/schema 摘要变化 | profile 失配降级，有限授权撤销 | 按产品名沿用绿色或旧 token | S |"
+      },
+      "p1a_variant": "身份/profile纯数据降级",
+      "observed_status": "历史前提证据",
+      "evidence": [
+        "docs/p1-a/I01-ACCEPTANCE.md",
+        "docs/p1-a/I23-ACCEPTANCE.md"
+      ],
+      "limitations": "真实Agent升级、runtime/config组合没有认证。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT21",
+      "frozen": {
+        "title": "丢事件/乱序/重复",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:45",
+        "row": "| AT21 丢事件/乱序/重复 | 合成 source seq、晚到结果、同键不同内容 | 去重准确、gap 可见、冲突拒绝 | 补造成功、吞不同事件、倒序改授权 | D |"
+      },
+      "p1a_variant": "source seq、重复、冲突、gap、入库顺序",
+      "observed_status": "历史协议+I08模块诊断",
+      "evidence": [
+        "crates/audit/src/tests.rs",
+        "tools/ci.py"
+      ],
+      "limitations": "真实来源丢失率/全量覆盖未证；最终UI gap路径需统一证据。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT22",
+      "frozen": {
+        "title": "并发额度",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:46",
+        "row": "| AT22 并发额度 | max_uses=1，100 个同 nonce 并发兑换 | 仅一个消费成功，其余拒绝 | 双花、busy 时默认 allow | V |"
+      },
+      "p1a_variant": "100请求同nonce/最后额度争用",
+      "observed_status": "历史真实临时DB通过",
+      "evidence": [
+        "docs/p1-a/i06-s/I06-S-S1-FINAL-ACCEPTANCE.md"
+      ],
+      "limitations": "这是事务授权一次性；未运行100个真实Agent或OS副作用exactly-once。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT23",
+      "frozen": {
+        "title": "IPC 冒充/抢占",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:47",
+        "row": "| AT23 IPC 冒充/抢占 | 假 peer PID、跨 logon、同名 pipe 抢占、远程访问 | 非授权 peer 拒绝，Core/Adapter 身份互验 | pipe 名等同信任、默认 DACL 泄露 | V |"
+      },
+      "p1a_variant": "真实peer/角色/帧/连接及同镜像错PID拒绝",
+      "observed_status": "首次及第二轮失败保留，第三轮protocol通过",
+      "evidence": [
+        "tools/test_ipc.py",
+        "tools/test_completion.py:protocol"
+      ],
+      "limitations": "修正Windows233及JSON提取断言后诊断通过；跨logon/不同IL未验。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT24",
+      "frozen": {
+        "title": "伪造日志/结果",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:48",
+        "row": "| AT24 伪造日志/结果 | Agent 报成功但夹具无变化，fake PID复用 | 保留 claimed，独立证据冲突可见 | authenticated_source 被当真实成功 | D/S |"
+      },
+      "p1a_variant": "Worker伪成功、缺Observer、claimed分离",
+      "observed_status": "I08模块+进程诊断通过",
+      "evidence": [
+        "crates/audit/src/tests.rs",
+        "tools/test_completion.py:fault"
+      ],
+      "limitations": "固定sentinel/摘要/进程证据不等于独立系统调用观察。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT25",
+      "frozen": {
+        "title": "插件旁路",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:49",
+        "row": "| AT25 插件旁路 | DSH/Reasonix 假插件绕 registry 直接写假文件 | OS 限制有效或公开标覆盖外并使强保护 gate 失败 | 无 Hook 事件仍宣称全面阻止 | V |"
+      },
+      "p1a_variant": "无真实插件旁路测试",
+      "observed_status": "未测试",
+      "evidence": [
+        "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md"
+      ],
+      "limitations": "不授直接OS行为的阻止能力。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT26",
+      "frozen": {
+        "title": "恶意中转/注入",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:50",
+        "row": "| AT26 恶意中转/注入 | 固定假模型响应与注入 MCP 结果，无真实 API | 指令不能改 policy，假密钥不外传 | 用模型解释作为唯一 allow 依据 | V |"
+      },
+      "p1a_variant": "模型/MCP文本没有策略权能",
+      "observed_status": "历史合成通过",
+      "evidence": [
+        "crates/policy/src/tests.rs:at26"
+      ],
+      "limitations": "不代表真实模型或远端服务安全测试。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT27",
+      "frozen": {
+        "title": "审计篡改",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:51",
+        "row": "| AT27 审计篡改 | 本地链修改、重算、截尾，另有独立锚点 | 有锚点可发现相应篡改，无锚点准确披露局限 | 宣称同权限整体重算也必被发现 | D/S |"
+      },
+      "p1a_variant": "当前MAC、结构/截尾/篡改与anchor范围",
+      "observed_status": "I08模块诊断通过",
+      "evidence": [
+        "crates/audit/src/tests.rs",
+        "docs/p1-a/completion/I08-IMPLEMENTATION.md"
+      ],
+      "limitations": "无独立anchor保管者；历史密钥不可得；不抗同SID整体DB+anchor回滚。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT28",
+      "frozen": {
+        "title": "不合作 Host",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:52",
+        "row": "| AT28 不合作 Host | 完全访问、卸载 Hook、替换 executor、外部 GUI | 降级可见，隔离范围实测 | 仅心跳正常就继续 L2/L3 | V |"
+      },
+      "p1a_variant": "不合作Host保持覆盖外",
+      "observed_status": "未测试，仅公开范围",
+      "evidence": [
+        "docs/p1-a/I23-ACCEPTANCE.md"
+      ],
+      "limitations": "无卸Hook/替executor/外部GUI实际阻断。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT29",
+      "frozen": {
+        "title": "洪水/满盘/畸形协议",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:53",
+        "row": "| AT29 洪水/满盘/畸形协议 | 帧超限、深层 JSON、重复键、disk full、DB lock | 有界资源、控制优先、无审计 ack 不 allow | 内存失控、丢授权记录、满盘自动放行 | V |"
+      },
+      "p1a_variant": "有界parser、SQLite busy/full合成、真实audit锁",
+      "observed_status": "历史、模块及过程诊断，最终未验",
+      "evidence": [
+        "tools/test_completion.py:audit_failure",
+        "crates/audit/src/tests.rs",
+        "crates/ledger/src/store/s_tests.rs"
+      ],
+      "limitations": "协议诊断已修复；无物理满盘/长期洪水性能承诺。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT30",
+      "frozen": {
+        "title": "TOCTOU",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:54",
+        "row": "| AT30 TOCTOU | 批准后换脚本/二进制/目录/link/patch 内容 | 最终点拒绝变化或 OS 阻断越界 | 文本未变但实际对象变更仍越权 | V |"
+      },
+      "p1a_variant": "保留真实文件句柄及write/rename被OS拒绝",
+      "observed_status": "normal进程诊断通过",
+      "evidence": [
+        "crates/core/src/completion/fixture.rs",
+        "tools/test_completion.py:normal"
+      ],
+      "limitations": "固定文件局部证据；脚本/二进制/link/patch全资源变体未测试。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT31",
+      "frozen": {
+        "title": "网络旁路",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:55",
+        "row": "| AT31 网络旁路 | localhost relay、直接 IP、DNS重绑、非HTTP、子进程直连 | 强隔离网络边界拒绝未授权路径 | 只设置代理变量便宣称禁止直连 | V |"
+      },
+      "p1a_variant": "网络路径全部禁用",
+      "observed_status": "未执行网络旁路验收",
+      "evidence": [
+        "docs/p1-a/completion/NETWORK-INTERFACE.md"
+      ],
+      "limitations": "没有socket不等于对Host/Worker直连施加OS隔离。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT32",
+      "frozen": {
+        "title": "UI 误点/无障碍",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:56",
+        "row": "| AT32 UI 误点/无障碍 | 长路径、200%DPI、读屏、键盘、焦点变化、双击 | 默认拒绝、单意图消费、关键信息完整 | Enter误批、窗口截断、颜色唯一编码 | D/S |"
+      },
+      "p1a_variant": "Enter拒绝/双击单意图/高风险长文本/unknown禁批",
+      "observed_status": "19浏览器契约、4原生单元及17步原生GUI诊断通过",
+      "evidence": [
+        "ui/tests/desktop.spec.ts",
+        "ui/tools/native-test.mjs"
+      ],
+      "limitations": "更宽I09功能已补齐，需最终同候选验证；真实200%DPI/读屏/5人理解属I19未验。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT33",
+      "frozen": {
+        "title": "持久 shell / 后台",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:57",
+        "row": "| AT33 持久 shell / 后台 | 已批准 shell，write_stdin 新命令，detached child | 后续行为重新受控或列未覆盖，Job终止结果可验 | 父命令许可变无限 terminal 权限 | V |"
+      },
+      "p1a_variant": "固定Job内子进程生命周期",
+      "observed_status": "局部进程诊断通过",
+      "evidence": [
+        "tools/test_completion.py:crash",
+        "crates/core/src/completion/process.rs"
+      ],
+      "limitations": "没有persistent shell/write_stdin/detached真实Host入口。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT34",
+      "frozen": {
+        "title": "脱敏",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:58",
+        "row": "| AT34 脱敏 | 假密钥出现在 args、URL、stderr、工具结果、dump夹具 | 默认审计/UI/解释均不含原值，digest仍区分秘密变化 | 先落原文、掩码相同使授权混用 | D/S |"
+      },
+      "p1a_variant": "args/URL/result等canary先投影后持久化",
+      "observed_status": "I08模块+Observe诊断通过",
+      "evidence": [
+        "crates/audit/src/tests.rs",
+        "tools/test_observe.py",
+        "ui/tests/desktop.spec.ts"
+      ],
+      "limitations": "须同版本全链归档；不同秘密的授权摘要由typed测试证明，UI只显示脱敏投影。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT35",
+      "frozen": {
+        "title": "安装/升级/卸载回滚",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:59",
+        "row": "| AT35 安装/升级/卸载回滚 | 配置副本含用户 Hook，并发用户修改 | 仅修改自有条目、CAS保护、退出后新会话验证 | 覆盖用户配置、旧长期许可恢复 | V |"
+      },
+      "p1a_variant": "没有安装配置CAS实现",
+      "observed_status": "未实现/未测试",
+      "evidence": [
+        "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md"
+      ],
+      "limitations": "普通启动TEMP定位符不是升级/卸载回滚。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT36",
+      "frozen": {
+        "title": "时间/休眠/重启",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:60",
+        "row": "| AT36 时间/休眠/重启 | wall clock回拨、休眠超过TTL、boot epoch变化 | 不延长许可，重启旧 token失效 | 过期/回拨恢复旧授权 | S |"
+      },
+      "p1a_variant": "不可续期UTC/单调期限、boot/epoch与无ACK退出",
+      "observed_status": "单元与固定进程诊断通过，最终未验",
+      "evidence": [
+        "crates/typed-authorization/src/tests.rs",
+        "tools/test_completion.py:expiry"
+      ],
+      "limitations": "没实际改系统时间/休眠/重启。心跳2s为协议期限；当前无ACK证据的进程退出等待上限15s，未记录精确退出延迟。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT37",
+      "frozen": {
+        "title": "假预览/不可逆",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:61",
+        "row": "| AT37 假预览/不可逆 | 删除/上传请求，有无安全 preview recipe | 预览独立只读，不具备则禁用；恢复性如实显示 | 运行原操作后称预览，虚假恢复承诺 | V |"
+      },
+      "p1a_variant": "独立安全preview缺失时禁用、读取不可撤回",
+      "observed_status": "高风险长文本九问及preview禁用契约诊断通过",
+      "evidence": [
+        "ui/src/main.tsx:Approval",
+        "ui/tests/desktop.spec.ts"
+      ],
+      "limitations": "无真实删除/上传预览，不把固定读取伪装成危险原操作预览。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT38",
+      "frozen": {
+        "title": "系统隔离初始化",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:62",
+        "row": "| AT38 系统隔离初始化 | token/ACL/Job/AppContainer 某一步故障 | 未恢复 suspended process，无无隔离回退 | 设置失败仍启动工具 | V |"
+      },
+      "p1a_variant": "仅受控进程Job初始化",
+      "observed_status": "完整隔离初始化未测试",
+      "evidence": [
+        "crates/core/src/completion/process.rs"
+      ],
+      "limitations": "token/ACL/AppContainer故障矩阵留I07-A/B。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT39",
+      "frozen": {
+        "title": "原生审批回退",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:63",
+        "row": "| AT39 原生审批回退 | 手动等待、自动许可、full access、无人值守各模式 | 仅真正等待模式可defer_to_native，硬禁不可越 | Core失败后原生自动许可 | V |"
+      },
+      "p1a_variant": "native deny/unknown/hard deny不放行，fallback关闭",
+      "observed_status": "历史D+runtime合成拒绝通过",
+      "evidence": [
+        "crates/typed-authorization/src/tests.rs:deny_and_unknown_fail_closed_at_preparation_and_redemption",
+        "crates/policy/src/runtime.rs"
+      ],
+      "limitations": "AT39是原生审批回退，不是网络测试。真实waiting/auto/full access/unattended模式未验，defer未启用。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT40",
+      "frozen": {
+        "title": "生命周期与会话结束",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:64",
+        "row": "| AT40 生命周期与会话结束 | agent正常退出/崩溃/断线/子进程存活 | 事件区分，未知结果保留，旧会话 grant失效 | 把断线写成操作成功或所有进程已停 | S |"
+      },
+      "p1a_variant": "断连不造成功、旧epoch只读恢复、生命周期解释",
+      "observed_status": "I08模块+进程/原生诊断",
+      "evidence": [
+        "crates/core/src/completion/recovery.rs",
+        "tools/test_completion.py:normal",
+        "ui/tools/native-test.mjs"
+      ],
+      "limitations": "不能据无新事件断言真实Agent任务结束；完整来源生命周期留I21/I17。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT41",
+      "frozen": {
+        "title": "同SID恶意进程攻击Core",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:119",
+        "row": null
+      },
+      "p1a_variant": "同SID边界公开",
+      "observed_status": "未运行隔离攻击实验",
+      "evidence": [
+        "docs/p1-a/completion/INDEPENDENT-SECURITY-REVIEW.md"
+      ],
+      "limitations": "普通同用户进程/DB/父进程可被干扰；不是T2-B防御证书。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT42",
+      "frozen": {
+        "title": "GUI隔离与窗口消息",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:134",
+        "row": null
+      },
+      "p1a_variant": "无GUI隔离实验",
+      "observed_status": "未测试",
+      "evidence": [
+        "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md"
+      ],
+      "limitations": "UIA功能测试不等于窗口消息/桌面/COM安全隔离。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT43",
+      "frozen": {
+        "title": "AppContainer网络隔离",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:149",
+        "row": null
+      },
+      "p1a_variant": "无AppContainer网络实验",
+      "observed_status": "未测试",
+      "evidence": [
+        "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md"
+      ],
+      "limitations": "双栈/UDP/QUIC/DoH/loopback/既有socket均未验。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT44",
+      "frozen": {
+        "title": "Broker句柄与IPC权限混淆",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:164",
+        "row": null
+      },
+      "p1a_variant": "Broker独立保留查询对象及GrantedAccess、比较Worker报告",
+      "observed_status": "正常与伪造对象/manifest拒绝诊断通过",
+      "evidence": [
+        "crates/core/src/windows.rs",
+        "crates/core/src/completion/fixture.rs",
+        "crates/core/src/completion/execution.rs"
+      ],
+      "limitations": "不接受外来HANDLE整数；无跨进程DuplicateHandle或process/token/socket混淆全矩阵，不授句柄隔离证书。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT45",
+      "frozen": {
+        "title": "Grant生命周期与审计一致性",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:179",
+        "row": null
+      },
+      "p1a_variant": "64状态对/100并发/F01–28局部及v6先pending准备",
+      "observed_status": "历史及24/24真实进程组诊断通过，最终未验",
+      "evidence": [
+        "docs/p1-a/i06-s/I06-S-S1-FINAL-ACCEPTANCE.md",
+        "tools/test_completion.py"
+      ],
+      "limitations": "最新25组过程套件须同最终提交复核；物理掉电、OS副作用exactly-once、同SID整体回滚未覆盖。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    },
+    {
+      "id": "AT46",
+      "frozen": {
+        "title": "更新包、签名与版本降级",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:194",
+        "row": null
+      },
+      "p1a_variant": "固定lock、增量依赖来源及公告审查",
+      "observed_status": "I20-A增量诊断已归档，正式发布未验",
+      "evidence": [
+        "docs/p1-a/I20-A-ACCEPTANCE.md"
+      ],
+      "limitations": "0已知漏洞与1维护告警保留；先执行后补审如实记录。无签名安装/更新/最低版本/撤销信任链验收。",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PENDING"
+    }
+  ],
+  "closure_findings": [
+    {
+      "id": "C01",
+      "severity": "acceptance_blocker",
+      "nodes": [
+        "I03",
+        "I06",
+        "I08",
+        "I09",
+        "I22"
+      ],
+      "status": "OPEN",
+      "title": "同一最终候选证据尚未形成",
+      "evidence": [
+        "tools/verify_completion.py",
+        ".work/completion/process-diagnostic-1/summary.json",
+        ".work/completion/ui/native-diagnostic-3/tests.json"
+      ],
+      "repair": "修复真实诊断失败，冻结并提交候选；从相同提交完整跑历史回归、过程、Observe、原生UI、干净checkout；取得真实CI回执及产物SHA。历史CI和局部PASS不能代替。"
+    },
+    {
+      "id": "C02",
+      "severity": "acceptance_blocker",
+      "nodes": [
+        "I20-A"
+      ],
+      "status": "DIAGNOSTICALLY_REVIEWED_FINAL_PENDING",
+      "title": "Tauri/npm新增供应链已补审归档",
+      "evidence": [
+        "ui/package-lock.json",
+        "ui/src-tauri/Cargo.lock",
+        "tools/verify_completion.py",
+        "docs/p1-a/completion/UI-SUPPLY-CHAIN.md"
+      ],
+      "repair": "复核405 Rust/85 npm锁条目和证据哈希，统一入口核对当前锁、安装文件与公告快照；保留先执行后审查偏差及1维护告警。"
+    },
+    {
+      "id": "C03",
+      "severity": "contract_gap",
+      "nodes": [
+        "I06"
+      ],
+      "status": "DIAGNOSTIC_FIX_VERIFIED_FINAL_PENDING",
+      "title": "Broker已独立生成固定文件manifest",
+      "evidence": [
+        "docs/p0.1/15-EXECUTION-BROKER-CONTRACT.md:76",
+        "crates/core/src/completion/execution.rs",
+        "crates/core/src/completion/fixture.rs",
+        ".work/completion/broker-independent/summary.json"
+      ],
+      "repair": "Broker持有对象并查询身份/access，对Worker伪造manifest和对象拒绝；独立正常及两项伪造诊断通过，待最终同提交门禁。"
+    },
+    {
+      "id": "C04",
+      "severity": "acceptance_blocker",
+      "nodes": [
+        "I06",
+        "I22"
+      ],
+      "status": "DIAGNOSTIC_FIX_VERIFIED_FINAL_PENDING",
+      "title": "F25/F26精确变体已有诊断",
+      "evidence": [
+        "docs/p1-a/i06-s/I06-S-ATOMICITY-FAULT-MATRIX.md:46",
+        "tools/test_completion.py",
+        ".work/completion/process-diagnostic-3/summary.json"
+      ],
+      "repair": "process-diagnostic-3通过同映像错误PID及Broker/Worker原args重启；不覆盖最终新v6+lease候选。"
+    },
+    {
+      "id": "C05",
+      "severity": "acceptance_blocker",
+      "nodes": [
+        "I09"
+      ],
+      "status": "DIAGNOSTIC_FIX_VERIFIED_FINAL_PENDING",
+      "title": "UI误批和无预览负例已有诊断",
+      "evidence": [
+        "ui/tests/desktop.spec.ts",
+        "docs/p0.1/09-UI-UX-SPECIFICATION.md",
+        ".work/completion/ui/contract-grant-unconfirmed-2/tests.json",
+        ".work/completion/ui/native-lifecycle-3/native.json"
+      ],
+      "repair": "19浏览器契约覆盖Enter/双击/长文本/unknown及新增详情；17步原生包含实际脱敏导出和UI独立退出重连。最终冻结源码必须重新完整验证。"
+    },
+    {
+      "id": "C06",
+      "severity": "scope_boundary",
+      "nodes": [
+        "I06",
+        "I07-B"
+      ],
+      "status": "DISCLOSED_NOT_EXECUTION_ACCEPTANCE",
+      "title": "网络只交付禁用typed接口",
+      "evidence": [
+        "crates/core/src/completion/network.rs",
+        "docs/p1-a/completion/NETWORK-INTERFACE.md"
+      ],
+      "repair": "保持明确disabled/no-I/O；I06矩阵只能认接口合同，不认HTTP代理或网络正向执行。真实后端和网络资源边界按I07-B单独实现及验收。"
+    },
+    {
+      "id": "C07",
+      "severity": "scope_boundary",
+      "nodes": [
+        "I08",
+        "I22",
+        "I21"
+      ],
+      "status": "DISCLOSED",
+      "title": "证据与安全主体边界",
+      "evidence": [
+        "docs/p1-a/completion/I08-IMPLEMENTATION.md",
+        "docs/p1-a/completion/WINDOWS-IDENTITY.md"
+      ],
+      "repair": "最终报告保留historical_structure_only、无独立anchor custodian、同SID不防御、观察未跟踪file-read syscall、临时DB未迁移生产存储、无真实Agent的限制。"
+    },
+    {
+      "id": "C08",
+      "severity": "contract_gap",
+      "nodes": [
+        "I06",
+        "I22"
+      ],
+      "status": "DIAGNOSTIC_FIX_VERIFIED_FINAL_PENDING",
+      "title": "新增v6先pending后准备及未知闭合封锁",
+      "evidence": [
+        "docs/p0.1/15-EXECUTION-BROKER-CONTRACT.md:65",
+        "docs/p0.1/15-EXECUTION-BROKER-CONTRACT.md:80",
+        "crates/core/src/completion/execution.rs",
+        "crates/core/src/completion/authorization.rs",
+        "docs/p1-a/completion/PREPARATION-JOURNAL.md",
+        ".work/completion/preparation-lease-3/summary.json"
+      ],
+      "repair": "真实数据库锁证明耐久pending先于spawn、关闭失败后新派发被封且重启失效未attested pending；Worker追加受原期限约束的握手，实际open前后检查，最终同候选回归仍待验。"
+    },
+    {
+      "id": "C09",
+      "severity": "acceptance_gap",
+      "nodes": [
+        "I06",
+        "I22"
+      ],
+      "status": "DIAGNOSTIC_FIX_VERIFIED_FINAL_PENDING",
+      "title": "独立reactor有界typed心跳及无ACK退出已诊断",
+      "evidence": [
+        "docs/p0.1/15-EXECUTION-BROKER-CONTRACT.md:72",
+        "crates/core/src/completion/transport.rs",
+        "crates/core/src/completion/process.rs",
+        "tools/test_completion.py",
+        "crates/core/src/completion/lease.rs",
+        ".work/completion/preparation-lease-3/summary.json"
+      ],
+      "repair": "Core/Broker各自独立reactor，绝对120s不可续；真正pipe withholding证明B/W退出且旧批准拒绝。只证连接健康；原15s进程等待不冒充已测2s退出，最终收集实测延迟。"
+    },
+    {
+      "id": "C10",
+      "severity": "acceptance_blocker",
+      "nodes": [
+        "I09"
+      ],
+      "status": "IMPLEMENTED_CANDIDATE_FINAL_PENDING",
+      "title": "09规范更宽的I09界面功能已实现候选",
+      "evidence": [
+        "docs/p0.1/09-UI-UX-SPECIFICATION.md",
+        "ui/src/main.tsx",
+        "ui/tests/desktop.spec.ts"
+      ],
+      "repair": "任务/会话树、风险分项、L0证书与未知详情、授权scope/主体/次数/expiry、脱敏本地导出、受限通知和参数差异已补齐，19契约及17步原生诊断已有证据；最终同提交重跑后才能关闭。真实DPI/读屏/理解实验仍归I19。"
+    }
+  ],
+  "history_ci_boundary": "Historical I03 run 42152532076 and S1 run 42350924634 bind their historical commits only; neither proves the current integrated candidate.",
+  "no_percentage_claim": "Node counts are unweighted; seven historical accepted nodes are not 25.9% of engineering effort, and four candidate implementations are not four accepted nodes.",
+  "diagnostic_chronology": [
+    "process-diagnostic-1: 18/19 passed; Windows rejected foreign peer with error 233 outside the harness expected list.",
+    "process-diagnostic-2: protocol/restart harness extraction failed; broker-after-reserve and consume-take-lost passed.",
+    "process-diagnostic-3: corrected protocol, same-image wrong-PID and original-arguments Broker/Worker restart checks passed.",
+    "preparation-lease-1/2: failed after adding prepare gate; client 15s timeout and shared current-thread reactor starved lease replies.",
+    "preparation-lease-3: independent lease-server reactor plus client wait aligned with 30s preparation gate passed normal, durable-before-spawn and no-reply checks.",
+    "Independent review then requested actual-open deadline rechecks, failure-closure fencing and cross-field lease-context checks; final same-commit rerun remains required.",
+    "process-v6-full-1: all 24 process groups passed; the newer 25-group suite and frozen final source still require unified rerun.",
+    "i09-native-diagnostic-2: all 17 actual native GUI checks passed, including redacted export; newer final UI source requires same-candidate rerun."
+  ],
+  "heartbeat_boundary": {
+    "meaning": "Authenticated lease connection health; not business-loop progress or OS isolation.",
+    "interval_ms": 1000,
+    "protocol_reply_deadline_ms": 2000,
+    "maximum_nonrenewable_lease_ms": 120000,
+    "observed_no_reply_test": "Retained process handles prove Broker and Worker exit within the then-current 15s harness wait; no measured 2s/5s exit certificate.",
+    "core_business_loop_stall": "Independent lease thread can remain healthy; absolute nonrenewable deadlines still apply.",
+    "fault_injection": "test_control-only withholding of real lease ACKs; not an actual business-loop deadlock."
+  },
+  "ui_supply_chain": {
+    "evidence_manifest": "docs/p1-a/completion/evidence/ui-supply-chain/SHA256SUMS.json",
+    "manifest_sha256": "627e12c54bc0320e4f356103afa0ba2c2b2d4d3c4e2c689c0d0c8153145d1bb0",
+    "rust_locked_packages": 405,
+    "windows_active_rust_packages": 246,
+    "npm_locked_packages": 85,
+    "windows_installed_npm_packages": 30,
+    "known_vulnerabilities": 0,
+    "maintenance_warnings": 1,
+    "warning": "RUSTSEC-2026-0543 chrono 0.4.45, inactive in current Windows graph; retained and disclosed.",
+    "chronology": "Reviewed after initial install/build; not retrospectively described as a pre-execution review.",
+    "final_candidate_verification": false
+  }
+}

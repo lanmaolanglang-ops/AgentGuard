@@ -1,0 +1,32 @@
+[
+  {
+    "fetched_utc": "2026-12-04T04:51:19.4315603Z",
+    "length": 119859,
+    "status": 200,
+    "url": "https://v2.tauri.app/security/capabilities/"
+  },
+  {
+    "fetched_utc": "2026-12-04T04:51:20.2722878Z",
+    "length": 81225,
+    "status": 200,
+    "url": "https://v2.tauri.app/security/csp/"
+  },
+  {
+    "fetched_utc": "2026-12-04T04:51:21.1803901Z",
+    "length": 57855,
+    "status": 200,
+    "url": "https://doc.rust-lang.org/cargo/reference/build-scripts.html"
+  },
+  {
+    "fetched_utc": "2026-12-04T04:51:22.1044852Z",
+    "length": 12427,
+    "status": 200,
+    "url": "https://rustsec.org/"
+  },
+  {
+    "fetched_utc": "2026-12-04T04:51:24.3196397Z",
+    "length": 622226,
+    "status": 200,
+    "url": "https://docs.npmjs.com/cli/v11/commands/npm-audit"
+  }
+]

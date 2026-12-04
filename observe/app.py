@@ -8,7 +8,7 @@ from pathlib import Path, PureWindowsPath
 import tkinter as tk
 from tkinter import filedialog, ttk
 
-from reasonix_events import SUFFIX, discover_reasonix
+from reasonix_events import SUFFIX
 from session import FEEDS, Session
 
 BG = "#101a2b"
@@ -44,7 +44,7 @@ class Monitor:
         self.history = None
         self.panel = None
         self.selected = None
-        root.title("AgentGuard | Observe 0.5")
+        root.title("AgentGuard | Observe 0.6")
         root.configure(bg=BG)
         root.attributes("-topmost", True)
         root.minsize(425, 300)
@@ -176,6 +176,13 @@ class Monitor:
 
     def add(self, event, detail):
         self.events[event["event_id"]] = event, detail
+        if len(self.events) > 2000:
+            oldest = next(iter(self.events))
+            del self.events[oldest]
+            if not any(row[0]["event_id"] == oldest for row in self.rows.values()):
+                self.origins.pop(oldest, None)
+            if self.history is not None and self.history_tree.exists(oldest):
+                self.history_tree.delete(oldest)
         if self.history is not None:
             self.add_history(event, detail)
         row = event["correlation_id"]
@@ -196,7 +203,7 @@ class Monitor:
             if expired:
                 self.tree.delete(expired)
                 self.rows.pop(expired, None)
-        self.count.configure(text=f"{len(self.events)} 条记录")
+        self.count.configure(text=f"{len(self.events)} 条记录（最多保留 2000 条）")
         if self.panel is not None and self.selected == row:
             self.show_detail(row)
 
@@ -351,7 +358,7 @@ def pick_reasonix(root):
     dialog.geometry("840x390")
     dialog.minsize(550, 280)
     dialog.attributes("-topmost", True)
-    found = discover_reasonix()
+    found = []
     selected = None
 
     def choose(path=None):
@@ -369,7 +376,7 @@ def pick_reasonix(root):
                filetypes=[("Reasonix session journal", "*.events.jsonl")]) or None)
 
     Monitor.label(dialog, "选择要观察的 Reasonix 会话", 16, bold=True).pack(anchor="w", padx=16, pady=(14, 3))
-    Monitor.label(dialog, "按最近写入排序  ·  选择后仅跟踪该日志", 10, tone=MUTED).pack(anchor="w", padx=16)
+    Monitor.label(dialog, "点击浏览日志选择明确文件；不会扫描已有会话内容", 10, tone=MUTED).pack(anchor="w", padx=16)
     bar = tk.Frame(dialog, bg=BG)
     bar.pack(side="bottom", fill="x", padx=16, pady=12)
     Monitor.button(bar, "浏览日志…", browse).pack(side="left")
@@ -421,7 +428,7 @@ def main():
             parser.error("Use --run or the explicit --source/--cwd selection")
         for folder in dict.fromkeys(path.resolve() for path in args.run):
             metadata = json.loads((folder / "session.json").read_text(encoding="utf-8"))
-            sessions.append(Session(folder / "events.jsonl", Path(metadata["workspace"]),
+            sessions.append(Session(folder / "events.jsonl", Path(metadata["workspace"]) if metadata.get("workspace") else None,
                                     folder / "codex.stderr.log", folder))
     elif args.source and args.cwd and args.cwd.is_absolute():
         if args.agent == "reasonix":

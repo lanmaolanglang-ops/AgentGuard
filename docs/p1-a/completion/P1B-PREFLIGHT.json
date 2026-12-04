@@ -1,0 +1,328 @@
+{
+  "captured_at": "2026-12-04T11:58:12.026179+08:00",
+  "scope": "read_only_host_metadata_no_agent_execution_no_configuration_change",
+  "os": {
+    "status": "observed",
+    "value": [
+      {
+        "Caption": "Microsoft Windows 11 家庭版 中文版",
+        "Version": "10.0.26200",
+        "BuildNumber": "26200",
+        "OSArchitecture": "64 位",
+        "TotalVisibleMemorySize": 16494456,
+        "FreePhysicalMemory": 4666548,
+        "LastBootUpTime": "2026-11-27T17:59:00.061232+08:00"
+      }
+    ]
+  },
+  "computer": {
+    "status": "observed",
+    "value": [
+      {
+        "Manufacturer": "LENOVO",
+        "Model": "83NN",
+        "HypervisorPresent": true,
+        "TotalPhysicalMemory": 16890322944,
+        "NumberOfLogicalProcessors": 32
+      }
+    ]
+  },
+  "cpu": {
+    "status": "observed",
+    "value": [
+      {
+        "Name": "Intel(R) Core(TM) i9-14900HX",
+        "NumberOfCores": 24,
+        "NumberOfLogicalProcessors": 32,
+        "VirtualizationFirmwareEnabled": false,
+        "VMMonitorModeExtensions": false,
+        "SecondLevelAddressTranslationExtensions": false
+      }
+    ]
+  },
+  "disks": {
+    "status": "observed",
+    "value": [
+      {
+        "DeviceID": "C:",
+        "FileSystem": "NTFS",
+        "Size": 429497774080,
+        "FreeSpace": 198328385536
+      },
+      {
+        "DeviceID": "D:",
+        "FileSystem": "NTFS",
+        "Size": 592323801088,
+        "FreeSpace": 348006207488
+      }
+    ]
+  },
+  "administrator": {
+    "status": "observed",
+    "value": [
+      false
+    ]
+  },
+  "optional_features": {
+    "status": "observed",
+    "value": [
+      {
+        "Name": "VirtualMachinePlatform",
+        "InstallState": 2
+      },
+      {
+        "Name": "HypervisorPlatform",
+        "InstallState": 2
+      },
+      {
+        "Name": "Microsoft-Windows-Subsystem-Linux",
+        "InstallState": 2
+      }
+    ]
+  },
+  "virtualization_services": {
+    "status": "observed",
+    "value": []
+  },
+  "management_commands": [
+    {
+      "path": "",
+      "name": "Get-VM",
+      "version": null,
+      "present": false
+    },
+    {
+      "path": "",
+      "name": "Get-VMSnapshot",
+      "version": null,
+      "present": false
+    },
+    {
+      "path": "",
+      "name": "Checkpoint-VM",
+      "version": null,
+      "present": false
+    },
+    {
+      "path": "",
+      "name": "Restore-VMSnapshot",
+      "version": null,
+      "present": false
+    },
+    {
+      "path": "",
+      "name": "VBoxManage.exe",
+      "version": null,
+      "present": false
+    },
+    {
+      "path": "",
+      "name": "vmrun.exe",
+      "version": null,
+      "present": false
+    },
+    {
+      "path": "",
+      "name": "qemu-system-x86_64.exe",
+      "version": null,
+      "present": false
+    },
+    {
+      "path": "C:\\Windows\\system32\\wsl.exe",
+      "name": "wsl.exe",
+      "version": "10.0.26100.9818",
+      "present": true
+    },
+    {
+      "path": "",
+      "name": "docker.exe",
+      "version": null,
+      "present": false
+    },
+    {
+      "path": "",
+      "name": "WindowsSandbox.exe",
+      "version": null,
+      "present": false
+    }
+  ],
+  "installed_virtualization": {
+    "status": "observed",
+    "value": []
+  },
+  "hyperv_vm_inventory": {
+    "status": "unavailable",
+    "reason": "Get-VM command not available"
+  },
+  "hyperv_snapshot_inventory": {
+    "status": "unavailable",
+    "reason": "Get-VMSnapshot command not available"
+  },
+  "codex_package": {
+    "status": "observed",
+    "value": [
+      {
+        "Name": "OpenAI.Codex",
+        "Version": "26.1123.13983.0",
+        "Architecture": 9,
+        "Status": 0
+      }
+    ]
+  },
+  "agent_executable_candidates": [
+    {
+      "executed": false,
+      "version": null,
+      "name": "codex",
+      "path": "%USERPROFILE%\\AppData\\Roaming\\npm\\codex.ps1",
+      "present": true,
+      "sha256": "0C149DB80ED0BF442C810146B0AD0163B74982FE4542D673F56C354D7B8229CB"
+    },
+    {
+      "executed": false,
+      "version": null,
+      "name": "claude",
+      "path": "%USERPROFILE%\\AppData\\Roaming\\npm\\claude.ps1",
+      "present": true,
+      "sha256": "B5F3D62824FFD02D9E9CA8786868F4D1233D78A68A199D8E91D3CD3A9A11B4F7"
+    },
+    {
+      "executed": false,
+      "version": null,
+      "name": "reasonix",
+      "path": "",
+      "present": false,
+      "sha256": null
+    },
+    {
+      "executed": false,
+      "version": null,
+      "name": "dsh",
+      "path": "",
+      "present": false,
+      "sha256": null
+    },
+    {
+      "executed": false,
+      "version": null,
+      "name": "workbuddy",
+      "path": "",
+      "present": false,
+      "sha256": null
+    },
+    {
+      "executed": false,
+      "version": null,
+      "name": "zcode",
+      "path": "",
+      "present": false,
+      "sha256": null
+    }
+  ],
+  "repository_rollback_evidence": [
+    "docs\\audits\\2026-12-04\\evidence\\repository-snapshot.json",
+    "docs\\audits\\2026-12-04\\evidence\\observe\\s1-observations\\F23-migration-rollback.json"
+  ],
+  "mutations_performed": [],
+  "acceptance": {
+    "I02B": "NOT-TESTED",
+    "I07A": "NOT-TESTED",
+    "rollback_drill": "NOT-TESTED",
+    "dangerous_tests_authorized": false
+  },
+  "optional_feature_state_labels": {
+    "ValueMap": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ]
+  },
+  "npm_agent_packages": [
+    {
+      "name": "@openai/codex",
+      "version": "0.159.2",
+      "runtime_binary_verified": false,
+      "manifest_sha256": "D4E69A623F79EDE30C5ABB2A4A4BEF8B7FF71DBDA1362EBE198676AB56113C15",
+      "executed": false,
+      "path": "%USERPROFILE%\\AppData\\Roaming\\npm\\node_modules\\@openai\\codex\\package.json"
+    },
+    {
+      "name": "@anthropic-ai/claude-code",
+      "version": "2.1.332",
+      "runtime_binary_verified": false,
+      "manifest_sha256": "13A9B84D19F7DCDC47445E9BAEE756D0B647BC732E4EC5066144FE69E3769D18",
+      "executed": false,
+      "path": "%USERPROFILE%\\AppData\\Roaming\\npm\\node_modules\\@anthropic-ai\\claude-code\\package.json"
+    }
+  ],
+  "readiness": "LIMITED-GO: read-only preparation only",
+  "unresolved_decisions": [
+    {
+      "subject": "security_principal_and_T2B",
+      "status": "PENDING_OWNER",
+      "id": "D01",
+      "required_evidence": [
+        "approved_VM_scope",
+        "AT41"
+      ]
+    },
+    {
+      "subject": "network_backend_and_privileges",
+      "status": "PENDING_OWNER",
+      "id": "D02",
+      "required_evidence": [
+        "NEXP01-06",
+        "AT43",
+        "AT44"
+      ]
+    },
+    {
+      "subject": "GUI_COM_desktop_compatibility",
+      "status": "PENDING_OWNER",
+      "id": "D03",
+      "required_evidence": [
+        "ISO04-06",
+        "AT42"
+      ]
+    },
+    {
+      "subject": "first_real_Agent_profile_and_recipe",
+      "status": "PENDING_OWNER",
+      "id": "D04",
+      "required_evidence": [
+        "version_and_profile_freeze",
+        "real_native_execution_replacement",
+        "AT17",
+        "AT19",
+        "AT30",
+        "AT44",
+        "AT45"
+      ],
+      "candidates": [
+        "Codex CLI manifest 0.159.2",
+        "Claude Code manifest 2.1.332"
+      ]
+    },
+    {
+      "subject": "key_storage_rollback_anchor",
+      "status": "PENDING_OWNER",
+      "id": "D05",
+      "required_evidence": [
+        "independent_anchor_custody",
+        "AT27",
+        "AT36",
+        "AT41",
+        "AT46"
+      ]
+    }
+  ],
+  "limitations": [
+    "No full disk VM image search",
+    "No real Agent or WSL process execution",
+    "No VM or snapshot restore was tested",
+    "HypervisorPresent does not establish a manageable VM",
+    "Package metadata does not verify full runtime/provider/config profile",
+    "S2-S4 fixture approval is not P1-B deployment approval"
+  ]
+}

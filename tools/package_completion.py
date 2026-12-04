@@ -1,0 +1,313 @@
+"""Package a committed, clean P1-A candidate and its exact passing evidence.
+
+No build, installation, service, process, publication, or source mutation occurs.
+Use --check for read-only validation; omit it with --output to create a package.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import stat
+import subprocess
+import tempfile
+from zipfile import ZIP_DEFLATED, ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+GUIDE = "docs/p1-a/completion/START-AND-STOP-ZH.md"
+REQUIRED_GATES = {
+    "ancestry-s1", "ancestry-i04", "workspace-metadata", "workspace-and-first-batch",
+    "sqlite-crate-directory-entry", "six-domains", "frozen-vectors", "c2-probe",
+    "c2-format", "c2-clippy", "observe-tests", "core-processes", "observe-gui",
+    "ui-install", "ui-metadata", "ui-test", "ui-build", "tauri-fmt",
+    "tauri-clippy", "tauri-build", "tauri-test", "product-gui",
+    "original-s1-d-g0-wrappers", "clean-reproduction", "packaging-tests",
+}
+FORBIDDEN_PARTS = {".git", ".work", ".venv", "node_modules", "target", "__pycache__",
+                   "sessions", "session", "captures", "capture", "raw", "raw-logs", "credentials"}
+FORBIDDEN_SUFFIXES = {".db", ".sqlite", ".sqlite3", ".pem", ".key", ".pfx", ".p12",
+                      ".pyc", ".dmp", ".etl"}
+MAX_MEMBER = 256 * 1024 * 1024
+MAX_ARCHIVE = 2 * 1024 * 1024 * 1024
+
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def sha(path):
+    value = hashlib.sha256()
+    with path.open("rb") as source:
+        for block in iter(lambda: source.read(1024 * 1024), b""):
+            value.update(block)
+    return value.hexdigest()
+
+
+def git(*args, root=ROOT):
+    return subprocess.check_output(["git", *args], cwd=root)
+
+
+def checked_file(path):
+    require(path.is_file() and not path.is_symlink(), f"not a regular file: {path}")
+    for current in (path, *path.parents):
+        info = current.lstat()
+        require(not stat.S_ISLNK(info.st_mode) and not getattr(info, "st_file_attributes", 0) & 0x400,
+                f"reparse/link path is not package input: {path}")
+    return path.resolve()
+
+
+def safe_name(name):
+    require(name and "\\" not in name and "\x00" not in name and ":" not in name,
+            "unsafe archive name")
+    path = PurePosixPath(name)
+    require(not path.is_absolute() and all(p not in ("", ".", "..") for p in path.parts)
+            and name == path.as_posix(), f"unsafe archive name: {name}")
+    devices = {"CON", "PRN", "AUX", "NUL", *[f"COM{i}" for i in range(1, 10)], *[f"LPT{i}" for i in range(1, 10)]}
+    require(all(part == part.rstrip(". ") and part.split(".", 1)[0].upper() not in devices
+                and not any(ord(char) < 32 or char in '<>"|?*' for char in part) for part in path.parts),
+            f"unsafe Windows archive name: {name}")
+    return path
+
+
+def private_name(name):
+    path = safe_name(name)
+    lower = [part.lower() for part in path.parts]
+    return (any(part in FORBIDDEN_PARTS for part in lower)
+            or path.suffix.lower() in FORBIDDEN_SUFFIXES
+            or any(part.endswith((".sqlite3-wal", ".sqlite3-shm", ".db-wal", ".db-shm")) for part in lower)
+            or path.name.lower() in {"core.json", "session.json", "s-fence", "writer.lock", ".env",
+                                    "keys.json", "key-material.json", "credentials.json", "auth.json", "token.json"})
+
+
+def archive_index(archive):
+    entries = {}
+    folded = set()
+    total = 0
+    for entry in archive.infolist():
+        if entry.is_dir():
+            safe_name(entry.filename.rstrip("/"))
+            continue
+        name = entry.filename
+        safe_name(name)
+        require(name.casefold() not in folded, f"duplicate archive name: {name}")
+        require(not stat.S_ISLNK(entry.external_attr >> 16), f"symlink archive entry: {name}")
+        require(not entry.flag_bits & 1, f"encrypted archive entry: {name}")
+        require(0 <= entry.file_size <= MAX_MEMBER, f"oversize archive entry: {name}")
+        total += entry.file_size
+        require(total <= MAX_ARCHIVE, "archive exceeds package inspection budget")
+        entries[name] = entry
+        folded.add(name.casefold())
+    return entries
+
+
+def checked_manifest(archive, entries):
+    require("SHA256SUMS" in entries, "verification archive has no SHA256SUMS")
+    text = archive.read("SHA256SUMS").decode("utf-8")
+    manifest = {}
+    for line in text.splitlines():
+        require(re.fullmatch(r"[0-9a-f]{64}  .+", line), "invalid SHA256SUMS line")
+        expected, name = line.split("  ", 1)
+        safe_name(name)
+        require(name not in manifest, "duplicate SHA256SUMS member")
+        manifest[name] = expected
+    require(set(manifest) == set(entries) - {"SHA256SUMS"}, "verification manifest is not exhaustive")
+    for name, expected in manifest.items():
+        require(digest(archive.read(name)) == expected, f"verification member changed: {name}")
+    return manifest
+
+
+def validate_summary(summary, head):
+    require(summary.get("result") == "PASS" and summary.get("dirty") is False,
+            "only clean, final PASS evidence is eligible")
+    require(summary.get("head") == head, "verification HEAD differs from candidate HEAD")
+    gates = summary.get("gates", {})
+    require(REQUIRED_GATES <= set(gates), "a required unified acceptance gate is absent")
+    require(all(value.get("result") == "PASS" for value in gates.values()), "an acceptance gate did not pass")
+    require(isinstance(summary.get("historical_wrappers"), dict)
+            and summary["historical_wrappers"].get("result") == "PASS",
+            "final packaging requires passing original historical wrappers")
+    require(isinstance(summary.get("clean_room"), dict)
+            and summary["clean_room"].get("result") == "PASS"
+            and summary["clean_room"].get("head") == head,
+            "final packaging requires clean-room reproduction of the same HEAD")
+
+
+def json_member(archive, name):
+    return json.loads(archive.read(name).decode("utf-8-sig"))
+
+
+def validate_binaries(archive, manifest, core, ui):
+    process = json_member(archive, "core-processes/summary.json")
+    require(process.get("status") == "PASS" and process.get("checks")
+            and all(row.get("status") == "PASS" for row in process["checks"]),
+            "actual process verification failed or is absent")
+    require(process.get("real_agents_tested") is False and process.get("os_isolation_verified") is False,
+            "package scope differs from reviewed synthetic scope")
+    core_sha = sha(core)
+    ui_sha = sha(ui)
+    require(core_sha == process.get("exe_sha256"), "Core differs from actual process-tested binary")
+    require(manifest.get("core-processes/bin/agentguard-core.exe") == core_sha,
+            "process-tested Core was not retained in the verified evidence")
+    tests = json_member(archive, "product-gui/tests.json")
+    native = json_member(archive, "product-gui/native.json")
+    require(tests.get("result") == native.get("result") == "PASS" and tests.get("contract_only") is False,
+            "actual native GUI evidence is missing")
+    binaries = json_member(archive, "product-gui/native-binaries.json")
+    actual = {}
+    for row in binaries:
+        name = row["path"].replace("\\", "/").rsplit("/", 1)[-1].lower()
+        require(name not in actual, "ambiguous GUI binary identity")
+        actual[name] = row["sha256"]
+    require(actual.get("agentguard-core.exe") == core_sha, "GUI used a different Core binary")
+    require(actual.get("agentguard-desktop.exe") == ui_sha, "UI differs from native-tested binary")
+    return {"agentguard-core.exe": core_sha, "agentguard-desktop.exe": ui_sha}
+
+
+def validate(args):
+    require(os.name == "nt", "the candidate is a Windows package")
+    root = ROOT.resolve()
+    require(not git("status", "--porcelain", "--untracked-files=all").strip(),
+            "commit the candidate and leave the checkout clean before packaging")
+    head = git("rev-parse", "HEAD").decode().strip()
+    require(re.fullmatch(r"[0-9a-f]{40}", head), "invalid candidate commit")
+    evidence = checked_file(args.evidence)
+    sidecar = checked_file(evidence.with_suffix(evidence.suffix + ".sha256"))
+    require(sidecar.read_text(encoding="utf-8").strip() == f"{sha(evidence)}  {evidence.name}",
+            "verification archive SHA256 sidecar mismatch")
+    core = checked_file(args.core)
+    ui = checked_file(args.ui)
+    with ZipFile(evidence) as archive:
+        entries = archive_index(archive)
+        manifest = checked_manifest(archive, entries)
+        summary = json_member(archive, "summary.json")
+        validate_summary(summary, head)
+        binaries = validate_binaries(archive, manifest, core, ui)
+    tracked = set(git("ls-tree", "-r", "--name-only", "-z", head).decode("utf-8").rstrip("\0").split("\0"))
+    require({GUIDE, "requirements-ci.lock", "observe/README.md", "observe/launch.py",
+             "Cargo.lock", "ui/package-lock.json", "ui/src-tauri/Cargo.lock"} <= tracked,
+            "the candidate lacks a committed startup guide, Observe source, or locks")
+    for name in tracked:
+        require(not private_name(name), f"private/runtime data is tracked: {name}")
+        require(not name.lower().endswith((".exe", ".dll")), f"unexpected tracked native executable: {name}")
+    return {"head": head, "root": root, "evidence": evidence, "evidence_sha256": sha(evidence),
+            "core": core, "ui": ui, "binaries": binaries, "summary": summary, "tracked": tracked}
+
+
+def write_json(path, value):
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def filtered_evidence(source, destination, head, source_sha):
+    included = []
+    excluded = []
+    with ZipFile(source) as original, ZipFile(destination, "x", compression=ZIP_DEFLATED) as result:
+        entries = archive_index(original)
+        manifest = checked_manifest(original, entries)
+        require("PACKAGED-EVIDENCE.json" not in entries, "input is already a filtered evidence package")
+        for name in sorted(manifest):
+            path = safe_name(name)
+            keep = (not private_name(name) and path.suffix.lower() in {".json", ".png", ".md", ".txt"}
+                    and path.name != "git-status.txt")
+            record = {"path": name, "sha256": manifest[name], "bytes": entries[name].file_size}
+            if keep:
+                result.writestr(name, original.read(name))
+                included.append(record)
+            else:
+                excluded.append(record)
+        provenance = {"head": head, "original_evidence_sha256": source_sha,
+                      "scope": "Selected synthetic verification facts and screenshots; no live session stores, raw agent captures, databases, keys, binaries or process logs",
+                      "included": included, "excluded": excluded}
+        provenance_bytes = (json.dumps(provenance, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+        result.writestr("PACKAGED-EVIDENCE.json", provenance_bytes)
+        lines = [f"{row['sha256']}  {row['path']}\n" for row in included]
+        lines.append(f"{digest(provenance_bytes)}  PACKAGED-EVIDENCE.json\n")
+        result.writestr("SHA256SUMS", "".join(sorted(lines)))
+    return {"included": len(included), "excluded": len(excluded), "sha256": sha(destination)}
+
+
+def package(args, candidate):
+    output = args.output.absolute()
+    require(not output.exists(), "output already exists; packages are never overwritten")
+    require(output.parent.is_dir(), "output parent must already exist")
+    for parent in (output.parent, *output.parent.parents):
+        require(not parent.is_symlink() and not getattr(parent.lstat(), "st_file_attributes", 0) & 0x400,
+                "output parent is a reparse/link path")
+    # Build only in a fresh directory; failed attempts remain clearly unpromoted.
+    stage = Path(tempfile.mkdtemp(prefix=f"{output.name}.partial-", dir=output.parent))
+    source = stage / "source.zip"
+    with source.open("xb") as stream:
+        subprocess.run(["git", "archive", "--format=zip", candidate["head"]], cwd=ROOT, stdout=stream, check=True)
+    with ZipFile(source) as archive:
+        entries = archive_index(archive)
+        require(set(entries) == candidate["tracked"], "Git archive differs from committed tree")
+        for name in entries:
+            require(not private_name(name), "Git archive contains private/runtime data")
+        runtime = stage / "runtime"
+        runtime.mkdir()
+        for source_path, name in ((candidate["core"], "agentguard-core.exe"),
+                                  (candidate["ui"], "agentguard-desktop.exe")):
+            data = source_path.read_bytes()
+            require(digest(data) == candidate["binaries"][name], "binary changed while packaging")
+            (runtime / name).write_bytes(data)
+        for name in sorted(entries):
+            if name.startswith("observe/") and PurePosixPath(name).suffix in {".py", ".md"}:
+                target = runtime / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(archive.read(name))
+        (runtime / "requirements-ci.lock").write_bytes(archive.read("requirements-ci.lock"))
+        (stage / "启动与退出说明.md").write_bytes(archive.read(GUIDE))
+        (runtime / "启动与退出说明.md").write_bytes(archive.read(GUIDE))
+    evidence = filtered_evidence(candidate["evidence"], stage / "verification-evidence.zip",
+                                 candidate["head"], candidate["evidence_sha256"])
+    write_json(stage / "VERSION.json", {
+        "candidate_commit": candidate["head"], "candidate_tree": git("rev-parse", f"{candidate['head']}^{{tree}}").decode().strip(),
+        "unified_acceptance": "PASS", "clean_candidate": True, "source_sha256": sha(source),
+        "remote_ci": "NOT VERIFIED",
+        "original_verification_archive_sha256": candidate["evidence_sha256"],
+        "packaged_verification": evidence, "binaries_sha256": candidate["binaries"],
+        "scope": "P1-A owned TEMP synthetic fixtures only; seven real agents L0; no real-agent certification or verified OS isolation",
+        "reproduction": {"runtime": "runtime/agentguard-desktop.exe with sibling agentguard-core.exe",
+                         "source": "source.zip is git archive of candidate_commit, including frozen historical synthetic test evidence",
+                         "verification": "Use committed tools/verify_completion.py from a clean checkout of candidate_commit; source.zip alone has no Git history",
+                         "dependencies": "See committed .github/workflows/p1-a-completion.yml, lockfiles and docs/p1-a/completion/BUILD-AND-VERIFICATION.md; no dependency installers run during packaging"},
+    })
+    files = sorted(path for path in stage.rglob("*") if path.is_file())
+    manifest = [{"path": path.relative_to(stage).as_posix(), "bytes": path.stat().st_size, "sha256": sha(path)} for path in files]
+    write_json(stage / "MANIFEST.json", {"candidate_commit": candidate["head"], "files": manifest})
+    manifest.append({"path": "MANIFEST.json", "sha256": sha(stage / "MANIFEST.json")})
+    (stage / "SHA256SUMS").write_text("".join(f"{row['sha256']}  {row['path']}\n" for row in sorted(manifest, key=lambda row: row["path"])), encoding="utf-8")
+    require(git("rev-parse", "HEAD").decode().strip() == candidate["head"], "HEAD changed while packaging")
+    require(not git("status", "--porcelain", "--untracked-files=all").strip(), "candidate changed while packaging")
+    require(sha(candidate["evidence"]) == candidate["evidence_sha256"], "original evidence changed while packaging")
+    for row in manifest:
+        require(sha(stage / row["path"]) == row["sha256"], "package file changed before promotion")
+    stage.rename(output)
+    return {"package": str(output), "head": candidate["head"], "manifest_sha256": sha(output / "MANIFEST.json")}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--evidence", required=True, type=Path, help="Final verify_completion.py archive (.zip)")
+    parser.add_argument("--core", type=Path, default=ROOT / "target/debug/agentguard-core.exe")
+    parser.add_argument("--ui", type=Path, default=ROOT / "ui/src-tauri/target/debug/agentguard-desktop.exe")
+    parser.add_argument("--output", type=Path, help="New package directory, preferably outside the checkout")
+    parser.add_argument("--check", action="store_true", help="Validate only; create no package files")
+    args = parser.parse_args()
+    require(args.check or args.output is not None, "supply --check or a new --output directory")
+    candidate = validate(args)
+    result = {"validation": "PASS", "head": candidate["head"], "evidence_sha256": candidate["evidence_sha256"], "binaries_sha256": candidate["binaries"]}
+    if not args.check:
+        result.update(package(args, candidate))
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

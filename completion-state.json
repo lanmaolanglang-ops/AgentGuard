@@ -1,0 +1,57 @@
+{
+  "updated_on": "2026-12-04",
+  "branch": "codex/p1a-completion",
+  "baseline_commit": "f379dad",
+  "objective": "P1-A integrated completion under unchanged frozen acceptance contracts",
+  "status": "in_progress",
+  "tasks": {
+    "T01": "integration worktree created; I04 merged into S1; Observe and audit/source evidence saved in local commit",
+    "T02": "unified workspace, SQLite configuration, complete historical wrappers and verification entry implemented; final candidate regression pending",
+    "T03": "actual runtime policy and typed ledger connected; parameter/native/hard-deny classification tests passed",
+    "T04": "S2-S4 approved; v6/lease and Worker preparation deadline implemented; earlier 24-group process diagnosis passed 24/24; final suite has 25 groups and requires same-candidate regression",
+    "T05": "I08 candidate and actual invocation/scope/policy audit association implemented; Core 17 unit tests and strict workspace Clippy passed",
+    "T06": "UI/Observe source released; latest 19 UI contracts, 4 native boundary tests, fmt and strict Clippy passed; earlier expanded native diagnostic 17/17 passed; final same-commit rerun pending",
+    "T07": "independent lease runtimes, nonrenewable deadlines and Job lifecycle implemented; prepare-before-spawn, no-ACK autonomous exit and unattested recovery diagnosis passed",
+    "T08": "Observe candidate: 27 tests, 1248 event-v2 records and real GUI passed; final candidate rerun pending",
+    "T09": "same-candidate gates and clean-checkout tools ready; not yet final PASS",
+    "T10": "read-only preflight completed; no verified VM rollback environment, I02-B/I07-A NOT-TESTED"
+  },
+  "owners": {
+    "root": "Core/policy business integration, UI coordination, approvals, commits, final acceptance",
+    "ledger_integration_audit": "workspace/CI, historical regression, Windows identity helpers, acceptance matrix",
+    "requirements_progress": "audit/result journal, authorization uncertainty fixes, independent safety review",
+    "observe_security_audit": "Observe productization, native Tauri UI, GUI validation"
+  },
+  "blockers": [],
+  "formal_accepted_nodes": [
+    "I01",
+    "I02-A",
+    "I03",
+    "I04",
+    "I05",
+    "I20-A",
+    "I23"
+  ],
+  "formal_agent_level": "L0",
+  "next_actions": [
+    "freeze and commit all released candidate sources after final CI/independent review",
+    "run tools/verify_completion.py --historical --clean-room from clean committed candidate",
+    "verify candidate remote CI conclusion and commit identity; update 27-node/46-AT acceptance mapping from final evidence",
+    "produce reviewed runnable package and SHA256 evidence with accurate remaining boundaries"
+  ],
+  "diagnostic_evidence": {
+    "preparation_lease": ".work/completion/preparation-lease-3/summary.json (3 PASS; before final closure changes)",
+    "preparation_closure": ".work/completion/preparation-closure-1/summary.json (2 PASS)",
+    "ledger": "69 passed, 1 ignored in earlier v6 full suite; 8 preparation-specific tests passed after journal-companion check",
+    "core": "17 unit tests passed; latest full workspace strict Clippy passed",
+    "remote_ci": "only historical S1 run 42350924634 verified successful; current candidate not pushed or CI-verified",
+    "process_v6_full": ".work/completion/process-v6-full-1/summary.json (24/24 PASS, before final closure/Worker preparation/audit association changes)",
+    "worker_preparation": ".work/completion/worker-preparation-1/summary.json (2 groups PASS: normal/recovery and 3 preparation rejection variants)"
+  },
+  "disclosures": [
+    "Heartbeat confirms only its authenticated channel health; a stalled business thread with live lease thread remains bounded by absolute 120-second deadline.",
+    "No real Agent, independent file-read syscall trace, OS isolation or production release certification.",
+    "UI supply-chain review occurred after initial prototype execution; reviewed fixed candidate verification remains required."
+  ],
+  "engineering_milestone_commit": "d62171b"
+}

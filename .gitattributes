@@ -5,6 +5,7 @@
 *.py text eol=lf
 *.json text eol=lf
 *.toml text eol=lf
+*.lock text eol=lf
 *.yml text eol=lf
 # Historical evidence is byte-addressed. Keep these rules after extension rules.
 /docs/audits/** -text

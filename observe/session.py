@@ -7,6 +7,7 @@ from uuid import UUID
 from codex_events import CodexFeed, FileTail
 from claude_events import ClaudeFeed
 from reasonix_events import ReasonixFeed, journal_sidecar
+from storage import FORMAT, StoredReader, bounded_json
 
 FEEDS = {"codex": CodexFeed, "claude": ClaudeFeed, "reasonix": ReasonixFeed}
 
@@ -35,8 +36,7 @@ def active_process_birth(pid):
 
 def optional_json(path):
     try:
-        with path.open(encoding="utf-8") as f:
-            return json.load(f)
+        return bounded_json(path)
     except FileNotFoundError:
         return None
 
@@ -48,9 +48,14 @@ class Session:
         self.metadata = optional_json(folder / "session.json") if folder else None
         if self.metadata:
             agent = self.metadata.get("agent", "codex")
+        self.stored = bool(self.metadata and self.metadata.get("storage_format") == FORMAT)
         self.reasonix = agent == "reasonix"
         self.reasonix_identity = None
-        if self.reasonix:
+        if self.stored:
+            self.tail = StoredReader(folder)
+            self.feed = FEEDS[agent](cwd or ".") if agent != "reasonix" else ReasonixFeed(cwd, source)
+            self.diagnostics = None
+        elif self.reasonix:
             self.tail = FileTail(source, chunk_size=1024 * 1024, max_record=64 * 1024 * 1024)
             self.feed = ReasonixFeed(cwd, source)
         else:
@@ -66,6 +71,16 @@ class Session:
             return []
         mapped = []
         try:
+            if self.stored:
+                mapped = self.tail.poll()
+                manifest = self.tail.manifest
+                self.feed.session = UUID(manifest["session_id"]) if manifest.get("session_id") else None
+                self.feed.terminal = manifest.get("terminal")
+                self.errors = manifest.get("invalid_records", 0)
+                self.update_status()
+                if lost := manifest.get("dropped_records", 0):
+                    self.status += f" · 已轮转 {lost} 条历史"
+                return mapped
             if self.folder:
                 thread = optional_json(self.folder / "thread.json")
                 if thread:
@@ -115,7 +130,11 @@ class Session:
         return mapped
 
     def update_status(self, reasonix_metadata=None):
-        if self.reasonix:
+        if self.stored and not self.tail.caught_up:
+            self.closed = False
+            self.status = "正在载入会话历史"
+            return
+        if self.reasonix and not self.stored:
             self.update_reasonix_status(reasonix_metadata)
             return
         exit_record = optional_json(self.folder / "exit.json") if self.folder else None

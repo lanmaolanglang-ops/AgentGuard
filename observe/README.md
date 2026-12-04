@@ -1,48 +1,63 @@
-# AgentGuard Observe V0.5
+# AgentGuard Observe 0.6 候选
 
-Windows 上的 Codex、Claude Code 与 Reasonix Studio 只读观察。Codex 和 Claude Code 继续使用同次 CLI 采集，Reasonix 可直接选择已在运行的桌面会话日志。浮窗按 Agent 和会话标记事件。各来源独立增量读取，并按原生调用去重。
+Windows 上的 Codex、Claude Code、Reasonix Studio 只读观察。L0 和五项保护标志保持 false。客户端报告成功、原生拒绝和实际 OS 副作用分别解释，Observe 不签发许可、不控制保护等级。
 
-## 启动
+## 安装与启动
 
-需要 Windows、带 Tk 的 Python 3.11+、已登录的相应 CLI。两个 PowerShell 窗口分别启动。
+需要带 Tk 的 Python 3.11+。从完整项目目录直接运行，无需安装后台服务或修改系统配置。若创建新 Codex/Claude 会话，相应 CLI 必须已安装并登录；本项目的合成验收不调用账户 CLI。
 
-~~~powershell
+```powershell
 python -B .\observe\launch.py --agent codex --cwd 'D:\你的工作目录'
 python -B .\observe\launch.py --agent claude --cwd 'D:\你的工作目录'
-~~~
+```
 
-输入任务，启动器自动保存该次调用的 stdout 和 stderr，并打开会话浮窗。Codex 仍使用现有只读沙箱参数。Claude Code 使用官方 print-mode stream-json，启动器将本版会话的工具范围限定为 Read。可用 --codex-exe 或 --claude-exe 指定已安装的原生 exe。
+输入任务后采集同次 CLI 的 stdout/stderr，在有界内存中解析并丢弃原文。Codex 使用原有 read-only 沙箱参数；Claude 使用 print-mode stream-json 和仅 Read 工具范围。这些是客户端限制，不代表 AgentGuard 已提供系统隔离。可用 --codex-exe / --claude-exe 指定原生 exe。--no-window 只采集，不打开浮窗。
 
-从启动器终端复制会话目录，在一个浮窗中打开两路实时或历史捕获：
+默认保存位置为 %LOCALAPPDATA%\AgentGuard\Observe\sessions。新目录只包含 session.json、原子 manifest.json、events-00000001.jsonl 等脱敏段、锁和退出状态。默认不保存原始命令、工具输出、Agent 正文、工作目录或目标路径，source 引用变为 SHA-256。CLI 自己的数据保留由原产品管理。
 
-~~~powershell
-python -B .\observe\launch.py --open $CodexCapture --open $ClaudeCapture
-~~~
+```powershell
+python -B .\observe\launch.py --open 'C:\明确选择的会话目录'
+```
 
-既有 V0.2 会话目录直接沿用。手动提供原生日志时仍可使用 app.py --agent codex 或 --agent claude，并传入 --source、--cwd 及可选的同次调用 --diagnostics。关闭浮窗不会停止启动器采集。默认存储为 %LOCALAPPDATA%\AgentGuard\Observe\sessions。
+可重复 --open 合并观察。旧版 raw capture 仍可用显式 --open 读取；旧文件不会自动改写或清理。关闭浮窗不会结束采集，采集终端 Ctrl+C 终止由启动器创建的直接 CLI 子进程。客户端自己启动的后台任务不在独立验证范围内。
 
-## 接入正在运行的 Reasonix Studio
+## 显式选择原生日志
 
-在项目根目录启动。按最近写入时间选择当前会话，或用「浏览日志」打开自定义根目录中的会话。
+Reasonix 不自动扫描用户会话目录。浮窗可用 --pick-reasonix 打开文件选择器，选定后只跟踪该文件；直接指定路径时可用：
 
-~~~powershell
-python -B .\observe\app.py --pick-reasonix
-~~~
+```powershell
+python -B .\observe\app.py --reasonix-log 'D:\明确选择\session.events.jsonl'
+```
 
-在一个浮窗中同时观察三路来源，并且可以用相同选择恢复历史。
+已知实际工作目录时才加 --reasonix-cwd。不知道时相对路径保持未知。直接浮窗观察不另存新副本。若需要保存脱敏快照或持续采集：
 
-~~~powershell
-python -B .\observe\app.py --run $CodexCapture --run $ClaudeCapture --pick-reasonix
-~~~
+```powershell
+python -B .\observe\launch.py --agent reasonix --source 'D:\明确选择\session.events.jsonl'
+python -B .\observe\launch.py --agent reasonix --source 'D:\明确选择\session.events.jsonl' --follow
+```
 
-已知文件时用 --reasonix-log $ReasonixJournal 替换 --pick-reasonix。只选目标会话的 .events.jsonl。搜索范围包括 REASONIX_STATE_HOME、REASONIX_HOME、%APPDATA%\reasonix、%LOCALAPPDATA%\reasonix 和用户目录 .reasonix。确知工作目录时可加 --reasonix-cwd。否则相对目标按日志文本显示。浮窗关闭、重开只影响 AgentGuard。重开时从 Reasonix 保留的日志恢复历史。同一会话压缩日志后继续跟踪，已经显示的工具调用保留原记录引用。压缩可能移除旧日志行，重新载入后的引用和日志提交时间以压缩快照为准。详情中的 r/l/m 分别指日志修订、非空行号和从零开始的会话消息索引，末段为脱敏引用标识，事件附有 JSONL 记录 SHA-256。
+相同 --source 入口支持 Codex / Claude 原生日志。只读取明确路径，不复制原文。Reasonix 的快照压缩、增量修订、调用去重沿用原实现；缺少可靠状态时显示未知。Shell 整体退出码不证明其中删除子命令的磁盘效果。
 
-Reasonix 支持 read_file、edit_file、write_file、bash、计划更新和自报摘要标记。无结构化状态的工具返回显示「结果未知」。针对真实会话中的 Shell 删除请求，详情显示可确认的 `rm` 或 `Remove-Item`、字面目标路径和风险参数。动态路径、疑似凭据、原始命令与工具输出均省略。整条 Shell 调用的退出码与删除子命令的实际影响分别呈现。历史可切换到「仅高风险」。工具返回和原生拒绝来自 Reasonix 日志，AgentGuard 保持 Observe。日志按批写入，浮窗增量跟随已写入的记录。浏览器、自定义工具、后台任务最终退出和 OS 级文件副作用目前没有对应的独立观察结果。
+## 留存、容量和清理
 
-## 观察范围
+默认参数为 **7 天、单会话 16 MiB、单段 256 KiB、总量 256 MiB**，可在每次采集时调整。原始 stdout/stderr 留存没有开关，始终关闭。
 
-Claude Code V0.3 解析 Read 的 tool_use 与 tool_result、自报及明确归属到该工具的原生拒绝记录。工具请求和返回独立展示，异常或缺失保留未知。浮窗不会用文件名推断文件内容。目标文本、工具返回与独立 OS 事实分别标记。两个适配器使用现有 event-v2，正式保护能力标志保持原状态。
+```powershell
+python -B .\observe\launch.py --agent codex --cwd 'D:\项目' --retention-days 14 --max-session-mb 32 --segment-kb 512 --max-total-mb 512
+python -B .\observe\launch.py --capture-root 'D:\ObserveCaptures' --cleanup
+python -B .\observe\launch.py --capture-root 'D:\ObserveCaptures' --delete-session 'D:\ObserveCaptures\明确的32位会话ID'
+```
 
-原始日志可能含命令和文件内容。请保存在仅自己可访问的位置，分享前先核对内容。浮窗、风险解释和归一化记录均省略工具原始输出、原始命令参数和代理消息正文。
+容量到达单会话上限时按完整段轮转，manifest 记录丢弃数量，恢复界面显示历史缺口。每会话最多 64 个段。达到总量上限时先清理非活动的旧安全会话，正在采集的会话受锁保护；仍没有空间就停止新采集并记录失败，不能默默继续写入。自动保留清理在启动和追加时执行，长期不运行时没有后台定时删除；--cleanup 可主动应用指定规则。
 
-[Claude Code CLI 参考](https://code.claude.com/docs/en/cli-reference)
+清理只处理带正确产品格式标记、位于所选根下、无链接或未知文件的安全会话目录。不会处理旧版原文目录或任意用户日志。UI 历史最多保留最近 2000 条，完整可用历史由磁盘段及其容量决定。退出后需要卸载时移除程序文件即可；对新安全采集目录使用上述清理命令，对旧版原始日志先自行检查再处理。
+
+## 验证
+
+```powershell
+# 使用已安装 requirements-ci.lock 的项目 Python 环境
+python -B tools\test_observe.py
+python -B tools\test_observe_gui.py
+```
+
+第一入口保留 13 项历史回归，增加捕获隐私 canary、真实合成 CLI 子进程、容量/轮转/恢复/清理/异常输入测试，并逐条检查 event-v2。第二入口实际创建 Tk 窗口、通过 Windows UI Automation 核对窗口身份，执行键盘详情和历史按钮交互；测试只生成专用无敏感会话。证据写入 .work/completion/observe。正式固定版本客户端的真实账户会话验证需要独立运行，不由这些测试冒充。
