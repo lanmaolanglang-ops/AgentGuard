@@ -13,7 +13,7 @@
     "T06": "UI/Observe source released; latest 19 UI contracts, 4 native boundary tests, fmt and strict Clippy passed; earlier expanded native diagnostic 17/17 passed; final same-commit rerun pending",
     "T07": "independent lease runtimes, nonrenewable deadlines and Job lifecycle implemented; prepare-before-spawn, no-ACK autonomous exit and unattested recovery diagnosis passed",
     "T08": "Observe candidate: 27 tests, 1248 event-v2 records and real GUI passed; final candidate rerun pending",
-    "T09": "C2 adapter fixed and tested. Remote 16c2bac failed four successful result-path cases (22/26 PASS); exact Worker finish-stage/exit diagnostics added without relaxing assertions. Local d4280f3 full gate intentionally interrupted after early gates and initial process checks passed; final full verification pending diagnosis.",
+    "T09": "C2 adapter fixed and tested. Remote 16c2bac failed four result-path cases (22/26 PASS). Remote 64d62f4 diagnostic failed earlier at preparation (0/4), while the same source passed locally (4/4). Preparation stage, retained-process exit and initial lease exchange diagnostics added without changing deadlines. Full same-candidate verification remains pending.",
     "T10": "read-only preflight completed; no verified VM rollback environment, I02-B/I07-A NOT-TESTED"
   },
   "owners": {
@@ -55,7 +55,9 @@
     "c2_and_packaging_tests": "15/15 focused tests PASS, including full process/native coverage and nested same-HEAD clean-room validation; final committed rerun required",
     "unified_d4280f3": ".work/completion/d4280f3ee3c0-fb9984f6.zip (INTERRUPTED BY ROOT to investigate known remote result-path failures; summary FAIL reflects terminated harness, interruption.json records reason)",
     "remote_failure_analysis": ".work/completion/ci-47276590042/analysis.json (four required result paths end ipc_closed; child cause not observable in original candidate)",
-    "worker_finish_diagnostic": "fixed failure-stage and retained-process exit-code diagnostics added; build/fmt/strict workspace Clippy PASS; original four-case local/CI comparison pending"
+    "worker_finish_diagnostic": ".work/completion/worker-finish-diagnostic-local/summary.json: 64d62f4 local 4/4 PASS; remote run 47282434035 failed all four at propose before this diagnostic boundary",
+    "remote_preparation_analysis": ".work/completion/ci-47282434035/analysis.json: exact 64d62f4 artifact and actual EXE SHA verified; propose 11.6-12.0s ipc_closed; no child exit cause observable; full CI 47282433936 intentionally cancelled by root to investigate",
+    "preparation_diagnostic": "initial lease connect/exchange stage, error code and elapsed time returned only on authenticated failure path; Core records failure stage and original-handle exit observation before cleanup; fmt/build/strict workspace Clippy PASS"
   },
   "disclosures": [
     "Heartbeat confirms only its authenticated channel health; a stalled business thread with live lease thread remains bounded by absolute 120-second deadline.",

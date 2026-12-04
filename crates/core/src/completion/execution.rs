@@ -120,7 +120,14 @@ async fn prepare_registered(
             cancel_listener.name.clone(),
         ],
     )?);
+    // Keep the original process handle until failure diagnostics are captured;
+    // dropping the Job first would replace a natural exit with our cleanup.
+    let diagnostic_process = process.clone();
+    let started = std::time::Instant::now();
+    let mut phase = "broker_accept";
+    let result: Result<PreparedExecution> = async {
     let mut channel = listener.accept(process.pid, "broker").await?;
+    phase = "broker_ready";
     let ready = channel.receive().await?;
     if ready["type"] != "prepare_ready" || !permit.current() {
         return Err(error("prepare_not_ready"));
@@ -143,6 +150,7 @@ async fn prepare_registered(
         super::authorization::monotonic_ms() + 120_000,
     )?;
     let lease_withhold = Arc::new(AtomicBool::new(false));
+    phase = "lease_server_start";
     let lease_pipe =
         lease::start_core_server(process.pid, binding.clone(), lease_withhold.clone()).await?;
     let mut authorization = permit.view(auth, broker_instance);
@@ -151,8 +159,20 @@ async fn prepare_registered(
     if !permit.current() {
         return Err(error("preparation_expired"));
     }
+    phase = "send_preparation";
     channel.send(&authorization).await?;
+    phase = "await_prepared";
     let message = channel.receive().await?;
+    if message["type"] == "preparation_diagnostic" {
+        // Diagnostic packets can only close preparation; they never create a
+        // Pending execution or supply evidence for an authorization.
+        eprintln!("preparation_broker_diagnostic:{}", json!({
+            "stage":message["stage"], "error_code":message["error_code"],
+            "startup":message["startup"], "diagnostic_only":true
+        }));
+        channel.send(&json!({"received":true,"launch_authorized":false})).await?;
+        return Err(error("broker_lease_start"));
+    }
     if message["type"] == "prepared_rejected" {
         process.terminate()?;
         process.wait_job_empty(2000)?;
@@ -169,6 +189,7 @@ async fn prepare_registered(
         .as_u64()
         .and_then(|v| u32::try_from(v).ok())
         .ok_or_else(|| error("worker_pid"))?;
+    phase = "worker_identity";
     let worker = Identity::capture(worker_pid)?;
     let own = Identity::capture(std::process::id())?;
     if !own.same_principal(&worker)
@@ -197,10 +218,13 @@ async fn prepare_registered(
     if peer.broker_instance != broker_instance {
         return Err(error("prepared_instance"));
     }
+    phase = "attestation";
     let pending = auth.attest(operation, peer, permit)?;
     let evidence = json!({"broker":channel.peer.evidence(),"worker":worker.evidence(),"os_isolation_verified":false,"root":root.to_string_lossy(),"scenario":scenario,
         "object_evidence_source":"broker_independent_retained_handles","worker_claim_matched":true,
-        "pending_committed_before_spawn":true,"proposal_digest":agentguard_protocol::crypto::hex(&permit.proposal_digest)});
+            "pending_committed_before_spawn":true,"proposal_digest":agentguard_protocol::crypto::hex(&permit.proposal_digest),
+            "lease_startup_diagnostic":message["lease_startup_diagnostic"]});
+    phase = "cancel_ready";
     let mut cancel = cancel_listener.accept(process.pid, "cancel").await?;
     if cancel.receive().await?["type"] != "cancel_ready" {
         return Err(error("cancel_channel"));
@@ -214,6 +238,19 @@ async fn prepare_registered(
         cancel: Some(cancel),
         lease_withhold,
     })
+    }.await;
+    if let Err(cause) = &result {
+        eprintln!(
+            "preparation_failure:{}",
+            json!({
+                "stage":phase,"error_code":cause.code,"elapsed_ms":started.elapsed().as_millis(),
+                "broker_exit_code":diagnostic_process.wait(0).ok(),
+                "broker_alive_at_observation":diagnostic_process.alive(),
+                "diagnostic_only":true
+            })
+        );
+    }
+    result
 }
 
 impl PreparedExecution {
@@ -345,14 +382,29 @@ pub async fn broker(
     ) {
         return Err(error("preparation_lease_binding"));
     }
-    let lease = lease::start_broker_watchdog(
+    let mut startup_diagnostic = Value::Null;
+    let lease = match lease::start_broker_watchdog(
         permission["lease_pipe"]
             .as_str()
             .ok_or_else(|| error("lease_pipe"))?,
         parent,
         binding,
+        &mut startup_diagnostic,
     )
-    .await?;
+    .await
+    {
+        Ok(lease) => lease,
+        Err(cause) => {
+            let _ = core
+                .request(json!({
+                    "type":"preparation_diagnostic","stage":"lease_start",
+                    "error_code":cause.code,"startup":startup_diagnostic,
+                    "diagnostic_only":true
+                }))
+                .await;
+            return Err(cause);
+        }
+    };
     lease.check()?;
     if !launch_current(&permission)? {
         return Err(error("preparation_expired"));
@@ -453,7 +505,8 @@ pub async fn broker(
     let command = core
         .request_wait(
             json!({"type":"prepared","operation":operation,"worker_pid":worker.pid,
-        "broker_instance":instance.to_string(),"worker_instance":prepared["instance"]}),
+        "broker_instance":instance.to_string(),"worker_instance":prepared["instance"],
+        "lease_startup_diagnostic":startup_diagnostic}),
             Duration::from_secs(75),
         )
         .await?;

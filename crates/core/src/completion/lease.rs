@@ -372,7 +372,9 @@ pub async fn start_broker_watchdog(
     pipe: &str,
     parent_pid: u32,
     binding: LeaseBinding,
+    startup_diagnostic: &mut Value,
 ) -> Result<BrokerLeaseGuard> {
+    *startup_diagnostic = Value::Null;
     if !matches!(
         std::env::args().nth(1).as_deref(),
         Some("completion-broker" | "completion-lease-probe-child")
@@ -386,7 +388,7 @@ pub async fn start_broker_watchdog(
     let thread_stop = stop.clone();
     let thread_alive = alive.clone();
     let pipe = pipe.to_owned();
-    let (ready_tx, ready_rx) = mpsc::sync_channel(1);
+    let (ready_tx, ready_rx) = mpsc::sync_channel::<(Result<()>, Value)>(1);
     // A dedicated runtime keeps synchronous object/identity hashing in the
     // Broker's main task from starving its own heartbeat transport.
     checked(
@@ -397,28 +399,43 @@ pub async fn start_broker_watchdog(
                     .enable_all()
                     .build();
                 let Ok(runtime) = runtime else {
-                    let _ = ready_tx.send(Err(error("lease_runtime")));
+                    let _ = ready_tx.send((Err(error("lease_runtime")), Value::Null));
                     thread_alive.store(false, Ordering::SeqCst);
                     return;
                 };
                 runtime.block_on(async move {
-                    let connected = async {
-                        let mut channel =
-                            ClientChannel::connect(&pipe, parent_pid, "lease").await?;
-                        exchange(&mut channel, &mut state).await?;
-                        Ok::<_, agentguard_protocol::ProtocolError>(channel)
-                    }
-                    .await;
-                    let mut channel = match connected {
+                    let connect_started = Instant::now();
+                    let mut channel = match ClientChannel::connect(&pipe, parent_pid, "lease").await
+                    {
                         Ok(channel) => channel,
                         Err(cause) => {
                             eprintln!("fixed-lease-broker-start: {}", cause.code);
-                            let _ = ready_tx.send(Err(cause));
+                            let diagnostic = serde_json::json!({
+                                "stage": "initial_connect",
+                                "error_code": cause.code,
+                                "connect_elapsed_ms": connect_started.elapsed().as_millis(),
+                                "seq": state.sequence,
+                            });
+                            let _ = ready_tx.send((Err(cause), diagnostic));
                             thread_alive.store(false, Ordering::SeqCst);
                             return;
                         }
                     };
-                    if ready_tx.send(Ok(())).is_err() {
+                    let exchange_started = Instant::now();
+                    let exchange_result = exchange(&mut channel, &mut state).await;
+                    let diagnostic = serde_json::json!({
+                        "stage": "initial_exchange",
+                        "error_code": exchange_result.as_ref().err().map(|cause| cause.code),
+                        "exchange_elapsed_ms": exchange_started.elapsed().as_millis(),
+                        "seq": state.sequence,
+                    });
+                    if let Err(cause) = exchange_result {
+                        eprintln!("fixed-lease-broker-start: {}", cause.code);
+                        let _ = ready_tx.send((Err(cause), diagnostic));
+                        thread_alive.store(false, Ordering::SeqCst);
+                        return;
+                    }
+                    if ready_tx.send((Ok(()), diagnostic)).is_err() {
                         thread_alive.store(false, Ordering::SeqCst);
                         return;
                     }
@@ -443,9 +460,20 @@ pub async fn start_broker_watchdog(
     )?;
     let ready =
         tokio::task::spawn_blocking(move || ready_rx.recv_timeout(Duration::from_secs(10))).await;
-    if !matches!(ready, Ok(Ok(Ok(())))) {
-        stop.store(true, Ordering::SeqCst);
-        return Err(error("lease_handshake"));
+    match ready {
+        Ok(Ok((Ok(()), diagnostic))) => *startup_diagnostic = diagnostic,
+        Ok(Ok((Err(cause), diagnostic))) => {
+            stop.store(true, Ordering::SeqCst);
+            if diagnostic.is_null() {
+                return Err(error("lease_handshake"));
+            }
+            *startup_diagnostic = diagnostic;
+            return Err(cause);
+        }
+        _ => {
+            stop.store(true, Ordering::SeqCst);
+            return Err(error("lease_handshake"));
+        }
     }
     Ok(BrokerLeaseGuard {
         stop,
