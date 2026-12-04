@@ -503,6 +503,34 @@ impl Identity {
             && self.token_mandatory_policy == other.token_mandatory_policy
     }
 
+    /// Boolean-only diagnostics for the existing cross-process comparison.
+    /// These facts never replace the acceptance predicate or expose token values.
+    pub fn principal_match_diagnostics(&self, other: &Self) -> serde_json::Value {
+        serde_json::json!({
+            "sid_matches": self.sid == other.sid,
+            "logon_sid_matches": self.logon_sid == other.logon_sid,
+            "authentication_luid_matches": self.authentication_luid == other.authentication_luid,
+            "integrity_sid_matches": self.integrity_sid == other.integrity_sid,
+            "restricted_matches": self.restricted == other.restricted,
+            "restricting_sids_matches": self.restricting_sids == other.restricting_sids,
+            "deny_only_sids_matches": self.deny_only_sids == other.deny_only_sids,
+            "token_groups_matches": self.token_groups == other.token_groups,
+            "token_privileges_matches": self.token_privileges == other.token_privileges,
+            "token_has_restrictions_matches": self.token_has_restrictions == other.token_has_restrictions,
+            "token_elevation_matches": self.token_elevation == other.token_elevation,
+            "token_app_container_matches": self.token_app_container == other.token_app_container,
+            "token_mandatory_policy_matches": self.token_mandatory_policy == other.token_mandatory_policy,
+        })
+    }
+
+    /// Distinguishes privilege membership from attributes without logging LUIDs.
+    pub fn privilege_luid_set_matches(&self, other: &Self) -> bool {
+        self.token_privileges
+            .iter()
+            .map(|(luid, _)| luid)
+            .eq(other.token_privileges.iter().map(|(luid, _)| luid))
+    }
+
     pub fn revalidate(&self) -> Result<()> {
         // SAFETY: the owned process handle has SYNCHRONIZE access and is retained for this connection.
         if unsafe { WaitForSingleObject(self.process.as_raw_handle(), 0) } != WAIT_TIMEOUT {

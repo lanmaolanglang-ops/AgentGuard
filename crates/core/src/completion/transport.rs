@@ -2,6 +2,7 @@ use super::{checked, error};
 use crate::{ipc, windows};
 use agentguard_protocol::Result;
 use serde_json::{Value, json};
+use std::sync::Once;
 use std::time::Duration;
 use tokio::io::{AsyncRead, AsyncReadExt, AsyncWriteExt};
 use tokio::net::windows::named_pipe::{ClientOptions, NamedPipeClient, NamedPipeServer};
@@ -220,20 +221,42 @@ impl ClientChannel {
                 Err(_) => return Err(error("connect")),
             }
         };
-        Self::authenticate(pipe, parent, role).await
+        Self::authenticate(pipe, parent, role, false).await
     }
     /// A control endpoint is retired after one accepted connection. Its caller
     /// must reread the manifest after a failed open, not wait on that old name.
     pub async fn connect_once(name: &str, parent: u32, role: &str) -> Result<Self> {
         windows::validate_pipe_name(name)?;
         let pipe = checked(ClientOptions::new().open(name), "connect")?;
-        Self::authenticate(pipe, parent, role).await
+        Self::authenticate(pipe, parent, role, true).await
     }
-    async fn authenticate(mut pipe: NamedPipeClient, parent: u32, role: &str) -> Result<Self> {
+    async fn authenticate(
+        mut pipe: NamedPipeClient,
+        parent: u32,
+        role: &str,
+        diagnose_server_identity: bool,
+    ) -> Result<Self> {
         let own = windows::Identity::capture(std::process::id())?;
         let actual = windows::server_pid(&pipe)?;
         let peer = windows::Identity::capture(actual)?;
         if actual != parent || !own.same_principal(&peer) || own.image_sha256 != peer.image_sha256 {
+            if diagnose_server_identity {
+                // One fixed-schema event per process, even if control retries.
+                // No identifiers, paths, hashes or token values are serialized.
+                static IDENTITY_DIAGNOSTIC: Once = Once::new();
+                IDENTITY_DIAGNOSTIC.call_once(|| {
+                    eprintln!(
+                        "server_identity_mismatch:{}",
+                        json!({
+                            "expected_server_pid_matches": actual == parent,
+                            "principal_matches": own.same_principal(&peer),
+                            "image_sha256_matches": own.image_sha256 == peer.image_sha256,
+                            "principal_fields": own.principal_match_diagnostics(&peer),
+                            "privilege_luid_set_matches": own.privilege_luid_set_matches(&peer),
+                        })
+                    );
+                });
+            }
             return Err(error("server_identity"));
         }
         let hello = ipc::read_json(&mut pipe).await?;

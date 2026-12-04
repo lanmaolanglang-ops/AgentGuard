@@ -3,17 +3,17 @@
   "branch": "codex/p1a-completion",
   "baseline_commit": "f379dad",
   "objective": "P1-A integrated completion under unchanged frozen acceptance contracts",
-  "status": "in_progress_control_connection_fix_acceptance",
+  "status": "in_progress_server_identity_diagnostic",
   "tasks": {
     "T01": "integration worktree created; I04 merged into S1; Observe and audit/source evidence saved in local commit",
-    "T02": "6ce55e8 full local historical wrappers and same-HEAD clean-room PASS; independently verified 609 outer members and nested historical/reproduction archives. Remote full acceptance still blocked at native CLI negative case.",
+    "T02": "0944d66 complete local 32-gate suite, original historical wrappers and same-HEAD clean-room PASS; 627 outer ZIP members / 626 manifest hashes verified. Remote full acceptance remains blocked at the native CLI negative case; remote historical/clean-room did not run.",
     "T03": "actual runtime policy and typed ledger connected; parameter/native/hard-deny classification tests passed",
-    "T04": "6ce55e8 local original and clean-room 26/26 process groups PASS, including strict Cancel and all approved S2-S4 cases; final remote candidate acceptance pending.",
-    "T05": "6ce55e8 local original and clean-room same-record five-field Core/DB/WAL/reopened UI/export canary PASS; WAL observed after ordinary append checkpoint, 0 bytes. Final remote native path incomplete.",
-    "T06": "6ce55e8 local original and clean-room: 20 browser, 4 native unit, 18 actual native GUI PASS. Same SHA remote native fails parsing untrusted CLI empty stdout after first three checks; process facts instrumentation added without relaxing assertions.",
-    "T07": "6ce55e8 full local and clean-room process lifecycle PASS; original local withheld heartbeat observed stop 3091 ms including control IPC. Full remote product GUI acceptance pending.",
-    "T08": "6ce55e8 local original/clean-room and remote: Observe 27 tests, 1248 schema checks, zero invalid, 6 native GUI checks PASS. Real-client certification remains untested.",
-    "T09": "97e83f8 complete local historical/clean-room PASS; remote FAIL control_connect. Deterministic connection contention reproduced and minimally repaired; new candidate full local/remote acceptance pending.",
+    "T04": "0944d66 local and remote 27/27 process groups PASS, including strict Cancel, approved S2-S4 cases and the new 8-client connection-contention group. Complete local historical/clean-room PASS; final remote native acceptance pending.",
+    "T05": "0944d66 local same-record five-field Core/DB/WAL/reopened UI/export canary PASS, with zero canary hits. WAL scanned after ordinary append checkpoint. Remote native path stopped before canary checks; no remote end-to-end claim.",
+    "T06": "0944d66 full local UI gates and 18/18 actual native GUI checks PASS. Same-HEAD remote native completed only the first three checks; untrusted CLI exited 1 with empty stdout and control_connect, attempts=259 last_error=server_identity. Expected ui_image_mismatch denial was not reached; root cause remains unresolved.",
+    "T07": "0944d66 local 27-group process lifecycle PASS and same-HEAD clean-room PASS; withheld heartbeat observed stop 3162 ms including control IPC. Business-thread hang detection is not proven. Remote 27/27 process groups PASS, but full remote product GUI acceptance remains blocked.",
+    "T08": "0944d66 local Observe 27 tests, 1248 schema checks and zero invalid outputs PASS; local and remote Observe test/GUI gates PASS. Real-client certification remains untested.",
+    "T09": "0944d66 complete local 32 gates, historical/clean-room and package --check PASS. Remote run 47312818669 passed 27 preceding gates and 27/27 process groups, then failed product-gui with server_identity/control_connect. Boolean-only server identity diagnostics are in progress; final P1-A acceptance remains false.",
     "T10": "read-only preflight completed; no verified VM rollback environment, I02-B/I07-A NOT-TESTED"
   },
   "owners": {
@@ -23,8 +23,8 @@
     "observe_security_audit": "Observe productization, native Tauri UI, GUI validation"
   },
   "blockers": [
-    "97e83f8 full local PASS but remote 47307641864 failed with control_connect before untrusted-parent denial; local eight-client competition reproduced the stale endpoint retry defect.",
-    "Control endpoint refresh and atomic manifest sharing fix passed focused tests; complete same-commit local/remote acceptance and final artifact review are pending."
+    "0944d663a6960ba6e17690e2e81b56b37084457a full local PASS but remote run 47312818669 product-gui FAIL: untrusted CLI exit 1 after 10047 ms, empty stdout, control_connect_failed attempts=259 last_error=server_identity elapsed_ms=10024. The expected ui_image_mismatch denial was not reached; the failing identity predicate and root cause are unresolved.",
+    "Remote historical wrappers and clean-room did not run after the native failure. Boolean-only server identity diagnostic changes are in progress and are not covered by the 0944d66 evidence; a reviewed committed candidate needs complete local/remote acceptance and final artifact review."
   ],
   "formal_accepted_nodes": [
     "I01",
@@ -37,10 +37,11 @@
   ],
   "formal_agent_level": "L0",
   "next_actions": [
-    "freeze reviewed connection fix in a new commit",
-    "run full local and remote historical/clean-room acceptance including all 27 process groups",
-    "adjudicate 27-node/46-AT matrix against final same-commit evidence",
-    "produce final reviewed runtime package, privacy receipt, hashes and integration PR"
+    "inspect boolean-only server identity diagnostics and identify the failed predicate without weakening identity or negative-case assertions",
+    "review and freeze the minimal repair in a new committed candidate",
+    "run complete same-candidate local and remote acceptance, including 27 process groups, 18 native GUI checks, historical wrappers and clean-room reproduction",
+    "adjudicate the unchanged 27-node/46-AT matrix against final same-commit evidence before changing accepted nodes or final P1-A status",
+    "produce the final reviewed runtime package, privacy receipt, hashes and integration PR after all blockers close"
   ],
   "diagnostic_evidence": {
     "preparation_lease": ".work/completion/preparation-lease-3/summary.json (3 PASS; before final closure changes)",
@@ -87,7 +88,72 @@
     "97e83f8_remote_failure": ".work/completion/ci-47307641864/analysis.json: 27 gates PASS then product-gui FAIL; untrusted CLI exit 1 after 10189ms with control_connect. Platform digest and all 606 members verified. No historical/clean-room execution.",
     "control_connection_before": ".work/completion/control-contention-97e83f8/summary.json: 8 simultaneous actual status clients, 5 PASS and 3 control_connect failures at 10120ms; successful requests stair-stepped by 2 seconds.",
     "control_connection_after": ".work/completion/control-connection-regression/summary.json: new 8-client group and original protocol group PASS, requests167-808ms, no ledger changes/Launch, normal shutdown. Two Rust regressions and strict workspace Clippy PASS. Complete suite now requires 27 process groups.",
-    "control_connection_native": ".work/completion/native-control-connection-fix/native.json: 18/18 PASS on initial connect_once fix; subsequent manifest sharing/deadline change requires full new candidate rerun."
+    "control_connection_native": ".work/completion/native-control-connection-fix/native.json: 18/18 PASS on initial connect_once fix; subsequent manifest sharing/deadline change requires full new candidate rerun.",
+    "0944d66_local_complete": {
+      "head": "0944d663a6960ba6e17690e2e81b56b37084457a",
+      "dirty": false,
+      "result": "PASS",
+      "archive": ".work/completion/0944d663a696-2a01b3f8.zip",
+      "sha256": "09e424f3b79bcf8a48fa9d6738c7ca72e27712f084955b71290b13c95fc3b108",
+      "audit": ".work/completion/0944-local-complete-audit.json",
+      "total_zip_members": 627,
+      "verified_manifest_hashes": 626,
+      "gates_passed": 32,
+      "process_groups_passed": 27,
+      "process_groups_expected": 27,
+      "native_checks_passed": 18,
+      "native_checks_expected": 18,
+      "historical_wrappers": "PASS; nested archive 247 verified manifest hashes; SHA256 2174f215270967bc1fd9facfd71795c14152e2251d9e976c3543c64e616bd954",
+      "clean_room": "PASS; exact same HEAD; checkout D:\\AGC-0944d663-326447; nested archive 619 verified manifest hashes",
+      "package_check": ".work/completion/0944-local-package-check.json (exit 0; validation PASS)",
+      "heartbeat_stop_ms_including_control_ipc": 3162,
+      "business_thread_hang_detection_proven": false,
+      "core_sha256": "6ebdea9c6943c403af9aa095bc9652ec38d3895639599d38b6752c59ecfdbc93",
+      "ui_sha256": "5c4586183dee8be2dcaeae2de6aae0620de15f5afe955dd81b65e3096f425ab8"
+    },
+    "0944d66_remote_native_failure": {
+      "run_id": 47312818669,
+      "head": "0944d663a6960ba6e17690e2e81b56b37084457a",
+      "dirty": false,
+      "result": "FAIL",
+      "audit": ".work/completion/ci-47312818669/compact-native-audit.json",
+      "platform_digest": "6136c96e314b4ab89b9f0d799e279302adf13adf7e36f6bdb08c108b7f3635a6",
+      "archive": ".work/completion/ci-47312818669/p1-a-integrated-windows-evidence/0944d663a696-c0457855.zip",
+      "sha256": "7dee9d3ed98c6934c3ebdd8d178c6e0332a6f89ece1d3789a59aef872a5eb3ff",
+      "verified_manifest_hashes": 622,
+      "preceding_gates_passed": 27,
+      "process_groups_passed": 27,
+      "process_groups_expected": 27,
+      "connection_contention": "PASS; 8/8 clients; 145/944/598/833/484/370/710/258 ms; one invocation each; same epoch; seven agents L0 with all 35 flags false; ledger unchanged; zero launches; shutdown exit 0",
+      "native_checks_passed": [
+        "native_windows_uia_identity",
+        "native_least_privilege_capabilities",
+        "actual_core_start_via_uia"
+      ],
+      "native_failure": "untrusted_cli_process_failed at ui/tools/native-test.mjs:140",
+      "untrusted_cli_attempt": {
+        "elapsed_ms": 10047,
+        "exit_code": 1,
+        "signal": null,
+        "spawn_error": null,
+        "stdout": "",
+        "connection_attempts": 259,
+        "last_error": "server_identity",
+        "connection_elapsed_ms": 10024,
+        "returned_code": "control_connect",
+        "expected_ui_image_mismatch_reached": false
+      },
+      "historical_wrappers": "NOT RUN",
+      "clean_room": "NOT RUN",
+      "root_cause": "UNRESOLVED",
+      "core_sha256": "fb88f30ad582c83471a7e018c990251d95c04ee4ee803811e25f1eec27edea48",
+      "ui_sha256": "4019947f127a0ad5e6aef63a245432dfc54ca1fd8f4deca433f11cc97001ea18"
+    },
+    "server_identity_boolean_diagnostic": {
+      "design": ".work/completion/0944-SERVER-IDENTITY-DIAGNOSTIC-DESIGN.md",
+      "status": "IN PROGRESS; no diagnostic outcome or root cause established",
+      "scope": "Boolean-only identity-predicate diagnostics; current uncommitted changes are outside the tested 0944d66 candidate; identity checks and final native assertions remain required"
+    }
   },
   "disclosures": [
     "Heartbeat confirms only its authenticated channel health; a stalled business thread with live lease thread remains bounded by absolute 120-second deadline.",
@@ -95,7 +161,7 @@
     "UI supply-chain review occurred after initial prototype execution; reviewed fixed candidate verification remains required.",
     "2244e325 diagnostic and integrated runs have different verified binary hashes; each result belongs to its own artifact. Neither covers subsequent cache, canary or other worktree changes."
   ],
-  "last_verified_remote_head": "97e83f880d575bd254349f459de475bfea7d9700",
+  "last_verified_remote_head": "0944d663a6960ba6e17690e2e81b56b37084457a",
   "final_p1a_pass": false,
   "engineering_milestone_commit": "d62171b"
 }

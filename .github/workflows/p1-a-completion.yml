@@ -1,13 +1,21 @@
 name: P1-A integrated Windows candidate
+run-name: "${{ inputs.native_diagnostic && 'Native identity diagnostic (not acceptance)' || 'P1-A full candidate acceptance' }}"
 on:
   push:
     branches: ['codex/p1a-completion']
   pull_request:
   workflow_dispatch:
+    inputs:
+      native_diagnostic:
+        description: 'Run only native identity diagnostics; never full acceptance'
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   integrated-windows:
+    name: "${{ inputs.native_diagnostic && 'Native diagnostic only' || 'Full integrated Windows acceptance' }}"
     runs-on: windows-2022
     timeout-minutes: 90
     env:
@@ -50,9 +58,46 @@ jobs:
             }
           }
       - name: Same-candidate regression, original wrappers and clean reproduction
+        if: ${{ !inputs.native_diagnostic }}
         run: python -B tools/verify_completion.py --historical --clean-room
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - name: Targeted native identity diagnostic
+        if: ${{ inputs.native_diagnostic }}
+        shell: pwsh
+        run: |
+          cargo build --locked --offline -p agentguard-core
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Push-Location ui
+          try {
+            npm.cmd run build
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } finally { Pop-Location }
+          cargo build --locked --offline --manifest-path ui/src-tauri/Cargo.toml
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $env:AG_UI_TEST_PYTHON = (Get-Command python).Source
+          New-Item -ItemType Directory -Path .work/native-diagnostic -Force | Out-Null
+          @{head=(git rev-parse HEAD); scope='diagnostic-only'; run_id=$env:GITHUB_RUN_ID} | ConvertTo-Json | Set-Content -Encoding utf8 .work/native-diagnostic/identity.json
+          node ui/tools/native-test.mjs .work/native-diagnostic
+          exit $LASTEXITCODE
+      - name: Bounded synthetic diagnostic summary
         if: always()
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          if ('${{ inputs.native_diagnostic }}' -eq 'true') {
+            python -B tools/ci_native_summary.py --evidence-root .work/completion --head $env:GITHUB_SHA --native-directory .work/native-diagnostic
+          } else {
+            python -B tools/ci_native_summary.py --evidence-root .work/completion --head $env:GITHUB_SHA
+          }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() && inputs.native_diagnostic }}
+        with:
+          name: p1-a-native-diagnostic
+          path: .work/native-diagnostic/*.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() && !inputs.native_diagnostic }}
         with:
           name: p1-a-integrated-windows-evidence
           path: |
