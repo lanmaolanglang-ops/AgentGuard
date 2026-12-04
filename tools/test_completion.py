@@ -86,7 +86,9 @@ class Core:
         while time.monotonic()<deadline:
             entry=self.entry(operation)
             assert entry['stage']!='result_persistence_unknown',entry
-            if entry['stage'] in ('result_received','launch_unconfirmed'): return entry
+            if entry['stage'] in ('result_received','launch_unconfirmed'):
+                assert not entry['result'].get('diagnostic_only'),entry
+                return entry
             time.sleep(.1)
         raise AssertionError(('result timeout',entry))
     def retain(self,entry):

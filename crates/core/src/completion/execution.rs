@@ -482,8 +482,39 @@ pub async fn broker(
         let duplicate = worker_channel.receive().await?;
         duplicate_rejected = duplicate["duplicate_rejected"] == true;
     }
-    worker_channel.send(&json!({"op":"finish"})).await?;
-    let exit = worker.wait(3000)?;
+    let finish_started = std::time::Instant::now();
+    let mut finish_phase = "worker_finish_send";
+    let mut wait_started = None;
+    let finished = async {
+        worker_channel.send(&json!({"op":"finish"})).await?;
+        finish_phase = "worker_exit_wait";
+        wait_started = Some(std::time::Instant::now());
+        worker.wait(3000)
+    }
+    .await;
+    let exit = match finished {
+        Ok(exit) => exit,
+        Err(cause) => {
+            // Capture the failed boundary before diagnostic IPC yields to the
+            // reactor; the Worker may finish once that reactor resumes.
+            let worker_alive_at_failure = worker.alive();
+            let finish_elapsed_ms = finish_started.elapsed().as_millis();
+            let worker_wait_elapsed_ms = wait_started.map(|start| start.elapsed().as_millis());
+            let _ = core
+                .request(json!({
+                    "type":"result", "execution_state":"unknown",
+                    "worker_reported":outcome, "worker_exit_code":null, "observer":null,
+                    "duplicate_launch_rejected":duplicate_rejected,
+                    "error_stage":finish_phase, "error_code":cause.code,
+                    "finish_elapsed_ms":finish_elapsed_ms,
+                    "worker_wait_elapsed_ms":worker_wait_elapsed_ms,
+                    "worker_alive_at_failure":worker_alive_at_failure,
+                    "diagnostic_only":true
+                }))
+                .await;
+            return Err(cause);
+        }
+    };
     let observation = if scenario == "observer-missing" {
         Value::Null
     } else {

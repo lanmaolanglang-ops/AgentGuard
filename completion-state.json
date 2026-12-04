@@ -13,7 +13,7 @@
     "T06": "UI/Observe source released; latest 19 UI contracts, 4 native boundary tests, fmt and strict Clippy passed; earlier expanded native diagnostic 17/17 passed; final same-commit rerun pending",
     "T07": "independent lease runtimes, nonrenewable deadlines and Job lifecycle implemented; prepare-before-spawn, no-ACK autonomous exit and unattested recovery diagnosis passed",
     "T08": "Observe candidate: 27 tests, 1248 event-v2 records and real GUI passed; final candidate rerun pending",
-    "T09": "Same-candidate 16c2bac passed early gates before C2 hit localized compiler output decoding. Frozen C2 preserved; explicit byte-check adapter passed AST equivalence, five focused tests and complete actual C2. Final clean committed candidate regression pending.",
+    "T09": "C2 adapter fixed and tested. Remote 16c2bac failed four successful result-path cases (22/26 PASS); exact Worker finish-stage/exit diagnostics added without relaxing assertions. Local d4280f3 full gate intentionally interrupted after early gates and initial process checks passed; final full verification pending diagnosis.",
     "T10": "read-only preflight completed; no verified VM rollback environment, I02-B/I07-A NOT-TESTED"
   },
   "owners": {
@@ -44,7 +44,7 @@
     "preparation_closure": ".work/completion/preparation-closure-1/summary.json (2 PASS)",
     "ledger": "69 passed, 1 ignored in earlier v6 full suite; 8 preparation-specific tests passed after journal-companion check",
     "core": "17 unit tests passed; latest full workspace strict Clippy passed",
-    "remote_ci": "16c2bac run 47276590042 FAILED at core-processes on 2026-12-04; first 16 gates passed, artifact diagnosis in progress. Prior 62206e8/92d610e runs superseded/cancelled; no final candidate remote PASS",
+    "remote_ci": "16c2bac run 47276590042 FAILED at core-processes: normal, observer-missing, forged-worker-success, duplicate-launch. Artifact and all 544 members verified; no final candidate remote PASS",
     "process_v6_full": ".work/completion/process-v6-full-1/summary.json (24/24 PASS, before final closure/Worker preparation/audit association changes)",
     "worker_preparation": ".work/completion/worker-preparation-1/summary.json (2 groups PASS: normal/recovery and 3 preparation rejection variants)",
     "grouped_output": ".work/completion/grouped-output-diagnostic/rust-tests.log (101 historical tests, 36 G0 cases, 7 crash points and 95 independent snapshots verified)",
@@ -52,7 +52,10 @@
     "approval_ledger_after": ".work/completion/approval-ledger-after/summary.json (3/3 PASS: write-lock health propagation, denied-and-stale, normal/recovery; Core SHA715fa453ab2b010289bf897c26041ab4567c07d679ca0809eb6dd24d345f2bda)",
     "unified_16c2bac": ".work/completion/16c2baca6472-554b925c/summary.json (FAIL at C2 decoding localized D9025 output; earlier gates PASS)",
     "c2_adapter": ".work/completion/c2-adapter-independent-20261204/c2.stdout.json (complete original C2 PASS in development checkout; exact mixed-encoding Cargo output retained, no compiler policy changes)",
-    "c2_and_packaging_tests": "15/15 focused tests PASS, including full process/native coverage and nested same-HEAD clean-room validation; final committed rerun required"
+    "c2_and_packaging_tests": "15/15 focused tests PASS, including full process/native coverage and nested same-HEAD clean-room validation; final committed rerun required",
+    "unified_d4280f3": ".work/completion/d4280f3ee3c0-fb9984f6.zip (INTERRUPTED BY ROOT to investigate known remote result-path failures; summary FAIL reflects terminated harness, interruption.json records reason)",
+    "remote_failure_analysis": ".work/completion/ci-47276590042/analysis.json (four required result paths end ipc_closed; child cause not observable in original candidate)",
+    "worker_finish_diagnostic": "fixed failure-stage and retained-process exit-code diagnostics added; build/fmt/strict workspace Clippy PASS; original four-case local/CI comparison pending"
   },
   "disclosures": [
     "Heartbeat confirms only its authenticated channel health; a stalled business thread with live lease thread remains bounded by absolute 120-second deadline.",

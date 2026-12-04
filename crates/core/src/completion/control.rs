@@ -495,8 +495,14 @@ impl State {
                         }
                         Err(e) => {
                             entry.execution_state = "unknown";
-                            entry.result =
-                                json!({"error":e.code,"worker_reported":null,"observer":null});
+                            // Observe the original retained process handle,
+                            // never a reused PID or an inferred exit status.
+                            let broker_exit_code = entry.prepared.process.wait(0).ok();
+                            entry.result = json!({
+                                "error":e.code,"worker_reported":null,"observer":null,
+                                "broker_exit_code":broker_exit_code,
+                                "broker_exit_observed":broker_exit_code.is_some()
+                            });
                         }
                     }
                     if entry.cancel_requested {

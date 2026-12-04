@@ -1,0 +1,47 @@
+name: P1-A result-path diagnostic
+on:
+  push:
+    branches: ['codex/p1a-completion']
+    paths:
+      - 'crates/core/**'
+      - 'tools/test_completion.py'
+      - '.github/workflows/p1-a-process-diagnostic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  result-path:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    env:
+      RUSTUP_TOOLCHAIN: '1.97.1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14.6'
+      - name: Fixed Rust compiler
+        run: rustup toolchain install 1.97.1 --profile minimal
+      - name: Build exact locked candidate
+        shell: pwsh
+        run: |
+          cargo fetch --locked
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo build --workspace --locked --offline
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Original four result-path assertions
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path .work/process-diagnostic -Force | Out-Null
+          @{head=(git rev-parse HEAD); scope='Diagnostic subset only; not full acceptance'; run_id=$env:GITHUB_RUN_ID} | ConvertTo-Json | Set-Content -Encoding utf8 .work/process-diagnostic/identity.json
+          python -B tools/test_completion.py --output .work/process-diagnostic --case normal --case observer-missing --case forged-worker-success --case duplicate-launch
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: result-path-diagnostic
+          path: .work/process-diagnostic
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
