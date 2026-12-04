@@ -1,0 +1,37 @@
+{
+  "reader": "python sqlite3, URI mode=ro, query_only, single snapshot",
+  "sqlite_version": "3.50.4",
+  "version": 4,
+  "integrity": "ok",
+  "foreign_key_faults": 0,
+  "states": {},
+  "fence": {
+    "activation": 1,
+    "generation": 1,
+    "status": "matched",
+    "sha256": "e7a7399d08bfb17c24b887c05604635332b67e5e686979507f3222b02a630a18"
+  },
+  "counts": {
+    "s_approval_claims": 0,
+    "s_reservations": 0,
+    "s_launch_once": 0,
+    "s_requests": 0,
+    "s_audit": 1,
+    "s_execution_facts": 0,
+    "nonces": 0,
+    "execution": 0,
+    "g0_reservations": 0
+  },
+  "binding_faults": 0,
+  "used": [],
+  "activation": 1,
+  "rule_versions": 0,
+  "execution_states": {},
+  "schema_sha256": "199ea3a5c9129742d3c8145220693147dc9d511d2628afea2cd7395e9192cfda",
+  "snapshot_sha256": "c2f3fa760aa51f80f011de86f05d06f55c67bebcf73ec93c642d134698177839",
+  "files_sha256": {
+    "ledger.sqlite3": "89a2318c76452be80e1d743f163f3dd96623b2b05604aa06985c6b5501238362",
+    "ledger.sqlite3-shm": "118defbea0dd44693be023bdd5877bc32723ba3aa6d64b7e60769245d4523a05",
+    "ledger.sqlite3-wal": "bcac0ac1b94efe7eb771f549ed82ffcfb998a7bdca0cc6a8da4dbc67a1345c76"
+  }
+}

@@ -1,0 +1,23 @@
+
+test_dependency_graph_matches_and_changes_rejected (test_baseline.BaselineTests.test_dependency_graph_matches_and_changes_rejected) ... ok
+test_design_hashes_and_tampered_manifest (test_baseline.BaselineTests.test_design_hashes_and_tampered_manifest) ... ok
+test_evidence_upgrade_rejected (test_baseline.BaselineTests.test_evidence_upgrade_rejected) ... ok
+test_extra_agent_rejected (test_baseline.BaselineTests.test_extra_agent_rejected) ... ok
+test_missing_unknown_field_rejected (test_baseline.BaselineTests.test_missing_unknown_field_rejected) ... ok
+test_seven_agents_remain_L0 (test_baseline.BaselineTests.test_seven_agents_remain_L0) ... ok
+test_true_capability_rejected (test_baseline.BaselineTests.test_true_capability_rejected) ... ok
+test_workbuddy_identity_cannot_be_codebuddy (test_baseline.BaselineTests.test_workbuddy_identity_cannot_be_codebuddy) ... ok
+test_extracted_data_is_exact (test_fixtures.FixtureTests.test_extracted_data_is_exact) ... ok
+test_remote_schema_is_not_retrieved (test_fixtures.FixtureTests.test_remote_schema_is_not_retrieved) ... ok
+test_required_formats_are_active (test_fixtures.FixtureTests.test_required_formats_are_active) ... ok
+test_standard_schema_expectations (test_fixtures.FixtureTests.test_standard_schema_expectations) ... ok
+test_virtual_tree_has_no_materialization_or_network (test_fixtures.FixtureTests.test_virtual_tree_has_no_materialization_or_network) ... ok
+test_every_source_is_recorded_without_runtime_claims (test_supply_and_sources.SourceAndSupplyTests.test_every_source_is_recorded_without_runtime_claims) ... ok
+test_fixed_conflicts_keep_commit_and_hash (test_supply_and_sources.SourceAndSupplyTests.test_fixed_conflicts_keep_commit_and_hash) ... ok
+test_locked_development_sbom_and_advisory_result (test_supply_and_sources.SourceAndSupplyTests.test_locked_development_sbom_and_advisory_result) ... ok
+test_python_wheel_hashes_are_pinned_in_lock (test_supply_and_sources.SourceAndSupplyTests.test_python_wheel_hashes_are_pinned_in_lock) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.707s
+
+OK

@@ -1,0 +1,153 @@
+   Compiling version_check v0.9.5
+   Compiling find-msvc-tools v0.1.15
+   Compiling shlex v2.0.1
+   Compiling typenum v1.20.1
+   Compiling vcpkg v0.2.15
+   Compiling pkg-config v0.3.34
+   Compiling cfg-if v1.0.5
+   Compiling getrandom v0.4.3
+   Compiling fallible-iterator v0.3.0
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling bitflags v2.13.2
+   Compiling smallvec v1.16.4
+   Compiling cpufeatures v0.2.17
+   Compiling generic-array v0.14.7
+   Compiling cc v1.11.1
+   Compiling uuid v1.26.0
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling libsqlite3-sys v0.39.1
+   Compiling rusqlite v0.41.1
+   Compiling agentguard-synthetic-ledger v0.1.0 (D:\AgentGuard-G0\crates\ledger)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.88s
+     Running unittests src\lib.rs (target\debug\deps\agentguard_synthetic_ledger-31b7e63c161fce38.exe)
+
+running 28 tests
+test tests::child_fixture ... ignored, child-process driver; invoked by the AT suite
+test tests::at36_forward_clock_expiry_cannot_be_undone_and_missing_evidence_never_reserves ... ok
+EVIDENCE SQLITE version=3.54.1 source=2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76 omit=1 enable=0 load_function=missing wal/full/fk=verified recursive=1 trusted_schema=0 busy_ms=150 autocheckpoint=1000 threadsafe=1 COMPILER=msvc-1944
+test tests::sqlite_build_omits_extension_loading_and_enforces_writer_pragmas ... ok
+EVIDENCE G0-before version=3.54.1 legacy_rebind=accepted legacy_deadlines=extended legacy_consume_without_audit_or_execution=accepted independent_reopen=verified fixture=disposable
+test tests::g0::g0_before_fix_defects_reproduced_on_pinned_sqlite ... ok
+EVIDENCE AT22/45 reserve=1/100 consume=1/100 synthetic_sink=1 state=Consumed transitions=4 consumed=1 nonce=1 execution=unknown cancel=0 reservation_bindings=1 execution_bindings=1
+EVIDENCE G0-migration-invalid version=2 retained=true ledger_reopen=corrupt sha256=7c1c38613dd58001833fd141865b49caf94b009d2fc26866642789cb44fc6493
+test tests::at22_at45_100_competing_reservations_and_consumptions ... ok
+test tests::g0::g0_migration_refuses_inconsistent_v2_and_keeps_original_bytes ... ok
+test tests::at36_expire_action_handles_preparation_and_reserved_deadlines ... ok
+EVIDENCE G0b-time before wall=1099 mono=199 state=Consumed
+EVIDENCE AT29/45 sqlite_code=13 ack=none state=Reserved transitions=3 consumed=0 nonce=1 execution=none cancel=0 reservation_bindings=1 execution_bindings=0
+test tests::at22_rejected_request_cannot_mutate_after_conditions_change ... ok
+EVIDENCE AT45 consume_first=false state=Revoked transitions=4 consumed=0 nonce=1 execution=none cancel=0 reservation_bindings=1 execution_bindings=0
+EVIDENCE AT45 simultaneous_revoke_consume state=Revoked transitions=4 consumed=0 nonce=1 execution=none cancel=0 reservation_bindings=1 execution_bindings=0
+test tests::at45_revoke_and_consume_race_from_separate_callers ... ok
+EVIDENCE G0a-01 recursive=1 rejected_at=statement independent_snapshot_sha256=519e39d2b407ef3ee21a4f2583c032f435109760e737370add449888b41fd6d5
+EVIDENCE AT29 control_capacity=128 observation_capacity=64 overflow=rejected ack_before_commit=none
+EVIDENCE G0b-09 recursive=1 rejected_at=statement independent_snapshot_sha256=96ce36a517272df680ecc44fd2293fb0a025b44bb7f5bef6ec72d8bd9d0e7e42
+test tests::at29_observation_flood_cannot_occupy_control_queue ... ok
+EVIDENCE G0b-10 initial_pair=1100,200 nonce_matches=true independent_reader=verified
+EVIDENCE G0c-01 recursive=1 rejected_at=statement independent_snapshot_sha256=32c93fc8b1d4d6ecfef583c1f4b7339b1b97ed8fa62d11e03922263610d71e4c
+EVIDENCE AT36 rollback=900<1000 mono_boundary=150 expired=1 restart_epoch_changed=1 invalidated=1
+test tests::at36_wall_rollback_monotonic_expiry_and_epoch_restart ... ok
+EVIDENCE AT45 fault=reserve-before-audit wal_bytes=218392 sink=false before=[state=Pending transitions=2 consumed=0 nonce=0 execution=none cancel=0 reservation_bindings=0 execution_bindings=0] after=[state=Invalidated transitions=3 consumed=0 nonce=0 execution=none cancel=0 reservation_bindings=0 execution_bindings=0]
+EVIDENCE G0c-10 point=reserve-before-audit independent_reopen=verified reservation_bindings=0 execution_bindings=0
+EVIDENCE G0c-precommit domain_check=corrupt rollback=verified fence=verified independent_snapshot_sha256=f822b4a094815a780388475528abcd1fc232b3ab8394e853d706d8e4747dd535
+test tests::g0::g0c_writer_domain_check_rejects_valid_sql_with_wrong_transaction_context ... ok
+EVIDENCE G0a-02 recursive=1 rejected_at=statement independent_snapshot_sha256=519e39d2b407ef3ee21a4f2583c032f435109760e737370add449888b41fd6d5
+EVIDENCE AT45 unknown_commit=no_ACK fenced=true reconciled_sequence=4 state=Consumed transitions=4 consumed=1 nonce=1 execution=unknown cancel=0 reservation_bindings=1 execution_bindings=1
+EVIDENCE G0c-12 unknown_commit=fenced one_consumed independent_reconcile_only=true
+EVIDENCE G0b-time utc_equal wall=1100 mono=199 state=Expired
+test tests::at45_unknown_commit_only_reconciles_and_writer_is_fenced ... ok
+EVIDENCE G0-migration 2->3 reserved_to_invalidated audit=3->4 consumed_audit=4->4 nonces=2->2 new_binding_rows=0 independent_reopen=verified
+EVIDENCE AT29/45 sqlite_code=1811 ack=none state=Reserved transitions=3 consumed=0 nonce=1 execution=none cancel=0 reservation_bindings=1 execution_bindings=0
+EVIDENCE G0b-01 recursive=1 rejected_at=statement independent_snapshot_sha256=3c727335f610c11afbb5f97b9ff064afcd42e8e528a3e1a2a2da7f12a0b7fa21
+test tests::g0::g0_migration_preserves_consumed_and_invalidates_old_reserved_with_no_forged_evidence ... ok
+test tests::at29_full_and_audit_write_failure_roll_back_and_fence ... ok
+EVIDENCE G0c-02 recursive=1 rejected_at=statement independent_snapshot_sha256=32c93fc8b1d4d6ecfef583c1f4b7339b1b97ed8fa62d11e03922263610d71e4c
+EVIDENCE AT45 commit_constraint=deferred_fk ack=none receipt=none state=Reserved transitions=3 consumed=0 nonce=1 execution=none cancel=0 reservation_bindings=1 execution_bindings=0
+EVIDENCE G0c-11 deferred_fk=no_ack independent_rollback=verified
+test tests::at22_nonce_is_globally_unique_and_input_retries_only_reconcile ... ok
+EVIDENCE AT45 consume_first=true state=Consumed transitions=4 consumed=1 nonce=1 execution=failed cancel=1 reservation_bindings=1 execution_bindings=1
+test tests::at45_revoke_commit_order_and_synthetic_worker_failure ... ok
+test tests::at45_actual_commit_error_returns_no_receipt_and_preserves_reserved ... ok
+EVIDENCE G0a-03 recursive=1 rejected_at=statement independent_snapshot_sha256=519e39d2b407ef3ee21a4f2583c032f435109760e737370add449888b41fd6d5
+EVIDENCE G0b-02 recursive=1 rejected_at=statement independent_snapshot_sha256=3c727335f610c11afbb5f97b9ff064afcd42e8e528a3e1a2a2da7f12a0b7fa21
+EVIDENCE G0c-03 recursive=1 rejected_at=statement independent_snapshot_sha256=32c93fc8b1d4d6ecfef583c1f4b7339b1b97ed8fa62d11e03922263610d71e4c
+test tests::integrity_schema_and_version_fail_closed_without_reinitializing ... ok
+EVIDENCE G0b-time utc_after wall=1101 mono=199 state=Expired
+EVIDENCE AT29/45 cross_process_writer=busy sqlite_busy=5 no_partial_commit retry=fenced_and_invalidated state=Reserved transitions=3 consumed=0 nonce=1 execution=none cancel=0 reservation_bindings=1 execution_bindings=0
+test tests::at29_at45_independent_sqlite_busy_and_writer_lock_are_distinct ... ok
+EVIDENCE G0a-04 recursive=1 rejected_at=statement independent_snapshot_sha256=519e39d2b407ef3ee21a4f2583c032f435109760e737370add449888b41fd6d5
+EVIDENCE AT36/45 schema=1->2->3 old_grant=invalidated archive=read_only archived_reactivation=denied live=consumed
+EVIDENCE G0c-14 archived_reactivation=denied live=consumed independent_reader=verified
+EVIDENCE AT21 ingest_sequences=1,2,3,4 source_gap=2,1,0 conflicting_source_keys=rejected
+test tests::migration_and_archive_preserve_history_and_never_restore_active_grants ... ok
+test tests::at21_reconnect_restart_duplicates_late_events_and_gaps ... ok
+EVIDENCE G0b-03 recursive=1 rejected_at=statement independent_snapshot_sha256=3c727335f610c11afbb5f97b9ff064afcd42e8e528a3e1a2a2da7f12a0b7fa21
+EVIDENCE G0c-04 recursive=1 rejected_at=commit independent_snapshot_sha256=32c93fc8b1d4d6ecfef583c1f4b7339b1b97ed8fa62d11e03922263610d71e4c
+EVIDENCE G0a-05 recursive=1 rejected_at=statement independent_snapshot_sha256=519e39d2b407ef3ee21a4f2583c032f435109760e737370add449888b41fd6d5
+EVIDENCE G0b-04 recursive=1 rejected_at=statement independent_snapshot_sha256=3c727335f610c11afbb5f97b9ff064afcd42e8e528a3e1a2a2da7f12a0b7fa21
+EVIDENCE G0c-08 recursive=1 rejected_at=statement independent_snapshot_sha256=32c93fc8b1d4d6ecfef583c1f4b7339b1b97ed8fa62d11e03922263610d71e4c
+EVIDENCE G0b-time mono_equal wall=1099 mono=200 state=Expired
+EVIDENCE G0a-06 recursive=1 rejected_at=statement independent_snapshot_sha256=519e39d2b407ef3ee21a4f2583c032f435109760e737370add449888b41fd6d5
+EVIDENCE G0b-05 recursive=1 rejected_at=statement independent_snapshot_sha256=3c727335f610c11afbb5f97b9ff064afcd42e8e528a3e1a2a2da7f12a0b7fa21
+EVIDENCE G0c-05 recursive=1 rejected_at=statement independent_snapshot_sha256=ed95f0ec9dc80ed323fca5e2b8b3b997d783769266e659e039c11b870dd76449
+EVIDENCE G0a-07 recursive=1 rejected_at=statement independent_snapshot_sha256=519e39d2b407ef3ee21a4f2583c032f435109760e737370add449888b41fd6d5
+EVIDENCE AT45 fault=reserve-before-commit wal_bytes=218392 sink=false before=[state=Pending transitions=2 consumed=0 nonce=0 execution=none cancel=0 reservation_bindings=0 execution_bindings=0] after=[state=Invalidated transitions=3 consumed=0 nonce=0 execution=none cancel=0 reservation_bindings=0 execution_bindings=0]
+EVIDENCE G0c-10 point=reserve-before-commit independent_reopen=verified reservation_bindings=0 execution_bindings=0
+EVIDENCE G0b-06 recursive=1 rejected_at=statement independent_snapshot_sha256=3c727335f610c11afbb5f97b9ff064afcd42e8e528a3e1a2a2da7f12a0b7fa21
+EVIDENCE G0c-06 recursive=1 rejected_at=commit independent_snapshot_sha256=ed95f0ec9dc80ed323fca5e2b8b3b997d783769266e659e039c11b870dd76449
+EVIDENCE G0b-time mono_after wall=1099 mono=201 state=Expired
+EVIDENCE G0a-08 recursive=1 rejected_at=statement independent_snapshot_sha256=519e39d2b407ef3ee21a4f2583c032f435109760e737370add449888b41fd6d5
+EVIDENCE G0b-08 recursive=1 rejected_at=statement independent_snapshot_sha256=3c727335f610c11afbb5f97b9ff064afcd42e8e528a3e1a2a2da7f12a0b7fa21
+EVIDENCE G0c-07 recursive=1 rejected_at=statement independent_snapshot_sha256=ed95f0ec9dc80ed323fca5e2b8b3b997d783769266e659e039c11b870dd76449
+EVIDENCE G0a-09 recursive=1 rejected_at=statement independent_snapshot_sha256=519e39d2b407ef3ee21a4f2583c032f435109760e737370add449888b41fd6d5
+EVIDENCE G0c-09 recursive=1 rejected_at=statement independent_snapshot_sha256=ed95f0ec9dc80ed323fca5e2b8b3b997d783769266e659e039c11b870dd76449
+EVIDENCE G0b-07 recursive=1 rejected_at=statement independent_snapshot_sha256=651126e0b7efa993282351a74d0760688044cd7b11bf41d1c08f8093388c1f7f
+test tests::g0::g0b_deadline_columns_are_written_once_and_are_null_safe ... ok
+EVIDENCE G0b-time rollback_equal wall=900 mono=200 state=Expired
+EVIDENCE G0c-09-execution recursive=1 rejected_at=statement independent_snapshot_sha256=ed95f0ec9dc80ed323fca5e2b8b3b997d783769266e659e039c11b870dd76449
+EVIDENCE G0a-09-decision-unique recursive=1 rejected_at=statement independent_snapshot_sha256=519e39d2b407ef3ee21a4f2583c032f435109760e737370add449888b41fd6d5
+EVIDENCE G0a-01 recursive=0 rejected_at=statement independent_snapshot_sha256=519e39d2b407ef3ee21a4f2583c032f435109760e737370add449888b41fd6d5
+EVIDENCE G0c-09-sealed-execution recursive=1 rejected_at=statement independent_snapshot_sha256=3e0b1391f8d171f257b0838b47956c4f299ef8971eff25d883d2813a1a2ac934
+EVIDENCE G0a-02 recursive=0 rejected_at=statement independent_snapshot_sha256=519e39d2b407ef3ee21a4f2583c032f435109760e737370add449888b41fd6d5
+EVIDENCE G0c-worker-audit recursive=1 rejected_at=commit independent_snapshot_sha256=3e0b1391f8d171f257b0838b47956c4f299ef8971eff25d883d2813a1a2ac934
+EVIDENCE G0b-time rollback_after wall=900 mono=201 state=Expired
+EVIDENCE G0b-11 rollback_not_extended=verified
+EVIDENCE G0b-12 monotonic_equal_and_after=expired_no_execution
+test tests::g0::g0b_wall_and_monotonic_boundaries_are_observed_from_disk ... ok
+EVIDENCE G0a-03 recursive=0 rejected_at=statement independent_snapshot_sha256=519e39d2b407ef3ee21a4f2583c032f435109760e737370add449888b41fd6d5
+EVIDENCE G0c-13 recursive=1 rejected_at=statement independent_snapshot_sha256=b3a4dad81ccad7475609755d3e5d3b1caca2e2c36a5f8651fde75c8fc1e92d5a
+EVIDENCE AT45 database_pairs=64 legal=15 rejected=49
+test tests::at45_database_rejects_all_49_illegal_state_pairs ... ok
+test tests::g0::g0c_supported_raw_writes_require_all_companions ... ok
+EVIDENCE G0a-04 recursive=0 rejected_at=statement independent_snapshot_sha256=519e39d2b407ef3ee21a4f2583c032f435109760e737370add449888b41fd6d5
+EVIDENCE G0a-05 recursive=0 rejected_at=statement independent_snapshot_sha256=519e39d2b407ef3ee21a4f2583c032f435109760e737370add449888b41fd6d5
+EVIDENCE G0a-06 recursive=0 rejected_at=statement independent_snapshot_sha256=519e39d2b407ef3ee21a4f2583c032f435109760e737370add449888b41fd6d5
+EVIDENCE G0a-07 recursive=0 rejected_at=statement independent_snapshot_sha256=519e39d2b407ef3ee21a4f2583c032f435109760e737370add449888b41fd6d5
+EVIDENCE AT45 fault=consume-before-audit wal_bytes=271952 sink=false before=[state=Reserved transitions=3 consumed=0 nonce=1 execution=none cancel=0 reservation_bindings=1 execution_bindings=0] after=[state=Invalidated transitions=4 consumed=0 nonce=1 execution=none cancel=0 reservation_bindings=1 execution_bindings=0]
+EVIDENCE G0c-10 point=consume-before-audit independent_reopen=verified reservation_bindings=1 execution_bindings=0
+EVIDENCE G0a-08 recursive=0 rejected_at=statement independent_snapshot_sha256=519e39d2b407ef3ee21a4f2583c032f435109760e737370add449888b41fd6d5
+EVIDENCE G0a-09 recursive=0 rejected_at=statement independent_snapshot_sha256=519e39d2b407ef3ee21a4f2583c032f435109760e737370add449888b41fd6d5
+EVIDENCE G0a-09-decision-unique recursive=0 rejected_at=statement independent_snapshot_sha256=519e39d2b407ef3ee21a4f2583c032f435109760e737370add449888b41fd6d5
+EVIDENCE G0a-10 legal_create=durable independent_snapshot_sha256=fa0591b24f7e09622e130a8e73cba8b6615a5b953d3e09f7cbab22e37ec4afce
+test tests::g0::g0a_immutable_history_with_recursive_triggers_on_and_off ... ok
+EVIDENCE AT45 fault=consume-before-commit wal_bytes=271952 sink=false before=[state=Reserved transitions=3 consumed=0 nonce=1 execution=none cancel=0 reservation_bindings=1 execution_bindings=0] after=[state=Invalidated transitions=4 consumed=0 nonce=1 execution=none cancel=0 reservation_bindings=1 execution_bindings=0]
+EVIDENCE G0c-10 point=consume-before-commit independent_reopen=verified reservation_bindings=1 execution_bindings=0
+EVIDENCE AT45 fault=response-before-send wal_bytes=317272 sink=false before=[state=Consumed transitions=4 consumed=1 nonce=1 execution=unknown cancel=0 reservation_bindings=1 execution_bindings=1] after=[state=Consumed transitions=4 consumed=1 nonce=1 execution=unknown cancel=0 reservation_bindings=1 execution_bindings=1]
+EVIDENCE G0c-10 point=response-before-send independent_reopen=verified reservation_bindings=1 execution_bindings=1
+EVIDENCE AT45 fault=launch-before-marker wal_bytes=317272 sink=false before=[state=Consumed transitions=4 consumed=1 nonce=1 execution=unknown cancel=0 reservation_bindings=1 execution_bindings=1] after=[state=Consumed transitions=4 consumed=1 nonce=1 execution=unknown cancel=0 reservation_bindings=1 execution_bindings=1]
+EVIDENCE G0c-10 point=launch-before-marker independent_reopen=verified reservation_bindings=1 execution_bindings=1
+EVIDENCE AT45 fault=launch-after-marker wal_bytes=317272 sink=true before=[state=Consumed transitions=4 consumed=1 nonce=1 execution=unknown cancel=0 reservation_bindings=1 execution_bindings=1] after=[state=Consumed transitions=4 consumed=1 nonce=1 execution=unknown cancel=0 reservation_bindings=1 execution_bindings=1]
+EVIDENCE G0c-10 point=launch-after-marker independent_reopen=verified reservation_bindings=1 execution_bindings=1
+test tests::at45_process_crashes_at_reserve_consume_audit_response_and_launch ... ok
+
+test result: ok. 27 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 4.25s
+
+   Doc-tests agentguard_synthetic_ledger
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,44 @@
+[
+  {
+    "path": "D:/AgentGuard",
+    "head_at_start": "76c5df1adcec9196f8a27873e6ac8498873e1be1",
+    "exit_code": 0,
+    "status_after_audit": "?? docs/audits/\n?? docs/p1-a/NEXT-BATCH-PREFLIGHT.md\n"
+  },
+  {
+    "path": "D:/AgentGuard-G0",
+    "head_at_start": "8c2a026468e05b352e4e3ed9de1db3dcc3ce8743",
+    "exit_code": 0,
+    "status_after_audit": ""
+  },
+  {
+    "path": "D:/AgentGuard-I04",
+    "head_at_start": "5f178223a702419cca56f63e62be775e2c62ca93",
+    "exit_code": 0,
+    "status_after_audit": ""
+  },
+  {
+    "path": "D:/AgentGuard-I05-C2",
+    "head_at_start": "4606de0d1c826c16aa98c6b3ac3fd15b48762899",
+    "exit_code": 0,
+    "status_after_audit": ""
+  },
+  {
+    "path": "D:/AgentGuard-I05-Ledger",
+    "head_at_start": "6f9bcf50ce5b327dc0225f612b5982990fe1716a",
+    "exit_code": 0,
+    "status_after_audit": ""
+  },
+  {
+    "path": "D:/AgentGuard-I06-D",
+    "head_at_start": "4a1e900d71b3f197f2f2763816fa98800ce93feb",
+    "exit_code": 0,
+    "status_after_audit": ""
+  },
+  {
+    "path": "D:/AgentGuard-I06-S",
+    "head_at_start": "0e26efbe07beaaf1a056a3491b2ddc9f2ba77c5f",
+    "exit_code": 0,
+    "status_after_audit": "?? observe/\n"
+  }
+]

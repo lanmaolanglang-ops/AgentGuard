@@ -1,0 +1,738 @@
+{
+  "tests_run": 13,
+  "test_failures": 0,
+  "test_errors": 0,
+  "validation_observations": 104,
+  "invalid_observations": 0,
+  "note": "Checks final feed and session outputs; repeated outputs are counted separately.",
+  "observations": [
+    {
+      "source": "ClaudeFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A02",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ClaudeFeed.events",
+      "event_type": "execution.result",
+      "agent_id": "A02",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ClaudeFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A02",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ClaudeFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A02",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ClaudeFeed.events",
+      "event_type": "execution.result",
+      "agent_id": "A02",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A02",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "execution.result",
+      "agent_id": "A02",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ClaudeFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A02",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ClaudeFeed.events",
+      "event_type": "execution.result",
+      "agent_id": "A02",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A02",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "execution.result",
+      "agent_id": "A02",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ClaudeFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A02",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ClaudeFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A02",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ClaudeFeed.events",
+      "event_type": "execution.result",
+      "agent_id": "A02",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "EventFeed.events",
+      "event_type": "execution.result",
+      "agent_id": "A01",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "execution.result",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "execution.result",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "execution.result",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "execution.result",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "execution.result",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "execution.result",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "execution.result",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "execution.result",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "execution.result",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "execution.result",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "execution.result",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "execution.result",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "execution.result",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "execution.result",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "execution.result",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "execution.result",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "execution.result",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "execution.result",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "ReasonixFeed.events",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "execution.result",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "execution.result",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A05",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "EventFeed.events",
+      "event_type": "execution.started",
+      "agent_id": "A01",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "execution.started",
+      "agent_id": "A01",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "EventFeed.events",
+      "event_type": "execution.result",
+      "agent_id": "A01",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "execution.result",
+      "agent_id": "A01",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "EventFeed.events",
+      "event_type": "execution.started",
+      "agent_id": "A01",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "EventFeed.events",
+      "event_type": "execution.result",
+      "agent_id": "A01",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "execution.started",
+      "agent_id": "A01",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "execution.result",
+      "agent_id": "A01",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "EventFeed.events",
+      "event_type": "task.updated",
+      "agent_id": "A01",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "EventFeed.events",
+      "event_type": "task.updated",
+      "agent_id": "A01",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "EventFeed.events",
+      "event_type": "execution.result",
+      "agent_id": "A01",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "task.updated",
+      "agent_id": "A01",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "task.updated",
+      "agent_id": "A01",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "execution.result",
+      "agent_id": "A01",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "tool.proposed",
+      "agent_id": "A01",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "EventFeed.events",
+      "event_type": "execution.started",
+      "agent_id": "A01",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "execution.started",
+      "agent_id": "A01",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "EventFeed.events",
+      "event_type": "execution.started",
+      "agent_id": "A01",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "execution.started",
+      "agent_id": "A01",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "EventFeed.events",
+      "event_type": "execution.started",
+      "agent_id": "A01",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "source": "Session.poll",
+      "event_type": "execution.started",
+      "agent_id": "A01",
+      "valid": true,
+      "errors": []
+    }
+  ]
+}

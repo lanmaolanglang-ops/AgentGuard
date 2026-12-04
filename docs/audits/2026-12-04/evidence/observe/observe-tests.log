@@ -1,0 +1,18 @@
+test_denials_do_not_infer_from_errors (test_claude_events.ClaudeObserveTests.test_denials_do_not_infer_from_errors) ... ok
+test_replay_and_reject_wrong_thread (test_claude_events.ClaudeObserveTests.test_replay_and_reject_wrong_thread) ... ok
+test_requests_results_and_namespaces (test_claude_events.ClaudeObserveTests.test_requests_results_and_namespaces) ... ok
+test_compaction_keeps_the_same_session_and_does_not_repeat_calls (test_reasonix_events.ReasonixObserveTests.test_compaction_keeps_the_same_session_and_does_not_repeat_calls) ... ok
+test_delete_summary_hides_credentials_and_skips_quoted_or_heredoc_text (test_reasonix_events.ReasonixObserveTests.test_delete_summary_hides_credentials_and_skips_quoted_or_heredoc_text) ... ok
+test_missing_revision_stops_at_prior_evidence (test_reasonix_events.ReasonixObserveTests.test_missing_revision_stops_at_prior_evidence) ... ok
+test_partial_record_snapshot_replay_and_unknown_outcome (test_reasonix_events.ReasonixObserveTests.test_partial_record_snapshot_replay_and_unknown_outcome) ... ok
+test_realistic_delete_chain_keeps_operation_and_outcome_separate (test_reasonix_events.ReasonixObserveTests.test_realistic_delete_chain_keeps_operation_and_outcome_separate) ... ok
+test_typed_outcomes_redaction_and_session_scope (test_reasonix_events.ReasonixObserveTests.test_typed_outcomes_redaction_and_session_scope) ... ok
+test_incremental_duplicate_restart_and_thread_boundary (test_session.ObserveSessionTests.test_incremental_duplicate_restart_and_thread_boundary) ... ok
+test_results_reports_and_diagnostic_are_distinct (test_session.ObserveSessionTests.test_results_reports_and_diagnostic_are_distinct) ... ok
+test_truncated_line_and_capture_interruption_remain_unknown (test_session.ObserveSessionTests.test_truncated_line_and_capture_interruption_remain_unknown) ... ok
+test_truncated_source_is_not_rebound (test_session.ObserveSessionTests.test_truncated_source_is_not_rebound) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.098s
+
+OK

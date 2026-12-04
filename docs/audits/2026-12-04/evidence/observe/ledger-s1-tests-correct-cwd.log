@@ -1,0 +1,259 @@
+   Compiling libsqlite3-sys v0.39.1
+   Compiling rusqlite v0.41.1
+   Compiling agentguard-synthetic-ledger v0.1.0 (D:\AgentGuard-I06-S\crates\ledger)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.51s
+     Running unittests src\lib.rs (..\..\.work\audit-s1-target\debug\deps\agentguard_synthetic_ledger-49e5edd8ffbb3c64.exe)
+
+running 54 tests
+test store::s::tests::process_probe ... ok
+EVIDENCE AT22/45 reserve=1/100 consume=1/100 synthetic_sink=1 state=Consumed transitions=4 consumed=1 nonce=1 execution=unknown cancel=0 reservation_bindings=1 execution_bindings=1
+test tests::at22_at45_100_competing_reservations_and_consumptions ... ok
+EVIDENCE AT29 control_capacity=128 observation_capacity=64 overflow=rejected ack_before_commit=none
+test tests::at29_observation_flood_cannot_occupy_control_queue ... ok
+EVIDENCE AT29/45 sqlite_code=13 ack=none state=Reserved transitions=3 consumed=0 nonce=1 execution=none cancel=0 reservation_bindings=1 execution_bindings=0
+test tests::at36_forward_clock_expiry_cannot_be_undone_and_missing_evidence_never_reserves ... ok
+test tests::at22_rejected_request_cannot_mutate_after_conditions_change ... ok
+test tests::at36_expire_action_handles_preparation_and_reserved_deadlines ... ok
+test tests::at22_nonce_is_globally_unique_and_input_retries_only_reconcile ... ok
+EVIDENCE AT29/45 sqlite_code=1811 ack=none state=Reserved transitions=3 consumed=0 nonce=1 execution=none cancel=0 reservation_bindings=1 execution_bindings=0
+test tests::at29_full_and_audit_write_failure_roll_back_and_fence ... ok
+EVIDENCE AT29/45 cross_process_writer=busy sqlite_busy=5 no_partial_commit retry=fenced_and_invalidated state=Reserved transitions=3 consumed=0 nonce=1 execution=none cancel=0 reservation_bindings=1 execution_bindings=0
+test tests::at29_at45_independent_sqlite_busy_and_writer_lock_are_distinct ... ok
+EVIDENCE AT21 ingest_sequences=1,2,3,4 source_gap=2,1,0 conflicting_source_keys=rejected
+test tests::at21_reconnect_restart_duplicates_late_events_and_gaps ... ok
+S1_EVIDENCE F01-0 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F01-0-014e5956-75eb-4588-b711-47d261c221b7.json
+EVIDENCE AT45 simultaneous_revoke_consume state=Revoked transitions=4 consumed=0 nonce=1 execution=none cancel=0 reservation_bindings=1 execution_bindings=0
+test tests::at45_revoke_and_consume_race_from_separate_callers ... ok
+test tests::child_fixture ... ignored, child-process driver; invoked by the AT suite
+S1_EVIDENCE F23-v3-independent-v4-copy D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F23-v3-independent-v4-copy-7b2d801f-2fda-4ead-8f56-d6d3d4a00847.json
+S1_PROCESS F08-killed forced_termination=exit code: 1 after_commit=true consume=false
+S1_PROCESS F07-killed forced_termination=exit code: 1 after_commit=false consume=false
+EVIDENCE AT36 rollback=900<1000 mono_boundary=150 expired=1 restart_epoch_changed=1 invalidated=1
+test tests::at36_wall_rollback_monotonic_expiry_and_epoch_restart ... ok
+EVIDENCE G0-before version=3.54.1 legacy_rebind=accepted legacy_deadlines=extended legacy_consume_without_audit_or_execution=accepted independent_reopen=verified fixture=disposable
+test tests::g0::g0_before_fix_defects_reproduced_on_pinned_sqlite ... ok
+S1_PROCESS F16-killed forced_termination=exit code: 1 after_commit=true consume=true
+S1_PROCESS F15-killed forced_termination=exit code: 1 after_commit=false consume=true
+EVIDENCE AT45 consume_first=false state=Revoked transitions=4 consumed=0 nonce=1 execution=none cancel=0 reservation_bindings=1 execution_bindings=0
+EVIDENCE AT45 commit_constraint=deferred_fk ack=none receipt=none state=Reserved transitions=3 consumed=0 nonce=1 execution=none cancel=0 reservation_bindings=1 execution_bindings=0
+EVIDENCE G0c-11 deferred_fk=no_ack independent_rollback=verified
+test tests::at45_actual_commit_error_returns_no_receipt_and_preserves_reserved ... ok
+EVIDENCE G0-migration-invalid version=2 retained=true ledger_reopen=corrupt sha256=7c1c38613dd58001833fd141865b49caf94b009d2fc26866642789cb44fc6493
+test tests::g0::g0_migration_refuses_inconsistent_v2_and_keeps_original_bytes ... ok
+S1_EVIDENCE F10-disconnect D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F10-disconnect-c8c1e102-b4e2-43aa-832f-17e62e9ad2ff.json
+test store::s::tests::f10_disconnected_original_reply_no_reissue ... ok
+S1_EVIDENCE F09-Claim D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F09-Claim-73ccb735-259a-40a1-b4a1-15ae2e08fc74.json
+S1_EVIDENCE F14-State-before D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F14-State-before-2ece11a6-1dca-4771-b759-1c9720c4a224.json
+S1_EVIDENCE F06-Claim-before D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F06-Claim-before-f1608288-b63d-4468-9e80-e1a192080f42.json
+EVIDENCE AT45 consume_first=true state=Consumed transitions=4 consumed=1 nonce=1 execution=failed cancel=1 reservation_bindings=1 execution_bindings=1
+test tests::at45_revoke_commit_order_and_synthetic_worker_failure ... ok
+EVIDENCE AT45 fault=reserve-before-audit wal_bytes=218392 sink=false before=[state=Pending transitions=2 consumed=0 nonce=0 execution=none cancel=0 reservation_bindings=0 execution_bindings=0] after=[state=Invalidated transitions=3 consumed=0 nonce=0 execution=none cancel=0 reservation_bindings=0 execution_bindings=0]
+EVIDENCE G0c-10 point=reserve-before-audit independent_reopen=verified reservation_bindings=0 execution_bindings=0
+EVIDENCE G0-migration 2->3 reserved_to_invalidated audit=3->4 consumed_audit=4->4 nonces=2->2 new_binding_rows=0 independent_reopen=verified
+test tests::g0::g0_migration_preserves_consumed_and_invalidates_old_reserved_with_no_forged_evidence ... ok
+S1_EVIDENCE F18-legacy-global-namespace D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F18-legacy-global-namespace-75b38d0a-ba06-4f9b-9dba-a74ed78540ff.json
+test store::s::tests::f18_legacy_guard_and_global_request_namespace ... ok
+EVIDENCE G0b-time before wall=1099 mono=199 state=Consumed
+S1_EVIDENCE F06-Claim-after D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F06-Claim-after-5cea6bc8-9020-452f-9def-c8583737fb7e.json
+EVIDENCE G0a-01 recursive=1 rejected_at=statement independent_snapshot_sha256=6610d13cff93166b6794c2c651000f3c0d4066fe60bf5ae6fa30885b37d62273
+EVIDENCE G0b-09 recursive=1 rejected_at=statement independent_snapshot_sha256=6de1d13c20d9ddfd4555add6870b4daa60eb16177d18d2243aad976881daa0ad
+S1_EVIDENCE F08-killed D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F08-killed-77fe5736-0719-4f33-b3f5-18c4a113bba2.json
+S1_EVIDENCE F14-State-after D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F14-State-after-c0a4b322-3ee8-4314-8733-b92e84c67c1d.json
+S1_EVIDENCE F05-0 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F05-0-bed1941b-7ed1-4b0b-99e0-72a1a25f8b39.json
+S1_EVIDENCE F07-killed D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F07-killed-03d9eb87-d56f-4494-80b7-abd6f765e043.json
+EVIDENCE G0b-10 initial_pair=1100,200 nonce_matches=true independent_reader=verified
+EVIDENCE AT45 unknown_commit=no_ACK fenced=true reconciled_sequence=4 state=Consumed transitions=4 consumed=1 nonce=1 execution=unknown cancel=0 reservation_bindings=1 execution_bindings=1
+EVIDENCE G0c-12 unknown_commit=fenced one_consumed independent_reconcile_only=true
+test tests::at45_unknown_commit_only_reconciles_and_writer_is_fenced ... ok
+S1_EVIDENCE F21-0 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F21-0-d92f2607-0c62-45bc-982a-93b70b622db7.json
+S1_EVIDENCE F15-killed D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F15-killed-054e3e41-8c00-4bbb-87c8-9af1dff06918.json
+S1_EVIDENCE F12-0 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F12-0-1ea4ca3a-1340-401b-8ebc-424975b16842.json
+S1_EVIDENCE F16-killed D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F16-killed-8969d212-1317-4dff-86ee-c0a0c4a14171.json
+S1_EVIDENCE F11-0 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F11-0-1f974aaa-b06f-4639-adfa-f78b25a445c2.json
+S1_EVIDENCE F20-boot-mismatch D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F20-boot-mismatch-31ba46cd-4c21-476a-bcde-75b36ce0d842.json
+test store::s::tests::f20_os_boot_and_clock_domain_closed ... ok
+S1_EVIDENCE F24-reconcile-redacted D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F24-reconcile-redacted-88f82a61-b832-4f18-a998-e9b6891a5b76.json
+S1_EVIDENCE F02-0 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F02-0-1394950f-3416-41b4-818a-e5f625c8e054.json
+EVIDENCE G0a-02 recursive=1 rejected_at=statement independent_snapshot_sha256=6610d13cff93166b6794c2c651000f3c0d4066fe60bf5ae6fa30885b37d62273
+EVIDENCE G0b-time utc_equal wall=1100 mono=199 state=Expired
+EVIDENCE G0b-01 recursive=1 rejected_at=statement independent_snapshot_sha256=13efaa98fd12209084bcd8ec078597dc33b1090b236e5a4dbacb3a73b0bf70ee
+test store::s::tests::f08_reserve_postcommit_process_kill ... ok
+test store::s::tests::f07_reserve_precommit_process_kill ... ok
+EVIDENCE G0c-01 recursive=1 rejected_at=statement independent_snapshot_sha256=003158ee6853f47f1e93f4af0be657fcbaa7cb776bb4c7ac2457a2fc7d85079a
+S1_EVIDENCE F17-consume-first D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F17-consume-first-dad0c944-be9c-4aa3-b968-8da5cb17da53.json
+EVIDENCE SQLITE version=3.54.1 source=2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76 omit=1 enable=0 load_function=missing wal/full/fk=verified recursive=1 trusted_schema=0 busy_ms=150 autocheckpoint=1000 threadsafe=1 COMPILER=msvc-1944
+test tests::sqlite_build_omits_extension_loading_and_enforces_writer_pragmas ... ok
+test store::s::tests::f15_consume_precommit_process_kill ... ok
+S1_EVIDENCE F04-collision-retry D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F04-collision-retry-0f80e75a-98b1-4ceb-b346-462e6cd5d92e.json
+test store::s::tests::f16_consume_postcommit_process_kill ... ok
+EVIDENCE G0c-precommit domain_check=corrupt rollback=verified fence=verified independent_snapshot_sha256=26e24749835d0ed0363ee9be495a4f8f3a0b7f7e7d0b3444164fc17410440d1f
+test tests::g0::g0c_writer_domain_check_rejects_valid_sql_with_wrong_transaction_context ... ok
+S1_EVIDENCE F00-control D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F00-control-ea099ff7-3b60-4342-933a-673cc8b76847.json
+test store::s::tests::f24_reconcile_scope_unknown_unavailable_and_redaction ... ok
+test store::s::tests::f00_control_reserve_consume_reconcile ... ok
+EVIDENCE G0a-03 recursive=1 rejected_at=statement independent_snapshot_sha256=6610d13cff93166b6794c2c651000f3c0d4066fe60bf5ae6fa30885b37d62273
+EVIDENCE G0b-02 recursive=1 rejected_at=statement independent_snapshot_sha256=13efaa98fd12209084bcd8ec078597dc33b1090b236e5a4dbacb3a73b0bf70ee
+EVIDENCE G0c-02 recursive=1 rejected_at=statement independent_snapshot_sha256=003158ee6853f47f1e93f4af0be657fcbaa7cb776bb4c7ac2457a2fc7d85079a
+EVIDENCE AT45 fault=reserve-before-commit wal_bytes=218392 sink=false before=[state=Pending transitions=2 consumed=0 nonce=0 execution=none cancel=0 reservation_bindings=0 execution_bindings=0] after=[state=Invalidated transitions=3 consumed=0 nonce=0 execution=none cancel=0 reservation_bindings=0 execution_bindings=0]
+EVIDENCE G0c-10 point=reserve-before-commit independent_reopen=verified reservation_bindings=0 execution_bindings=0
+EVIDENCE G0b-time utc_after wall=1101 mono=199 state=Expired
+EVIDENCE G0a-04 recursive=1 rejected_at=statement independent_snapshot_sha256=6610d13cff93166b6794c2c651000f3c0d4066fe60bf5ae6fa30885b37d62273
+EVIDENCE G0b-03 recursive=1 rejected_at=statement independent_snapshot_sha256=13efaa98fd12209084bcd8ec078597dc33b1090b236e5a4dbacb3a73b0bf70ee
+EVIDENCE G0c-03 recursive=1 rejected_at=statement independent_snapshot_sha256=003158ee6853f47f1e93f4af0be657fcbaa7cb776bb4c7ac2457a2fc7d85079a
+test tests::integrity_schema_and_version_fail_closed_without_reinitializing ... ok
+EVIDENCE G0b-time mono_equal wall=1099 mono=200 state=Expired
+EVIDENCE G0a-05 recursive=1 rejected_at=statement independent_snapshot_sha256=6610d13cff93166b6794c2c651000f3c0d4066fe60bf5ae6fa30885b37d62273
+S1_EVIDENCE F01-1 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F01-1-f02c9a51-39f8-495d-ba1c-479c6cdffe35.json
+EVIDENCE G0b-04 recursive=1 rejected_at=statement independent_snapshot_sha256=13efaa98fd12209084bcd8ec078597dc33b1090b236e5a4dbacb3a73b0bf70ee
+EVIDENCE AT36/45 schema=1->2->3 old_grant=invalidated archive=read_only archived_reactivation=denied live=consumed
+EVIDENCE G0c-14 archived_reactivation=denied live=consumed independent_reader=verified
+EVIDENCE G0c-04 recursive=1 rejected_at=commit independent_snapshot_sha256=003158ee6853f47f1e93f4af0be657fcbaa7cb776bb4c7ac2457a2fc7d85079a
+test tests::migration_and_archive_preserve_history_and_never_restore_active_grants ... ok
+S1_EVIDENCE F09-Quota D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F09-Quota-2fe32961-a2c6-4bf2-8024-89b238b93b55.json
+EVIDENCE G0a-06 recursive=1 rejected_at=statement independent_snapshot_sha256=6610d13cff93166b6794c2c651000f3c0d4066fe60bf5ae6fa30885b37d62273
+EVIDENCE G0b-05 recursive=1 rejected_at=statement independent_snapshot_sha256=13efaa98fd12209084bcd8ec078597dc33b1090b236e5a4dbacb3a73b0bf70ee
+EVIDENCE G0c-08 recursive=1 rejected_at=statement independent_snapshot_sha256=003158ee6853f47f1e93f4af0be657fcbaa7cb776bb4c7ac2457a2fc7d85079a
+EVIDENCE G0b-time mono_after wall=1099 mono=201 state=Expired
+EVIDENCE AT45 database_pairs=64 legal=15 rejected=49
+test tests::at45_database_rejects_all_49_illegal_state_pairs ... ok
+EVIDENCE AT45 fault=consume-before-audit wal_bytes=271952 sink=false before=[state=Reserved transitions=3 consumed=0 nonce=1 execution=none cancel=0 reservation_bindings=1 execution_bindings=0] after=[state=Invalidated transitions=4 consumed=0 nonce=1 execution=none cancel=0 reservation_bindings=1 execution_bindings=0]
+EVIDENCE G0c-10 point=consume-before-audit independent_reopen=verified reservation_bindings=1 execution_bindings=0
+S1_EVIDENCE F06-Quota-before D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F06-Quota-before-6a6701df-ad15-4cda-852e-f054fb18bec0.json
+EVIDENCE G0a-07 recursive=1 rejected_at=statement independent_snapshot_sha256=6610d13cff93166b6794c2c651000f3c0d4066fe60bf5ae6fa30885b37d62273
+EVIDENCE G0b-06 recursive=1 rejected_at=statement independent_snapshot_sha256=13efaa98fd12209084bcd8ec078597dc33b1090b236e5a4dbacb3a73b0bf70ee
+S1_EVIDENCE F14-Execution-before D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F14-Execution-before-04046351-5c94-4ebf-8491-e2038f2899d9.json
+EVIDENCE G0c-05 recursive=1 rejected_at=statement independent_snapshot_sha256=47e02f4b635d31f505648ce95a03486a5a53f2ff37d2dda24c2fc3bf90085c76
+S1_EVIDENCE F22-live-history D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F22-live-history-b9bb6819-40e9-44f5-a0ba-2b33810172d5.json
+S1_EVIDENCE F22-old-backup D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F22-old-backup-027920f8-6cf7-4dbf-b6fe-dd4474b06ee5.json
+test store::s::tests::f22_old_backup_and_lineage_lock ... ok
+EVIDENCE G0b-time rollback_equal wall=900 mono=200 state=Expired
+EVIDENCE G0a-08 recursive=1 rejected_at=statement independent_snapshot_sha256=6610d13cff93166b6794c2c651000f3c0d4066fe60bf5ae6fa30885b37d62273
+EVIDENCE G0b-08 recursive=1 rejected_at=statement independent_snapshot_sha256=13efaa98fd12209084bcd8ec078597dc33b1090b236e5a4dbacb3a73b0bf70ee
+S1_EVIDENCE F06-Quota-after D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F06-Quota-after-5f6d42ac-7754-4bc7-84c7-5e536a04dbd1.json
+EVIDENCE G0c-06 recursive=1 rejected_at=commit independent_snapshot_sha256=47e02f4b635d31f505648ce95a03486a5a53f2ff37d2dda24c2fc3bf90085c76
+S1_EVIDENCE F05-1 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F05-1-0fbb0fc1-d331-4837-8250-f7d60bfa5d6d.json
+S1_EVIDENCE F21-1 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F21-1-0e47479c-207b-49c1-af55-8f4ad7337c27.json
+S1_EVIDENCE F12-1 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F12-1-1b985413-169f-4695-8a68-311dbca23219.json
+S1_EVIDENCE F14-Execution-after D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F14-Execution-after-77f82489-0727-4db6-b21a-5db25b1452e5.json
+EVIDENCE G0a-09 recursive=1 rejected_at=statement independent_snapshot_sha256=6610d13cff93166b6794c2c651000f3c0d4066fe60bf5ae6fa30885b37d62273
+EVIDENCE G0b-07 recursive=1 rejected_at=statement independent_snapshot_sha256=9a1a4b7b00b35d41921d2b1645f49a890325d6c3d2f9717ede617d9fb32f0cb4
+test tests::g0::g0b_deadline_columns_are_written_once_and_are_null_safe ... ok
+S1_EVIDENCE F11-1 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F11-1-fc5bfec8-5435-43a1-a2fd-4358b0c9a0ac.json
+EVIDENCE G0b-time rollback_after wall=900 mono=201 state=Expired
+S1_EVIDENCE F23 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F23-migration-rollback.json
+EVIDENCE G0c-07 recursive=1 rejected_at=statement independent_snapshot_sha256=47e02f4b635d31f505648ce95a03486a5a53f2ff37d2dda24c2fc3bf90085c76
+EVIDENCE G0b-11 rollback_not_extended=verified
+EVIDENCE G0b-12 monotonic_equal_and_after=expired_no_execution
+test tests::g0::g0b_wall_and_monotonic_boundaries_are_observed_from_disk ... ok
+S1_EVIDENCE F02-1 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F02-1-4b66705a-ee88-49a2-8f51-5a71dd77ed75.json
+EVIDENCE G0a-09-decision-unique recursive=1 rejected_at=statement independent_snapshot_sha256=6610d13cff93166b6794c2c651000f3c0d4066fe60bf5ae6fa30885b37d62273
+EVIDENCE AT45 fault=consume-before-commit wal_bytes=271952 sink=false before=[state=Reserved transitions=3 consumed=0 nonce=1 execution=none cancel=0 reservation_bindings=1 execution_bindings=0] after=[state=Invalidated transitions=4 consumed=0 nonce=1 execution=none cancel=0 reservation_bindings=1 execution_bindings=0]
+EVIDENCE G0c-10 point=consume-before-commit independent_reopen=verified reservation_bindings=1 execution_bindings=0
+EVIDENCE G0c-09 recursive=1 rejected_at=statement independent_snapshot_sha256=47e02f4b635d31f505648ce95a03486a5a53f2ff37d2dda24c2fc3bf90085c76
+S1_EVIDENCE F19-rotation D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F19-rotation-3339bea6-7a5d-4558-876f-13e158abe0de.json
+S1_EVIDENCE F01-2 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F01-2-b1484d83-3832-440a-9230-87bb969cb2e4.json
+EVIDENCE G0a-01 recursive=0 rejected_at=statement independent_snapshot_sha256=6610d13cff93166b6794c2c651000f3c0d4066fe60bf5ae6fa30885b37d62273
+S1_EVIDENCE F17-revoke-first D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F17-revoke-first-bc5b2236-84ba-410a-a441-7728df98b263.json
+EVIDENCE G0c-09-execution recursive=1 rejected_at=statement independent_snapshot_sha256=47e02f4b635d31f505648ce95a03486a5a53f2ff37d2dda24c2fc3bf90085c76
+S1_EVIDENCE F09-CommitUnknown D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F09-CommitUnknown-221c3ac5-4f63-4305-8843-ae5ea278bc9b.json
+EVIDENCE G0a-02 recursive=0 rejected_at=statement independent_snapshot_sha256=6610d13cff93166b6794c2c651000f3c0d4066fe60bf5ae6fa30885b37d62273
+EVIDENCE G0c-09-sealed-execution recursive=1 rejected_at=statement independent_snapshot_sha256=dba91ada68e258750679a440ba990b2271c69de05df2fff6e27a9ef676d4515c
+S1_EVIDENCE F04-two-collisions D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F04-two-collisions-4f9ea25a-d41a-4dde-89b8-23924e7c0010.json
+EVIDENCE G0a-03 recursive=0 rejected_at=statement independent_snapshot_sha256=6610d13cff93166b6794c2c651000f3c0d4066fe60bf5ae6fa30885b37d62273
+EVIDENCE G0c-worker-audit recursive=1 rejected_at=commit independent_snapshot_sha256=dba91ada68e258750679a440ba990b2271c69de05df2fff6e27a9ef676d4515c
+EVIDENCE G0a-04 recursive=0 rejected_at=statement independent_snapshot_sha256=6610d13cff93166b6794c2c651000f3c0d4066fe60bf5ae6fa30885b37d62273
+EVIDENCE AT45 fault=response-before-send wal_bytes=317272 sink=false before=[state=Consumed transitions=4 consumed=1 nonce=1 execution=unknown cancel=0 reservation_bindings=1 execution_bindings=1] after=[state=Consumed transitions=4 consumed=1 nonce=1 execution=unknown cancel=0 reservation_bindings=1 execution_bindings=1]
+EVIDENCE G0c-10 point=response-before-send independent_reopen=verified reservation_bindings=1 execution_bindings=1
+EVIDENCE G0c-13 recursive=1 rejected_at=statement independent_snapshot_sha256=f6275f9e949cff736fe3165e77eae98d355607f58bd9d530eab692dd0e5ca215
+test tests::g0::g0c_supported_raw_writes_require_all_companions ... ok
+EVIDENCE G0a-05 recursive=0 rejected_at=statement independent_snapshot_sha256=6610d13cff93166b6794c2c651000f3c0d4066fe60bf5ae6fa30885b37d62273
+S1_EVIDENCE F06-G0Reservation-before D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F06-G0Reservation-before-470afe4f-10b2-426f-8368-ff6f0f0b435f.json
+EVIDENCE G0a-06 recursive=0 rejected_at=statement independent_snapshot_sha256=6610d13cff93166b6794c2c651000f3c0d4066fe60bf5ae6fa30885b37d62273
+S1_EVIDENCE F23-migration-commit-confirmation-lost D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F23-migration-commit-confirmation-lost-f46563b3-aba4-4c02-b0cd-709d23d27e4a.json
+test store::s::tests::f23_v3_v4_schema_and_independent_rollback ... ok
+EVIDENCE G0a-07 recursive=0 rejected_at=statement independent_snapshot_sha256=6610d13cff93166b6794c2c651000f3c0d4066fe60bf5ae6fa30885b37d62273
+S1_EVIDENCE F14-Launch-before D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F14-Launch-before-0319a7f7-dab2-44b7-8258-84f0671008a6.json
+S1_EVIDENCE F05-2 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F05-2-aa96d3ff-15bc-44f3-9475-ad1bed430690.json
+test store::s::tests::f05_stale_candidate_rechecks_writer_state ... ok
+EVIDENCE G0a-08 recursive=0 rejected_at=statement independent_snapshot_sha256=6610d13cff93166b6794c2c651000f3c0d4066fe60bf5ae6fa30885b37d62273
+S1_EVIDENCE F21-2 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F21-2-4852d882-9773-47dc-bf48-1a27204a54ca.json
+EVIDENCE G0a-09 recursive=0 rejected_at=statement independent_snapshot_sha256=6610d13cff93166b6794c2c651000f3c0d4066fe60bf5ae6fa30885b37d62273
+S1_EVIDENCE F19-rule-version-history D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F19-rule-version-history-93e712f3-b124-4462-85e6-0a143d208a9b.json
+S1_EVIDENCE F06-G0Reservation-after D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F06-G0Reservation-after-63f496f9-b4de-40c4-bafb-e94bb16683b8.json
+S1_EVIDENCE F12-2 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F12-2-0bea61f5-518b-4b6c-9b3b-1d4a4a73bea0.json
+test store::s::tests::f19_restart_rotation_history_and_quota ... ok
+EVIDENCE G0a-09-decision-unique recursive=0 rejected_at=statement independent_snapshot_sha256=6610d13cff93166b6794c2c651000f3c0d4066fe60bf5ae6fa30885b37d62273
+S1_EVIDENCE F02-2 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F02-2-924fc335-34ac-4aab-8cbe-153ca41de6e7.json
+EVIDENCE G0a-10 legal_create=durable independent_snapshot_sha256=f5b6f35ddbb87d8794dd46a9dcc8e19315efc9ab622d3d60ca6caaa93da7846a
+test tests::g0::g0a_immutable_history_with_recursive_triggers_on_and_off ... ok
+EVIDENCE AT45 fault=launch-before-marker wal_bytes=317272 sink=false before=[state=Consumed transitions=4 consumed=1 nonce=1 execution=unknown cancel=0 reservation_bindings=1 execution_bindings=1] after=[state=Consumed transitions=4 consumed=1 nonce=1 execution=unknown cancel=0 reservation_bindings=1 execution_bindings=1]
+EVIDENCE G0c-10 point=launch-before-marker independent_reopen=verified reservation_bindings=1 execution_bindings=1
+S1_EVIDENCE F11-2 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F11-2-da0f055a-83be-4b34-ad42-b9b20e6b5f6c.json
+S1_EVIDENCE F14-Launch-after D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F14-Launch-after-7a5fb8df-a033-4210-8314-24adb0029f73.json
+S1_EVIDENCE F09-real-busy D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F09-real-busy-ff8760dd-4289-4191-9fe5-9c316a53c03f.json
+S1_EVIDENCE F17-reserve-egress-revoked D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F17-reserve-egress-revoked-3c13dd90-b79d-4a0e-949b-269c756dcb7a.json
+S1_EVIDENCE F01-3 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F01-3-6e98b7a8-06e9-4601-ba2a-a7b9ddffd8bf.json
+test store::s::tests::f01_approval_missing_version_source_cross_grant ... ok
+EVIDENCE AT45 fault=launch-after-marker wal_bytes=317272 sink=true before=[state=Consumed transitions=4 consumed=1 nonce=1 execution=unknown cancel=0 reservation_bindings=1 execution_bindings=1] after=[state=Consumed transitions=4 consumed=1 nonce=1 execution=unknown cancel=0 reservation_bindings=1 execution_bindings=1]
+EVIDENCE G0c-10 point=launch-after-marker independent_reopen=verified reservation_bindings=1 execution_bindings=1
+test tests::at45_process_crashes_at_reserve_consume_audit_response_and_launch ... ok
+S1_EVIDENCE F04-id-conflicts D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F04-id-conflicts-0aefc66a-cda0-4101-bbe9-800bced49f75.json
+test store::s::tests::f04_nonce_collision_bound_and_request_conflicts ... ok
+S1_EVIDENCE F06-Nonce-before D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F06-Nonce-before-f47fd2ef-18c7-481f-aea0-836fb65b6c2a.json
+S1_EVIDENCE F21-after-marker D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F21-after-marker-87f53b7b-b3fb-4565-b803-162c0387c9ec.json
+S1_EGRESS F17 competing_take_delivered=false
+S1_EVIDENCE F02-3 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F02-3-72431f6b-6735-4a96-84b0-23fae81537ee.json
+test store::s::tests::f02_rule_version_revocation_expiry_no_downgrade ... ok
+S1_EVIDENCE F12-3 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F12-3-10059545-8591-4174-b10c-bfacc613bab6.json
+S1_EVIDENCE F14-Facts-before D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F14-Facts-before-2e81bba6-ec36-4ddd-808b-14ddb03bc195.json
+S1_EVIDENCE F06-Nonce-after D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F06-Nonce-after-06166d39-5bbf-4d8c-a670-cbc4e5977084.json
+S1_EVIDENCE F09-real-commit-error D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F09-real-commit-error-0929c55d-fd94-4b50-90f8-54981ffdd797.json
+test store::s::tests::f09_storage_busy_full_and_commit_unknown ... ok
+S1_EVIDENCE F17-egress-race D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F17-egress-race-1ef6676e-15ab-4727-926e-e7e48dea06f3.json
+test store::s::tests::f17_revoke_and_response_take_order ... ok
+S1_EVIDENCE F11-3 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F11-3-45b2d358-0ee6-4515-bf5c-a38fb7c59606.json
+S1_EVIDENCE F14-Facts-after D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F14-Facts-after-6084a1ee-9a4a-4b99-af6b-984132b4dc0e.json
+S1_EVIDENCE F21-after-db-commit D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F21-after-db-commit-aeb5f023-598f-4bdb-b44c-d47ca9f943d8.json
+S1_EVIDENCE F06-Reservation-before D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F06-Reservation-before-ce07d0f2-7968-4453-9ecc-9496bc3f5e0e.json
+test store::s::tests::f21_fence_missing_replaced_and_ahead ... ok
+S1_EVIDENCE F12-4 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F12-4-257deed9-4f4f-437e-8326-cedf53294fcb.json
+S1_EVIDENCE F06-Reservation-after D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F06-Reservation-after-cea8a04c-f55f-4fa6-b4f2-db8aceee7433.json
+S1_EVIDENCE F14-G0Audit-before D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F14-G0Audit-before-17dce927-d727-40f8-9155-571b4e67d456.json
+S1_EVIDENCE F11-4 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F11-4-8cfeba33-7dd2-45b1-9336-277bfed2ae3e.json
+S1_EVIDENCE F14-G0Audit-after D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F14-G0Audit-after-4563d9bd-ba69-40d5-8807-c1831d311dfe.json
+S1_EVIDENCE F06-State-before D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F06-State-before-d2fa9a54-7f1d-4b38-98dd-89463f46830e.json
+S1_EVIDENCE F12-5 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F12-5-bbe18b03-499f-44a3-bf2e-6abb389b3cee.json
+test store::s::tests::f12_dual_deadlines_clock_errors_and_late_response ... ok
+S1_EVIDENCE F06-State-after D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F06-State-after-279a8851-407f-433b-a381-f60886c1c6d9.json
+S1_EVIDENCE F11-5 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F11-5-6db317cf-7dd9-4fe8-a332-679c9044be20.json
+S1_EVIDENCE F14-Audit-before D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F14-Audit-before-0fdfd582-2468-4d90-902f-112134adc17d.json
+S1_EVIDENCE F14-Audit-after D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F14-Audit-after-3dd233c1-c265-4fb0-b498-e09b84dd2f16.json
+S1_EVIDENCE F06-G0Audit-before D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F06-G0Audit-before-e0e517bc-0c84-41b4-8134-1b9e075749c1.json
+S1_EVIDENCE F06-G0Audit-after D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F06-G0Audit-after-7b8aa8a4-ee82-45c3-97ca-2f2281c67e14.json
+S1_EVIDENCE F11-6 D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F11-6-5d2ad87c-7a79-4eb5-8c1b-2f08f3a56f4a.json
+test store::s::tests::f11_final_macs_peer_and_snapshot ... ok
+S1_EVIDENCE F14-Receipt-before D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F14-Receipt-before-84aeb8c2-db5f-42ad-b529-fbdd0981aa58.json
+S1_EVIDENCE F06-Audit-before D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F06-Audit-before-7d4683eb-b4d8-4ae2-8420-5b3d167ef709.json
+S1_EVIDENCE F14-Receipt-after D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F14-Receipt-after-ef58f17f-9a68-4cac-82b9-c7efb7673fe4.json
+S1_EVIDENCE F06-Audit-after D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F06-Audit-after-bdf38e59-e3c7-4579-9c25-4817a6c13c0f.json
+S1_EVIDENCE F14-BeforeCommit-before D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F14-BeforeCommit-before-8df71707-4615-406c-883b-fa45b91b4670.json
+S1_EVIDENCE F06-Receipt-before D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F06-Receipt-before-1e1d1d6d-21d9-4da5-817e-2efed054240d.json
+S1_EVIDENCE F14-BeforeCommit-after D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F14-BeforeCommit-after-12424a18-28de-409c-8e62-01e74fc3c1e6.json
+test store::s::tests::f14_consume_every_write_rolls_back ... ok
+S1_EVIDENCE F06-Receipt-after D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F06-Receipt-after-0ea0c0bc-b904-4f82-a36f-b3540f49c4c7.json
+S1_EVIDENCE F06-BeforeCommit-before D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F06-BeforeCommit-before-e8156423-cc58-4ab3-aec2-85f41e0d5b4f.json
+S1_EVIDENCE F06-BeforeCommit-after D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F06-BeforeCommit-after-78247bbe-bd6d-4ebd-b975-df187ca34c60.json
+test store::s::tests::f06_reserve_every_write_rolls_back ... ok
+S1_EVIDENCE F13-100-consumers D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F13-100-consumers-76556829-cbd4-45f6-bd04-56e3b0501836.json
+test store::s::tests::f13_hundred_same_nonce_consumers ... ok
+S1_EVIDENCE F03-100-last-quota D:\AgentGuard\.work\audit-2026-12-04\observe\s1-observations\F03-100-last-quota-25dc8c87-565e-4c86-8f22-e11187fda817.json
+test store::s::tests::f03_hundred_requests_last_quota ... ok
+
+test result: ok. 53 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 52.48s
+
+   Doc-tests agentguard_synthetic_ledger
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

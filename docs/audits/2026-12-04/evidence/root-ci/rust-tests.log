@@ -1,0 +1,58 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 14 tests
+test map_order_is_stable_but_unicode_paths_and_arrays_remain_exact ... ok
+test parser_rejects_ambiguous_numbers_unicode_and_duplicate_keys ... ok
+test domains_and_changed_values_invalidate_mac ... ok
+test parser_and_encoder_enforce_resource_budgets ... ok
+test twenty_one_cross_language_vectors_match_bytes_frames_and_macs ... ok
+test response_errors_do_not_echo_sensitive_arguments ... ok
+test methods_are_pinned_to_authenticated_role_and_no_authorization_exists ... ok
+test sequences_challenges_and_source_duplicates_are_bounded ... ok
+test generic_argument_limits_and_unicode_character_lengths_follow_schema ... ok
+test adapter_protected_fields_and_handle_integers_are_rejected ... ok
+test all_65_fixtures_match_frozen_schemas ... ok
+test formats_unknown_major_and_security_extensions_are_rejected ... ok
+test eight_legacy_records_migrate_without_authority_and_preserve_source_digest ... ok
+test every_grant_state_pair_matches_contract ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.27s
+     Running unittests src\lib.rs (target\debug\deps\agentguard_core-1bdcfeab3e325334.exe)
+     Running unittests src\main.rs (target\debug\deps\agentguard_core-ad54c14e27a70544.exe)
+     Running unittests src\probe.rs (target\debug\deps\agentguard_probe-c0640871c87c463a.exe)
+     Running unittests src\lib.rs (target\debug\deps\agentguard_protocol-a0b355a2c4c8122b.exe)
+     Running tests\contracts.rs (target\debug\deps\contracts-07203084da34da5d.exe)
+   Doc-tests agentguard_core
+   Doc-tests agentguard_protocol
