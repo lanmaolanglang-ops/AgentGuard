@@ -30,7 +30,7 @@ try {
 }
 ```
 
-CI 的对应缓存位于 `${{ runner.temp }}/agentguard-npm-cache`。这是 `2244e325` 完整 CI 在 `ui-install` 出现 ENOTCACHED 后加入的准备修复，尚无包含该修复的同提交完整验收结果；不得去掉 `--offline` 或忽略安装失败。验证程序不读取真实 Agent 会话。
+CI 在依赖准备步骤用 `$env:RUNNER_TEMP` 建立对应缓存，并写入 `GITHUB_ENV` 供后续步骤继承。`cafbee8` 曾将 `runner.temp` 用在不支持该 context 的 job.env，平台在任何 job 启动前拒绝；此配置错误已修正，不能将该次运行计作执行过测试。这是 `2244e325` 完整 CI 在 `ui-install` 出现 ENOTCACHED 后加入的准备修复，尚无包含该修复的同提交完整验收结果；不得去掉 `--offline` 或忽略安装失败。验证程序不读取真实 Agent 会话。
 
 本机已核验的 Python 解释器为 `D:\AgentGuard\.venv\Scripts\python.exe`，版本 3.14.6，已包含 `requirements-ci.lock` 的依赖。默认 `D:\python\python.exe` 缺少 jsonschema，不应直接代替。提交候选并确认工作区干净后，在候选工作区执行：
 

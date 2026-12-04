@@ -13,7 +13,6 @@ jobs:
     env:
       RUSTUP_TOOLCHAIN: '1.97.1'
       PYTHONUTF8: '1'
-      NPM_CONFIG_CACHE: ${{ runner.temp }}/agentguard-npm-cache
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -29,6 +28,8 @@ jobs:
       - name: Locked validation and build dependencies
         shell: pwsh
         run: |
+          $env:NPM_CONFIG_CACHE = Join-Path $env:RUNNER_TEMP 'agentguard-npm-cache'
+          "NPM_CONFIG_CACHE=$env:NPM_CONFIG_CACHE" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
           python -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: -r requirements-ci.lock
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo fetch --locked

@@ -23,8 +23,8 @@
     "observe_security_audit": "Observe productization, native Tauri UI, GUI validation"
   },
   "blockers": [
-    "Latest verified integrated CI 47288986362 failed ui-install: locked vite-8.4.1.tgz was unavailable in the offline cache; the subsequent cache-preparation fix has no same-commit integrated acceptance evidence yet.",
-    "No single final committed candidate has passed the full integrated pipeline, original historical wrappers, native product GUI and same-HEAD clean-room reproduction with verified remote artifacts."
+    "No single final committed candidate has passed full local and remote integrated acceptance with original historical wrappers and clean-room reproduction.",
+    "cafbee8 full CI 47301610239 rejected runner.temp in job.env before creating any jobs. Runtime cache initialization via RUNNER_TEMP/GITHUB_ENV is fixed locally and requires a new committed run."
   ],
   "formal_accepted_nodes": [
     "I01",
@@ -37,7 +37,7 @@
   ],
   "formal_agent_level": "L0",
   "next_actions": [
-    "freeze all reviewed candidate sources, then run the complete same-commit local and remote acceptance",
+    "commit runtime npm-cache environment initialization and rerun complete same-commit local and remote acceptance",
     "freeze and commit all released candidate sources after final CI/independent review",
     "run tools/verify_completion.py --historical --clean-room from clean committed candidate",
     "verify candidate remote CI conclusion and commit identity; update 27-node/46-AT acceptance mapping from final evidence",
@@ -69,7 +69,8 @@
     "core_ui_canary": ".work/completion/audit-canary-native-4/native.json: PASS 18/18; same-record five-field canary DB/post-shutdown/reopened/UI/export scans PASS, nine authority tables zero; exact actual four artifacts pass validate_audit_canary; Core SHA256 3a4e83e285300422d6d9e437f2d8686429c4d4b4ab1f32327790432930a81a21. WAL 0 bytes after normal checkpoint.",
     "ui_gap_contract": ".work/completion/ui-gap-contract-20/playwright.json: 20/20 PASS, no unexpected/flaky/skipped; SHA256 2751f5a6ae5bd38eef91aeaad3d26f75a833b7239b61af6253b06f01ba20184f",
     "packaging_canary": "13 packaging tests PASS, including content/hash/session/ingest/source-sequence/history-boundary tamper rejection; actual native-4 artifacts validated against the same rules.",
-    "strict_cancel_contract": ".work/completion/cancel-contract-process-1/summary.json: 4/4 PASS; Core SHA256 8f81e670324d7ef18d83edd663c9ae540aefffc4e03f2b6d057cc86a586ea007. Six unit tests, fmt and strict workspace/all-targets Clippy PASS; independent read-only review found no remaining blocking defect. Final full regression pending."
+    "strict_cancel_contract": ".work/completion/cancel-contract-process-1/summary.json: 4/4 PASS; Core SHA256 8f81e670324d7ef18d83edd663c9ae540aefffc4e03f2b6d057cc86a586ea007. Six unit tests, fmt and strict workspace/all-targets Clippy PASS; independent read-only review found no remaining blocking defect. Final full regression pending.",
+    "cafbee8_invalid_ci": "Remote 47301610239: workflow syntax/expressions rejected at line 16 runner.temp, jobs=0, artifacts=0; no tests ran. Local .work/completion/cafbee8cd877-06d34902/interruption.json records deliberate stop after first-batch PASS. This is not final candidate evidence."
   },
   "disclosures": [
     "Heartbeat confirms only its authenticated channel health; a stalled business thread with live lease thread remains bounded by absolute 120-second deadline.",
