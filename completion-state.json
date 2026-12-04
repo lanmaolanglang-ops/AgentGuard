@@ -3,7 +3,7 @@
   "branch": "codex/p1a-completion",
   "baseline_commit": "f379dad",
   "objective": "P1-A integrated completion under unchanged frozen acceptance contracts",
-  "status": "in_progress_remote_native_cli_diagnosis",
+  "status": "in_progress_control_connection_fix_acceptance",
   "tasks": {
     "T01": "integration worktree created; I04 merged into S1; Observe and audit/source evidence saved in local commit",
     "T02": "6ce55e8 full local historical wrappers and same-HEAD clean-room PASS; independently verified 609 outer members and nested historical/reproduction archives. Remote full acceptance still blocked at native CLI negative case.",
@@ -13,7 +13,7 @@
     "T06": "6ce55e8 local original and clean-room: 20 browser, 4 native unit, 18 actual native GUI PASS. Same SHA remote native fails parsing untrusted CLI empty stdout after first three checks; process facts instrumentation added without relaxing assertions.",
     "T07": "6ce55e8 full local and clean-room process lifecycle PASS; original local withheld heartbeat observed stop 3091 ms including control IPC. Full remote product GUI acceptance pending.",
     "T08": "6ce55e8 local original/clean-room and remote: Observe 27 tests, 1248 schema checks, zero invalid, 6 native GUI checks PASS. Real-client certification remains untested.",
-    "T09": "6ce55e8 complete local PASS including original historical wrappers and clean-room; ZIP a0d3ea46f27479622f52e84c6eb08a7d38d7ec46dc4f6ea5619a308315c74b90 independently verified. Remote run 47302110394 FAIL at product-gui after 27 PASS gates; historical/clean-room NOT RUN. No final P1-A PASS.",
+    "T09": "97e83f8 complete local historical/clean-room PASS; remote FAIL control_connect. Deterministic connection contention reproduced and minimally repaired; new candidate full local/remote acceptance pending.",
     "T10": "read-only preflight completed; no verified VM rollback environment, I02-B/I07-A NOT-TESTED"
   },
   "owners": {
@@ -23,8 +23,8 @@
     "observe_security_audit": "Observe productization, native Tauri UI, GUI validation"
   },
   "blockers": [
-    "Remote native untrusted CLI negative case failed on 6ce55e8; original child process status/stderr were not retained, so transport root cause is unresolved.",
-    "No candidate has complete passing local and remote acceptance plus final artifact review."
+    "97e83f8 full local PASS but remote 47307641864 failed with control_connect before untrusted-parent denial; local eight-client competition reproduced the stale endpoint retry defect.",
+    "Control endpoint refresh and atomic manifest sharing fix passed focused tests; complete same-commit local/remote acceptance and final artifact review are pending."
   ],
   "formal_accepted_nodes": [
     "I01",
@@ -37,10 +37,9 @@
   ],
   "formal_agent_level": "L0",
   "next_actions": [
-    "capture exact native untrusted CLI process facts and reproduce the remote failure without weakening ui_image_mismatch assertions",
-    "fix any identified transport or harness defect and freeze a committed candidate",
-    "run complete same-commit local and remote historical/clean-room acceptance",
-    "update 27-node/46-AT matrix and eight dimensions only after final evidence adjudication",
+    "freeze reviewed connection fix in a new commit",
+    "run full local and remote historical/clean-room acceptance including all 27 process groups",
+    "adjudicate 27-node/46-AT matrix against final same-commit evidence",
     "produce final reviewed runtime package, privacy receipt, hashes and integration PR"
   ],
   "diagnostic_evidence": {
@@ -78,7 +77,17 @@
       "result": "PASS; 609 member hashes and nested historical/clean-room validated; package --check PASS"
     },
     "6ce55e8_remote_native_failure": ".work/completion/ci-47302110394/analysis.json: exact head/dirty=false, platform digest and 605 member hashes verified; native JSON.parse at line 135 on untrusted CLI stdout failed. Exit/status/stderr absent; root cause unresolved.",
-    "6ce55e8_relocated_package": ".work/completion/6ce55e8-relocated-diagnostic/summary.json: 9/9 PASS, sibling Core discovered without override, real fixed denial, clean shutdown, runtime bytes unchanged. Diagnostic candidate only; remote failed."
+    "6ce55e8_relocated_package": ".work/completion/6ce55e8-relocated-diagnostic/summary.json: 9/9 PASS, sibling Core discovered without override, real fixed denial, clean shutdown, runtime bytes unchanged. Diagnostic candidate only; remote failed.",
+    "97e83f8_local_complete": {
+      "archive": ".work/completion/97e83f880d57-fc6ec847.zip",
+      "sha256": "086c74e5e69fd90823f97aa58e5cd210e2ac106018a65841c58e67a2d7d39608",
+      "audit": ".work/completion/97-local-complete-audit.json",
+      "result": "PASS; 32 gates, 610 outer / 603 clean-room / 247 historical member hashes; original 26 process groups"
+    },
+    "97e83f8_remote_failure": ".work/completion/ci-47307641864/analysis.json: 27 gates PASS then product-gui FAIL; untrusted CLI exit 1 after 10189ms with control_connect. Platform digest and all 606 members verified. No historical/clean-room execution.",
+    "control_connection_before": ".work/completion/control-contention-97e83f8/summary.json: 8 simultaneous actual status clients, 5 PASS and 3 control_connect failures at 10120ms; successful requests stair-stepped by 2 seconds.",
+    "control_connection_after": ".work/completion/control-connection-regression/summary.json: new 8-client group and original protocol group PASS, requests167-808ms, no ledger changes/Launch, normal shutdown. Two Rust regressions and strict workspace Clippy PASS. Complete suite now requires 27 process groups.",
+    "control_connection_native": ".work/completion/native-control-connection-fix/native.json: 18/18 PASS on initial connect_once fix; subsequent manifest sharing/deadline change requires full new candidate rerun."
   },
   "disclosures": [
     "Heartbeat confirms only its authenticated channel health; a stalled business thread with live lease thread remains bounded by absolute 120-second deadline.",
@@ -86,7 +95,7 @@
     "UI supply-chain review occurred after initial prototype execution; reviewed fixed candidate verification remains required.",
     "2244e325 diagnostic and integrated runs have different verified binary hashes; each result belongs to its own artifact. Neither covers subsequent cache, canary or other worktree changes."
   ],
-  "last_verified_remote_head": "6ce55e8920d4c4b8521a81d80358936c4f30b1c2",
+  "last_verified_remote_head": "97e83f880d575bd254349f459de475bfea7d9700",
   "final_p1a_pass": false,
   "engineering_milestone_commit": "d62171b"
 }

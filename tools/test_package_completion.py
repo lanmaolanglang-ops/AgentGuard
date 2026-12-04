@@ -137,6 +137,7 @@ class PackagingBoundaries(unittest.TestCase):
         evidence = binary_evidence(core_hash, ui_hash)
         checks = evidence["core-processes/summary.json"]["checks"]
         for replacement in (checks[:1], checks[:-1] + [checks[0]], [{"status": "PASS"}],
+                            [row for row in checks if row['id'] != 'control-connection-contention'],
                             [{**row, "id": "unknown"} if i == 0 else row for i, row in enumerate(checks)]):
             changed = deepcopy(evidence)
             changed["core-processes/summary.json"]["checks"] = replacement

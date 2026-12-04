@@ -211,7 +211,7 @@ impl ClientChannel {
     pub async fn connect(name: &str, parent: u32, role: &str) -> Result<Self> {
         windows::validate_pipe_name(name)?;
         let deadline = tokio::time::Instant::now() + Duration::from_secs(8);
-        let mut pipe = loop {
+        let pipe = loop {
             match ClientOptions::new().open(name) {
                 Ok(p) => break p,
                 Err(_) if tokio::time::Instant::now() < deadline => {
@@ -220,6 +220,16 @@ impl ClientChannel {
                 Err(_) => return Err(error("connect")),
             }
         };
+        Self::authenticate(pipe, parent, role).await
+    }
+    /// A control endpoint is retired after one accepted connection. Its caller
+    /// must reread the manifest after a failed open, not wait on that old name.
+    pub async fn connect_once(name: &str, parent: u32, role: &str) -> Result<Self> {
+        windows::validate_pipe_name(name)?;
+        let pipe = checked(ClientOptions::new().open(name), "connect")?;
+        Self::authenticate(pipe, parent, role).await
+    }
+    async fn authenticate(mut pipe: NamedPipeClient, parent: u32, role: &str) -> Result<Self> {
         let own = windows::Identity::capture(std::process::id())?;
         let actual = windows::server_pid(&pipe)?;
         let peer = windows::Identity::capture(actual)?;

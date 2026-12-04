@@ -4,6 +4,7 @@ import argparse, ctypes, hashlib, json, os, shutil, sqlite3, subprocess, tempfil
 from concurrent.futures import ThreadPoolExecutor
 from ctypes import wintypes
 from pathlib import Path
+from threading import Barrier
 
 ROOT = Path(__file__).resolve().parents[1]
 EXE = ROOT / 'target/debug/agentguard-core.exe'
@@ -158,6 +159,67 @@ def normal(out):
         assert len(records)==1 and records[0]['reconciliation']['result']['execution_state']=='succeeded',records
         assert not records[0]['reconciliation']['authorization_available']; assert_consumed(recovered.snapshot('reopened'),'succeeded')
     return {'held_object_protected':True,'shutdown_preserves_success':True,'restart_history_only':True,'read_syscall_independently_proven':False}
+
+def control_connection_contention(out):
+    count=8; attempts=[]
+    with Core(out) as core:
+        epoch=core.manifest()['core_epoch']
+        before=core.snapshot('before-concurrent-status'); assert_no_launch(before)
+        barrier=Barrier(count); batch_started=time.monotonic()
+        def invoke_once(index):
+            attempt={'index':index,'request':{'op':'status'},'invocations':0,'pid':None,
+                     'status':None,'stdout':'','stderr':'','error':None}
+            started=time.monotonic()
+            try:
+                barrier.wait(timeout=10)
+                started=time.monotonic()
+                attempt['started_offset_ms']=round((started-batch_started)*1000)
+                attempt['invocations']=1
+                with subprocess.Popen([str(EXE),'completion-client','--session',str(core.session),
+                                       '--request','{"op":"status"}'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                                      text=True,encoding='utf8',creationflags=FLAGS) as process:
+                    attempt['pid']=process.pid
+                    try: stdout,stderr=process.communicate(timeout=45)
+                    except subprocess.TimeoutExpired:
+                        process.kill(); stdout,stderr=process.communicate(timeout=10)
+                        attempt['error']='client_timeout'
+                    attempt.update(status=process.returncode,stdout=stdout,stderr=stderr)
+            except Exception as error:
+                attempt['error']=f'{type(error).__name__}: {error}'
+            attempt['elapsed_ms']=round((time.monotonic()-started)*1000)
+            dump(out/f'client-{index:02d}.json',attempt)
+            return attempt
+        with ThreadPoolExecutor(max_workers=count) as pool:
+            attempts=list(pool.map(invoke_once,range(count)))
+        dump(out/'concurrent-attempts.json',attempts)
+        after=core.snapshot('after-concurrent-status'); assert_no_launch(after)
+        assert before==after,(before,after)
+        final=core.request(op='status')
+        shutdown=core.request(op='shutdown'); assert shutdown['shutdown_requested'] is True,shutdown
+        core.p.wait(timeout=20)
+        dump(out/'shutdown.json',{'reply':shutdown,'exit_code':core.p.returncode})
+        assert core.p.returncode==0,core.p.returncode
+        assert core.snapshot('after-shutdown')==after
+    assert len(attempts)==count and {a['index'] for a in attempts}==set(range(count)),attempts
+    flags={'telemetry_verified','pre_execution_block_verified','parameter_binding_verified',
+           'single_use_grant_verified','os_isolation_verified'}
+    def check_status(status):
+        assert status['connected'] is True and status['authorization_available'] is True,status
+        assert status['core_epoch']==epoch and status['pid']==core.p.pid,status
+        assert status['control_mode']=='test_control' and status['pending']==[] and status['executions']==[],status
+        assert len(status['agents'])==7 and {a['id'] for a in status['agents']}=={f'A{i:02d}' for i in range(1,8)},status
+        assert all(a['level']=='L0' and set(a['flags'])==flags and all(v is False for v in a['flags'].values())
+                   for a in status['agents']),status
+    check_status(final)
+    for attempt in attempts:
+        assert attempt['invocations']==1 and attempt['status']==0 and attempt['error'] is None,attempt
+        assert attempt['stdout'].strip(),attempt
+        reply=json.loads(attempt['stdout']); assert reply['ok'] is True,attempt
+        check_status(reply['result'])
+    return {'concurrent_clients':count,'successful_requests':count,'one_invocation_per_client':True,
+            'same_core_epoch':True,'seven_real_agents_l0_all_flags_false':True,
+            'ledger_unchanged':True,'launches':0,'shutdown_exit_code':core.p.returncode,
+            'elapsed_ms':[a['elapsed_ms'] for a in attempts]}
 
 def denied_and_stale(out):
     with Core(out) as core:
@@ -426,7 +488,7 @@ def run(output,smoke=False,cases=None,executable=None):
     global EXE
     source=executable or EXE; binary=output/'bin/agentguard-core.exe'; binary.parent.mkdir(parents=True,exist_ok=True)
     shutil.copy2(source,binary); EXE=binary.resolve()
-    groups={'normal':normal,'denied-and-stale':denied_and_stale,'protocol':protocol,'forged-preparation':forged_preparation,'prepare-before-spawn':prepare_before_spawn,'heartbeat-timeout':heartbeat_timeout,'preparation-closure-failure':preparation_closure_failure,'approval-ledger-failure':approval_ledger_failure}
+    groups={'normal':normal,'control-connection-contention':control_connection_contention,'denied-and-stale':denied_and_stale,'protocol':protocol,'forged-preparation':forged_preparation,'prepare-before-spawn':prepare_before_spawn,'heartbeat-timeout':heartbeat_timeout,'preparation-closure-failure':preparation_closure_failure,'approval-ledger-failure':approval_ledger_failure}
     for scenario in ('broker-after-reserve','broker-before-launch','consume-response-lost','consume-take-lost','observer-missing','forged-worker-success','worker-failure','duplicate-launch','expired-before-launch'):
         groups[scenario]=lambda out,s=scenario:fault(out,s)
     groups.update({'cancel':cancellation,'cancel-ack-only':lambda out:cancellation(out,True),'crash-pending':crash,'crash-running':lambda out:crash(out,True),'restart-broker':lambda out:restart_child(out,'broker'),'restart-worker':lambda out:restart_child(out,'worker'),'audit-before-approve':audit_failure,'audit-after-reserve':lambda out:audit_failure(out,True),'pending-expiry':expiry})

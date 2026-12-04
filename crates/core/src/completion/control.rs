@@ -62,8 +62,7 @@ fn session_root(path: &Path, create: bool) -> Result<PathBuf> {
     super::fixture::check_fixed_file(&path.join("fixture.marker"), MARKER)?;
     checked(path.canonicalize(), "session_path")
 }
-fn safe_read(path: &Path) -> Result<Value> {
-    use std::io::Read;
+fn safe_reader(path: &Path) -> Result<fs::File> {
     let meta = checked(fs::symlink_metadata(path), "session_metadata")?;
     if !meta.is_file() || meta.file_attributes() & 0x400 != 0 || meta.len() > 65536 {
         return Err(error("session_metadata"));
@@ -71,7 +70,9 @@ fn safe_read(path: &Path) -> Result<Value> {
     let file = checked(
         OpenOptions::new()
             .read(true)
-            .share_mode(1)
+            // Hold a stable read handle without blocking atomic publication of
+            // the next snapshot. In-place writes remain excluded.
+            .share_mode(1 | 4)
             .custom_flags(0x00200000)
             .open(path),
         "session_read",
@@ -80,6 +81,11 @@ fn safe_read(path: &Path) -> Result<Value> {
     if !opened.is_file() || opened.file_attributes() & 0x400 != 0 || opened.len() > 65536 {
         return Err(error("session_metadata"));
     }
+    Ok(file)
+}
+fn safe_read(path: &Path) -> Result<Value> {
+    use std::io::Read;
+    let file = safe_reader(path)?;
     let mut bytes = Vec::new();
     checked(file.take(65537).read_to_end(&mut bytes), "session_read")?;
     if bytes.len() > 65536 {
@@ -107,8 +113,19 @@ fn save(path: &Path, value: &Value) -> Result<()> {
 /// applies to the bridge; the Tauri process only receives a redacted projection.
 pub async fn request(session: &Path, body: Value) -> Result<Value> {
     let root = session_root(session, false)?;
-    let deadline = tokio::time::Instant::now() + std::time::Duration::from_secs(10);
+    let started = tokio::time::Instant::now();
+    let deadline = started + std::time::Duration::from_secs(10);
+    let mut attempts = 0u32;
+    let mut failure = "connect";
     let mut channel = loop {
+        if tokio::time::Instant::now() >= deadline {
+            // Fixed code/count/timing only; no request content or local paths.
+            eprintln!(
+                "control_connect_failed attempts={attempts} last_error={failure} elapsed_ms={}",
+                started.elapsed().as_millis()
+            );
+            return Err(error("control_connect"));
+        }
         let manifest = safe_read(&root.join("core.json"))?;
         let pipe = manifest["pipe"]
             .as_str()
@@ -117,16 +134,24 @@ pub async fn request(session: &Path, body: Value) -> Result<Value> {
             .as_u64()
             .and_then(|p| u32::try_from(p).ok())
             .ok_or_else(|| error("core_manifest"))?;
-        match tokio::time::timeout(
-            std::time::Duration::from_secs(2),
-            ClientChannel::connect(pipe, pid, "ui"),
+        attempts += 1;
+        failure = match tokio::time::timeout_at(
+            deadline.min(tokio::time::Instant::now() + std::time::Duration::from_secs(2)),
+            ClientChannel::connect_once(pipe, pid, "ui"),
         )
         .await
         {
-            Ok(Ok(channel)) => break channel,
-            _ if tokio::time::Instant::now() < deadline => {}
-            _ => return Err(error("control_connect")),
-        }
+            Ok(Ok(channel)) if tokio::time::Instant::now() < deadline => break channel,
+            Ok(Ok(_)) => "handshake_deadline",
+            Ok(Err(e)) => e.code,
+            Err(_) => "handshake_timeout",
+        };
+        // Only establishment is retried. No body has been sent yet; mutations
+        // below are sent once and are never replayed after an uncertain result.
+        tokio::time::sleep_until(
+            deadline.min(tokio::time::Instant::now() + std::time::Duration::from_millis(15)),
+        )
+        .await;
     };
     // Preparation includes authenticated Broker/Worker and lease handshakes.
     // Waiting for its response does not extend the durable 30-second prepare
@@ -1163,6 +1188,72 @@ pub async fn serve(session: &Path, ui_image: Option<&Path>, test_control: bool) 
     let _ = state.audit_event("session.ended", None);
     let _ = state.audit.checkpoint();
     Ok(())
+}
+
+#[cfg(test)]
+mod connection_tests {
+    use super::*;
+    use std::time::Duration;
+
+    #[test]
+    fn held_snapshot_allows_atomic_replacement_but_rejects_in_place_write() {
+        use std::io::Read;
+        let session = std::env::temp_dir().join(format!("agentguard-session-{}", Uuid::new_v4()));
+        let root = session_root(&session, true).unwrap();
+        let path = root.join("core.json");
+        save(&path, &json!({"generation":1})).unwrap();
+        let mut held = safe_reader(&path).unwrap();
+        assert!(OpenOptions::new().write(true).open(&path).is_err());
+        save(&path, &json!({"generation":2})).unwrap();
+        let mut original = Vec::new();
+        held.read_to_end(&mut original).unwrap();
+        assert_eq!(parse_json(&original).unwrap(), json!({"generation":1}));
+        assert_eq!(safe_read(&path).unwrap(), json!({"generation":2}));
+        drop(held);
+        fs::remove_file(path).unwrap();
+        fs::remove_file(root.join("fixture.marker")).unwrap();
+        fs::remove_dir(root).unwrap();
+    }
+
+    #[tokio::test]
+    async fn request_reloads_rotated_endpoint_before_old_open_retry_expires() {
+        let session = std::env::temp_dir().join(format!("agentguard-session-{}", Uuid::new_v4()));
+        let root = session_root(&session, true).unwrap();
+        let listener = Listener::new().unwrap();
+        let manifest = root.join("core.json");
+        // The first published endpoint is already gone. Poll the actual client
+        // before publishing the replacement, just as another bridge rotates it.
+        save(
+            &manifest,
+            &json!({"pipe":super::super::transport::pipe_name(),"pid":std::process::id()}),
+        )
+        .unwrap();
+        let exchange = tokio::time::timeout(Duration::from_millis(1500), async {
+            tokio::join!(
+                biased;
+                request(&session, json!({"op":"status"})),
+                async {
+                    tokio::task::yield_now().await;
+                    save(&manifest, &json!({"pipe":listener.name,"pid":std::process::id()})).unwrap();
+                    let mut channel = listener.accept(std::process::id(), "ui").await.unwrap();
+                    assert_eq!(channel.receive().await.unwrap(), json!({"op":"status"}));
+                    channel.send(&json!({"fixed_reply":true})).await.unwrap();
+                    // Exactly one request body, followed by its receipt.
+                    assert_eq!(channel.receive().await.unwrap(), json!({"receipt":true}));
+                }
+            )
+        }).await;
+        fs::remove_file(manifest).unwrap();
+        fs::remove_file(root.join("fixture.marker")).unwrap();
+        fs::remove_dir(root).unwrap();
+        assert_eq!(
+            exchange
+                .expect("client kept waiting for a retired endpoint")
+                .0
+                .unwrap(),
+            json!({"fixed_reply":true})
+        );
+    }
 }
 
 #[cfg(test)]

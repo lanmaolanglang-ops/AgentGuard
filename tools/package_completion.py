@@ -29,7 +29,7 @@ REQUIRED_GATES = {
 }
 REPRODUCTION_GATES = REQUIRED_GATES - {"original-s1-d-g0-wrappers", "clean-reproduction"}
 PROCESS_CHECKS = {
-    "normal", "denied-and-stale", "protocol", "forged-preparation", "prepare-before-spawn",
+    "normal", "control-connection-contention", "denied-and-stale", "protocol", "forged-preparation", "prepare-before-spawn",
     "heartbeat-timeout", "preparation-closure-failure", "approval-ledger-failure",
     "broker-after-reserve", "broker-before-launch", "consume-response-lost", "consume-take-lost",
     "observer-missing", "forged-worker-success", "worker-failure", "duplicate-launch",
