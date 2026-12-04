@@ -284,12 +284,12 @@ def validate_native_parent_boundaries(archive, native, core_sha, ui_sha):
             and all(value is (name != "token_privileges_matches") for name, value in identity["principal_fields"].items())
             and direct.get("identity") == identity,
             "direct token boundary must prove only privilege attributes differ")
-    transport = re.fullmatch(r"control_connect_failed attempts=([1-9]\d*) last_error=server_identity elapsed_ms=(\d+)", lines[1])
+    transport = re.fullmatch(r"control_connect_failed attempts=([1-9]\d*) last_error=(server_identity|connect) elapsed_ms=(\d+)", lines[1])
     require(transport is not None, "direct token boundary transport stderr is invalid")
     reported = direct.get("transport", {})
     require(isinstance(reported, dict) and type(reported.get("attempts")) is int
             and type(reported.get("elapsed_ms")) is int
-            and reported == {"attempts": int(transport[1]), "last_error": "server_identity", "elapsed_ms": int(transport[2])}
+            and reported == {"attempts": int(transport[1]), "last_error": transport[2], "elapsed_ms": int(transport[3])}
             and parsed(lines[2]) == {"code": "control_connect", "message": "受控测试未满足条件；已停止新的派发。"}
             and direct.get("error_code") == "control_connect",
             "direct token boundary report differs from actual transport failure")

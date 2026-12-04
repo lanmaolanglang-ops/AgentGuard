@@ -23,8 +23,8 @@
     "observe_security_audit": "Observe productization, native Tauri UI, GUI validation"
   },
   "blockers": [
-    "a1702223 diagnostic run47320173294 proved only token privilege attributes differ between Node CLI and UI-owned Core; all other 12 principal fields/PID/image/privilege LUID set match. Original direct CLI cannot reach parent predicate on this runner. Product identity checks stay unchanged.",
-    "Revised two-layer native harness passed local 18 checks; reviewed committed narrow remote rerun and complete same-candidate local/remote acceptance, packaging and final adjudication remain pending."
+    "09ad remote diagnostic failed an overly strict final-retry assertion before independent parent fixture. Exact initial privilege-attribute mismatch is proven; final last_error can be connect after endpoint rotation. Predicate coverage remains unchanged; revised narrow remote check pending.",
+    "09ad local full run passed main native and historical wrappers, then was intentionally interrupted during clean reproduction to revise the harness. No complete 09ad acceptance; next frozen candidate requires full local/remote acceptance and package review."
   ],
   "formal_accepted_nodes": [
     "I01",
@@ -168,6 +168,16 @@
       "result": "PASS",
       "checks": 18,
       "scope": "Development harness only; subsequent evidence-capture/package changes require new candidate validation. Actual UI session denial and independent same-parent UI-image predicate fixture are separate."
+    },
+    "09ad_retry_tail": {
+      "head": "09adca04646bdbff1a8bd035f156d7d91b9f747c",
+      "run_id": 47328816231,
+      "result": "FAIL_DIAGNOSTIC_ONLY",
+      "error": "direct_boundary_transport",
+      "finding": "First identity diagnostic proves token privilege attributes alone differ. Final retry error connect replaced server_identity in last_error; final retry is not a summary of all attempts. Classifier now requires the unchanged complete identity proof and permits only server_identity or connect as final retry code. Independent exact parent refusal remains mandatory.",
+      "artifact_sha256": "379e003b3551f36d928c07f0a6d65476fe755c3197cd823dd23f99adf9424727",
+      "local_interruption": ".work/completion/09adca04646b-fc1db31f/interruption.json",
+      "classifier_replay": ".work/completion/09ad-direct-classifier-replay.json"
     }
   },
   "disclosures": [
@@ -176,7 +186,7 @@
     "UI supply-chain review occurred after initial prototype execution; reviewed fixed candidate verification remains required.",
     "2244e325 diagnostic and integrated runs have different verified binary hashes; each result belongs to its own artifact. Neither covers subsequent cache, canary or other worktree changes."
   ],
-  "last_verified_remote_head": "a1702223f2caafe7f9ad5f06105ebf0b2b5fa288",
+  "last_verified_remote_head": "09adca04646bdbff1a8bd035f156d7d91b9f747c",
   "final_p1a_pass": false,
   "engineering_milestone_commit": "d62171b"
 }

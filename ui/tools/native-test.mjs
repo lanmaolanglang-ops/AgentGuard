@@ -149,11 +149,13 @@ function classifyDirectBoundary(attempt){
   requireFact(exactKeys(identity,['expected_server_pid_matches','principal_matches','image_sha256_matches','principal_fields','privilege_luid_set_matches']),'direct_boundary_identity_keys');
   requireFact(identity.expected_server_pid_matches===true&&identity.image_sha256_matches===true&&identity.principal_matches===false&&identity.privilege_luid_set_matches===true,'direct_boundary_identity');
   requireFact(exactKeys(identity.principal_fields,principalFieldNames)&&principalFieldNames.every(name=>identity.principal_fields[name]===(name!=='token_privileges_matches')),'direct_boundary_principal_fields');
-  const transport=lines[1].match(/^control_connect_failed attempts=([1-9]\d*) last_error=server_identity elapsed_ms=(\d+)$/);
+  // The first exact identity refusal is retained above. A later retry can
+  // encounter the retired pipe address; last_error describes only that retry.
+  const transport=lines[1].match(/^control_connect_failed attempts=([1-9]\d*) last_error=(server_identity|connect) elapsed_ms=(\d+)$/);
   requireFact(transport!==null,'direct_boundary_transport');
   const error=JSON.parse(lines[2]);
   requireFact(exactKeys(error,['code','message'])&&error.code==='control_connect'&&error.message==='受控测试未满足条件；已停止新的派发。','direct_boundary_error');
-  return {classification:'token_privilege_attributes_rejected_before_parent_predicate',identity,transport:{attempts:Number(transport[1]),last_error:'server_identity',elapsed_ms:Number(transport[2])},error_code:error.code};
+  return {classification:'token_privilege_attributes_rejected_before_parent_predicate',identity,transport:{attempts:Number(transport[1]),last_error:transport[2],elapsed_ms:Number(transport[3])},error_code:error.code};
 }
 async function poll(test,ms=20000){const end=Date.now()+ms;let last;do{try{const value=await test();if(value)return value;}catch(e){last=e;}await new Promise(r=>setTimeout(r,150));}while(Date.now()<end);throw last||new Error('native_poll_timeout');}
 try{

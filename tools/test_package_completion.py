@@ -266,6 +266,24 @@ class PackagingBoundaries(unittest.TestCase):
         attempt.update(status=1, stdout="", stderr="\n".join(lines) + "\n", elapsed_ms=10047)
         with binary_archive(evidence) as archive:
             package.validate_native_parent_boundaries(archive, evidence["product-gui/native.json"], core_hash, ui_hash)
+        terminal_connect = deepcopy(evidence)
+        terminal_connect["product-gui/native-direct-boundary.json"]["transport"]["last_error"] = "connect"
+        terminal_connect["product-gui/native-untrusted-parent-attempt.json"]["stderr"] = attempt["stderr"].replace("last_error=server_identity", "last_error=connect")
+        with binary_archive(terminal_connect) as archive:
+            package.validate_native_parent_boundaries(archive, terminal_connect["product-gui/native.json"], core_hash, ui_hash)
+        for variant in ("missing-identity", "unknown-final-error", "mismatched-final-error"):
+            changed = deepcopy(terminal_connect)
+            output = changed["product-gui/native-untrusted-parent-attempt.json"]
+            report = changed["product-gui/native-direct-boundary.json"]
+            if variant == "missing-identity":
+                output["stderr"] = "\n".join(output["stderr"].splitlines()[1:])
+            elif variant == "unknown-final-error":
+                output["stderr"] = output["stderr"].replace("last_error=connect", "last_error=server_hello")
+                report["transport"]["last_error"] = "server_hello"
+            else:
+                report["transport"]["last_error"] = "server_identity"
+            with self.subTest(terminal_connect=variant), binary_archive(changed) as archive, self.assertRaises(RuntimeError):
+                package.validate_native_parent_boundaries(archive, changed["product-gui/native.json"], core_hash, ui_hash)
         for variant in ("extra-line", "missing-line", "transport", "report-only", "pid", "image", "luid-set", "sid", "attributes", "missing-independent"):
             changed = deepcopy(evidence)
             report = changed["product-gui/native-direct-boundary.json"]

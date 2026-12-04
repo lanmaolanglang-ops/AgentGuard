@@ -17,6 +17,18 @@ KNOWN_CHECKS = {
 KNOWN_CODES = {'untrusted_cli_process_failed', 'untrusted_cli_empty_stdout', 'control_connect',
                'server_identity', 'server_hello', 'connect', 'connect_timeout', 'ui_image_mismatch',
                'peer_mismatch', 'synthetic_canary_detected', 'audit_canary_helper_json'}
+KNOWN_CODES.update({'direct_boundary_transport', 'direct_boundary_diagnostic_shape',
+                    'direct_boundary_identity', 'direct_boundary_identity_keys',
+                    'direct_boundary_principal_fields', 'direct_boundary_error',
+                    'direct_boundary_reply', 'direct_boundary_status', 'direct_boundary_activity',
+                    'direct_boundary_agent_scope', 'direct_boundary_authority', 'direct_boundary_core_changed',
+                    'parent_predicate_helper_process', 'parent_predicate_helper_json',
+                    'parent_predicate_helper_failed', 'parent_predicate_scope',
+                    'parent_predicate_binary_binding', 'parent_predicate_manifest',
+                    'parent_predicate_process', 'parent_predicate_exact_reply',
+                    'parent_predicate_authority', 'parent_predicate_cleanup',
+                    'parent_fixture_client_exit', 'parent_fixture_exact_denial',
+                    'parent_fixture_core_early_exit', 'parent_fixture_start_timeout'})
 
 
 def bounded_json(archive, name):
@@ -99,6 +111,14 @@ def attempt_facts(attempt):
             'server_identity_comparison': identity}
 
 
+def parent_facts(parent):
+    if not isinstance(parent, dict) or not parent:
+        return {'present': False}
+    return {'present': True, 'result': parent.get('result') if parent.get('result') in ('PASS', 'FAIL') else None,
+            'error_code': known_code(parent.get('error_code')), 'attempt': attempt_facts(parent.get('attempt')),
+            'scope_is_independent': parent.get('scope') == 'independent_ui_parent_predicate_fixture'}
+
+
 def summarize(path, head):
     with ZipFile(path) as archive:
         summary = bounded_json(archive, 'summary.json')
@@ -121,6 +141,7 @@ def summarize(path, head):
                 'unknown_native_check_count': sum(check not in KNOWN_CHECKS for check in checks),
                 'native_error_count': len(errors), 'native_errors': [error_facts(error) for error in errors[:8]],
                 'untrusted_parent_attempt': attempt_facts(attempt),
+                'independent_parent_predicate': parent_facts(bounded_json(archive, 'product-gui/native-parent-predicate.json')),
                 'scope': 'synthetic diagnostics only; not acceptance or archive-integrity proof'}
 
 
@@ -149,7 +170,8 @@ if __name__ == '__main__':
                  'native_result': native.get('result') if native.get('result') in ('PASS','FAIL') else 'NOT_AVAILABLE',
                  'native_checks': [check for check in native.get('checks', []) if check in KNOWN_CHECKS],
                  'native_errors': [error_facts(error) for error in native.get('errors', [])[:8]],
-                 'untrusted_parent_attempt': attempt_facts(read('native-untrusted-parent-attempt.json'))}
+                 'untrusted_parent_attempt': attempt_facts(read('native-untrusted-parent-attempt.json')),
+                 'independent_parent_predicate': parent_facts(read('native-parent-predicate.json'))}
         print(json.dumps(facts, ensure_ascii=True), flush=True)
         raise SystemExit(0)
     for path in sorted(args.evidence_root.glob(args.head[:12] + '-*.zip')):
