@@ -1,0 +1,22 @@
+{
+  "archives": [
+    {
+      "path": "D:\\AgentGuard-I06-S\\.work\\i06-s\\S1-WINDOWS-CI-39f4da80aeb6\\i06-s-s1-windows-evidence-github.zip",
+      "bytes": 1364260,
+      "sha256": "1dd9b327da1cb6f343d65e8c225f9f811deab120e57d6a523c53a9ccb51d5176",
+      "expected_sha256": "1dd9b327da1cb6f343d65e8c225f9f811deab120e57d6a523c53a9ccb51d5176",
+      "match": true
+    },
+    {
+      "path": "D:\\AgentGuard-I06-S\\.work\\i06-s\\S1-WINDOWS-CI-39f4da80aeb6\\s1-39f4da80aeb6-f6c25bfa.zip",
+      "bytes": 1791204,
+      "sha256": "bc69a85c0f931cfe1aeb2e2e8ef99b41ada5181dd9909b9e75fae18fc49110f2",
+      "expected_sha256": "bc69a85c0f931cfe1aeb2e2e8ef99b41ada5181dd9909b9e75fae18fc49110f2",
+      "match": true
+    }
+  ],
+  "crc_bad_member": null,
+  "manifest_entries": 248,
+  "manifest_mismatches": [],
+  "passed": true
+}

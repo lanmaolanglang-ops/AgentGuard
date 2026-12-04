@@ -1,0 +1,11 @@
+/target/
+/.venv/
+/.work/
+__pycache__/
+*.pyc
+/ui/node_modules/
+/ui/dist/
+/ui/src-tauri/target/
+/ui/src-tauri/gen/
+/ui/playwright-report/
+/ui/test-results/

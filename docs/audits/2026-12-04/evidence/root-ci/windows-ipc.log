@@ -1,0 +1,19 @@
+
+test_adapter_allow_and_os_identity_forgery_are_rejected (__main__.SyntheticIPCTests.test_adapter_allow_and_os_identity_forgery_are_rejected) ... ok
+test_changed_content_with_same_source_is_rejected (__main__.SyntheticIPCTests.test_changed_content_with_same_source_is_rejected) ... ok
+test_client_checks_actual_server_pid_and_image (__main__.SyntheticIPCTests.test_client_checks_actual_server_pid_and_image) ... ok
+test_connection_replay_and_wrong_challenge_are_rejected (__main__.SyntheticIPCTests.test_connection_replay_and_wrong_challenge_are_rejected) ... ok
+test_core_cli_uses_the_same_strict_bounded_validation (__main__.SyntheticIPCTests.test_core_cli_uses_the_same_strict_bounded_validation) ... ok
+test_duplicate_source_is_not_a_new_operation (__main__.SyntheticIPCTests.test_duplicate_source_is_not_a_new_operation) ... ok
+test_first_instance_prevents_second_core_from_claiming_name (__main__.SyntheticIPCTests.test_first_instance_prevents_second_core_from_claiming_name) ... ok
+test_idle_connection_expires (__main__.SyntheticIPCTests.test_idle_connection_expires) ... ok
+test_no_rpc_can_issue_execution_permission (__main__.SyntheticIPCTests.test_no_rpc_can_issue_execution_permission) ... ok
+test_nonlocal_or_unscoped_pipe_name_is_rejected (__main__.SyntheticIPCTests.test_nonlocal_or_unscoped_pipe_name_is_rejected) ... ok
+test_normal_request_stays_synthetic_and_unexecuted (__main__.SyntheticIPCTests.test_normal_request_stays_synthetic_and_unexecuted) ... ok
+test_os_peer_image_is_pinned_on_server (__main__.SyntheticIPCTests.test_os_peer_image_is_pinned_on_server) ... ok
+test_oversized_and_truncated_frames_fail_without_execution (__main__.SyntheticIPCTests.test_oversized_and_truncated_frames_fail_without_execution) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 16.472s
+
+OK

@@ -1,0 +1,4329 @@
+{
+  "schema_version": "1.0",
+  "report_status": "P1A_SCOPED_ACCEPTED",
+  "generated_on": "2026-12-04",
+  "scope": "Frozen P1-A synthetic acceptance explicitly adjudicated; finite continuous-authorization UI and full 09 product specification remain incomplete; global AT boundaries retained",
+  "worktree": "D:\\AgentGuard-P1A",
+  "branch": "codex/p1a-completion",
+  "observed_head": "8926e8423e442dac41179f68c690cc10d48293c8",
+  "observed_worktree_dirty": false,
+  "final_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+  "final_evidence_sha256": "3112d3f5d48594252ee236096d1c93808d0383973e3180ae0cc44c9065c5b52f",
+  "final_ci": "https://github.com/lanmaolanglang-ops/AgentGuard/actions/runs/47335954088",
+  "final_clean_checkout": "D:\\AGC-8926e842-189a78",
+  "frozen_sources": {
+    "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md": "81a16f6d7122b8bba8030e98ffeff53263cbe91796cdd93bfec7f975097f3bf2",
+    "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md": "eaddfc0be9c6e996ab2410939aa72588fb963cfc5e75c3026179a1a0f15f1567",
+    "docs/p0.1/15-EXECUTION-BROKER-CONTRACT.md": "c5f12b4ceefac66884e25a52752b12f98fe4a7d5e665f789faca1d4b458aeb84",
+    "docs/p0.1/09-UI-UX-SPECIFICATION.md": "bd8c17be721699378f2c85f488ddc9be4516ec0625598842db6a7e7e1c53e930"
+  },
+  "counts": {
+    "nodes": 27,
+    "p1_a": 11,
+    "p1_b": 14,
+    "p1_c": 2,
+    "historical_accepted_nodes": 7,
+    "current_candidate_final_accepted_nodes": 11,
+    "global_at_full_pass_claims": 0,
+    "newly_accepted_nodes": 4,
+    "p1a_subscope_at_pass": 30,
+    "at_not_tested": 16
+  },
+  "real_agents": {
+    "count": 7,
+    "level": "L0",
+    "capability_flags_true": 0,
+    "capability_flags_false": 35
+  },
+  "nodes": [
+    {
+      "id": "I01",
+      "phase": "P1-A",
+      "owner": "兼容/QA",
+      "title": "身份与证据包",
+      "direct_dependencies": [],
+      "frozen_deliverable": "七款client/runtime/provider/binary/config/version/signature清单、脱敏来源包",
+      "frozen_acceptance": "逐款证据可追溯，未知保留L0，A04 App模式明确，WorkBuddy分离",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:17",
+      "status": "PASS_P1A_SCOPED",
+      "final_candidate_accepted": true,
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-Deliveries\\2026-12-04\\AgentGuard-P1A-8926e84\\MANIFEST.json"
+      ],
+      "assessment": "原历史接受保留；本候选回归与最终裁决待证据。",
+      "historical_record_not_candidate_result": {
+        "status": "HISTORICALLY_ACCEPTED_CURRENT_REVALIDATION_PENDING",
+        "evidence": [
+          "docs/p1-a/I01-ACCEPTANCE.md",
+          "docs/p1-a/evidence/I01/agent-inventory.json"
+        ],
+        "assessment": "历史身份与缺口交付；七款仍为L0、35个能力标志false。新增只读本机预检不等于运行认证。"
+      },
+      "final_evidence": [
+        "historical_wrappers",
+        "local_integrated",
+        "code_security_review",
+        "package"
+      ],
+      "final_reason": "历史七款身份/来源缺口交付保持有效；未知继续L0、35项false。本轮未作真实客户端认证。",
+      "candidate_result": "PASS",
+      "historical_accepted": true,
+      "outside_current_p1a_scope": false,
+      "required_final_evidence_slots": [
+        "historical_wrappers",
+        "local_integrated",
+        "code_security_review",
+        "package"
+      ]
+    },
+    {
+      "id": "I02-A",
+      "phase": "P1-A",
+      "owner": "QA",
+      "title": "合成夹具",
+      "direct_dependencies": [
+        "I01"
+      ],
+      "frozen_deliverable": "纯数据事件、虚拟文件树描述、状态/时间/编码夹具",
+      "frozen_acceptance": "20全部正反边界及迁移通过，无真实资源访问",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:18",
+      "status": "PASS_P1A_SCOPED",
+      "final_candidate_accepted": true,
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-Deliveries\\2026-12-04\\AgentGuard-P1A-8926e84\\MANIFEST.json"
+      ],
+      "assessment": "原历史接受保留；本候选回归与最终裁决待证据。",
+      "historical_record_not_candidate_result": {
+        "status": "HISTORICALLY_ACCEPTED_CURRENT_REVALIDATION_PENDING",
+        "evidence": [
+          "docs/p1-a/I02-A-ACCEPTANCE.md",
+          "fixtures/p0.1.json"
+        ],
+        "assessment": "65个Schema夹具、8迁移、64状态对属于历史纯数据基线；当前源冻结复核与统一重跑分别记录。"
+      },
+      "final_evidence": [
+        "historical_wrappers",
+        "local_integrated",
+        "code_security_review",
+        "package"
+      ],
+      "final_reason": "原合成事件、状态、时间/编码和迁移夹具在当前完整门禁回归；新增真实进程仅属另行获批TEMP范围。",
+      "candidate_result": "PASS",
+      "historical_accepted": true,
+      "outside_current_p1a_scope": false,
+      "required_final_evidence_slots": [
+        "historical_wrappers",
+        "local_integrated",
+        "code_security_review",
+        "package"
+      ]
+    },
+    {
+      "id": "I02-B",
+      "phase": "P1-B",
+      "owner": "Windows/QA",
+      "title": "真实隔离环境",
+      "direct_dependencies": [
+        "I01",
+        "I20-A"
+      ],
+      "frozen_deliverable": "可回滚VM、无共享凭证/用户目录、合成worker、受控sink和reset记录",
+      "frozen_acceptance": "允许对照可观察，环境审查通过才运行危险测试，不要求先完成Adapter",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:19",
+      "status": "NOT-TESTED",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "后续阶段节点；本次合成证据不构成其接受。",
+      "historical_record_not_candidate_result": {
+        "status": "NOT_TESTED_CURRENT_SCOPE",
+        "evidence": [],
+        "assessment": "只有只读本机预检；尚无可管理VM与快照恢复演练证据。"
+      },
+      "final_evidence": [],
+      "final_reason": "不在本次已批准P1-A执行验收范围；冻结依赖、环境或后续发布条件未完成，不以材料准备记作节点接受。",
+      "candidate_result": "NOT-TESTED",
+      "historical_accepted": false,
+      "outside_current_p1a_scope": true,
+      "required_final_evidence_slots": []
+    },
+    {
+      "id": "I03",
+      "phase": "P1-A",
+      "owner": "Rust/协议",
+      "title": "协议与IPC",
+      "direct_dependencies": [
+        "I01",
+        "I02-A",
+        "I20-A"
+      ],
+      "frozen_deliverable": "schema2.0、parser/role/peer/帧限额、CI接线、迁移和Rust向量验证",
+      "frozen_acceptance": "65夹具及全64状态对通过，AT21/23/29/34，CI真实运行，拒绝Adapter allow",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:20",
+      "status": "PASS_P1A_SCOPED",
+      "final_candidate_accepted": true,
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\ci-47335954088\\p1-a-integrated-windows-evidence\\8926e8423e44-6780e64b.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-Deliveries\\2026-12-04\\AgentGuard-P1A-8926e84\\MANIFEST.json"
+      ],
+      "assessment": "原历史接受保留；本候选回归与最终裁决待证据。",
+      "historical_record_not_candidate_result": {
+        "status": "HISTORICALLY_ACCEPTED_CURRENT_REVALIDATION_PENDING",
+        "evidence": [
+          "docs/p1-a/I03-ACCEPTANCE.md",
+          "docs/p1-a/evidence/I03/github-ci.json"
+        ],
+        "assessment": "历史真实CI成功只绑定9e8a728；新workspace/Core/UI候选须有自身完整CI回执。"
+      },
+      "final_evidence": [
+        "historical_wrappers",
+        "local_integrated",
+        "remote_integrated",
+        "core_processes",
+        "code_security_review",
+        "package"
+      ],
+      "final_reason": "协议、role/peer/帧限制、全部状态对、Windows IPC和固定向量回归通过；同候选真实完整CI已验证。",
+      "candidate_result": "PASS",
+      "historical_accepted": true,
+      "outside_current_p1a_scope": false,
+      "required_final_evidence_slots": [
+        "historical_wrappers",
+        "local_integrated",
+        "remote_integrated",
+        "core_processes",
+        "code_security_review",
+        "package"
+      ]
+    },
+    {
+      "id": "I04",
+      "phase": "P1-A",
+      "owner": "安全/Rust",
+      "title": "分类与硬禁",
+      "direct_dependencies": [
+        "I03"
+      ],
+      "frozen_deliverable": "确定性风险、typed recipe分类、硬禁与unknown处理",
+      "frozen_acceptance": "AT01–07/19/26的合成分类通过，未知不自动许可",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:21",
+      "status": "PASS_P1A_SCOPED",
+      "final_candidate_accepted": true,
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-Deliveries\\2026-12-04\\AgentGuard-P1A-8926e84\\MANIFEST.json"
+      ],
+      "assessment": "原历史接受保留；本候选回归与最终裁决待证据。",
+      "historical_record_not_candidate_result": {
+        "status": "HISTORICALLY_ACCEPTED_CURRENT_REVALIDATION_PENDING",
+        "evidence": [
+          "docs/p1-a/I04-ACCEPTANCE.md",
+          "crates/policy/src/tests.rs"
+        ],
+        "assessment": "历史10项分类测试保留；新增runtime接收真实结构但只允许登记固定读取候选，禁止任意shell。"
+      },
+      "final_evidence": [
+        "historical_wrappers",
+        "local_integrated",
+        "core_processes",
+        "code_security_review",
+        "package"
+      ],
+      "final_reason": "原分类具名回归及实际Core runtime policy接通，unknown/native deny/硬禁不产生许可；不以预置verdict替代链路。",
+      "candidate_result": "PASS",
+      "historical_accepted": true,
+      "outside_current_p1a_scope": false,
+      "required_final_evidence_slots": [
+        "historical_wrappers",
+        "local_integrated",
+        "core_processes",
+        "code_security_review",
+        "package"
+      ]
+    },
+    {
+      "id": "I05",
+      "phase": "P1-A",
+      "owner": "Rust",
+      "title": "SQLite审计与授权账本",
+      "direct_dependencies": [
+        "I03"
+      ],
+      "frozen_deliverable": "唯一writer、durability、nonce UNIQUE、事务/恢复/迁移",
+      "frozen_acceptance": "AT21/22/29/36/45合成实现与临时DB故障，消费/审计原子",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:22",
+      "status": "PASS_P1A_SCOPED",
+      "final_candidate_accepted": true,
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-Deliveries\\2026-12-04\\AgentGuard-P1A-8926e84\\MANIFEST.json"
+      ],
+      "assessment": "原历史接受保留；本候选回归与最终裁决待证据。",
+      "historical_record_not_candidate_result": {
+        "status": "HISTORICALLY_ACCEPTED_CURRENT_REVALIDATION_PENDING",
+        "evidence": [
+          "docs/p1-a/G0-FINAL-REPORT.md",
+          "docs/p1-a/I05-C2-ACCEPTANCE.md"
+        ],
+        "assessment": "原I05/G0/S1临时SQLite证据保留；新增v5结果与v6准备日志已实现并有独立回归，须同候选复核。"
+      },
+      "final_evidence": [
+        "historical_wrappers",
+        "local_integrated",
+        "core_processes",
+        "code_security_review",
+        "package"
+      ],
+      "final_reason": "唯一writer、durability、nonce竞争、消费/账本审计原子性及原S1/D/G0回归通过。富审计投影是另一库，不宣称跨库原子。",
+      "candidate_result": "PASS",
+      "historical_accepted": true,
+      "outside_current_p1a_scope": false,
+      "required_final_evidence_slots": [
+        "historical_wrappers",
+        "local_integrated",
+        "core_processes",
+        "code_security_review",
+        "package"
+      ]
+    },
+    {
+      "id": "I06",
+      "phase": "P1-A",
+      "owner": "安全/Rust",
+      "title": "授权与Execution Broker",
+      "direct_dependencies": [
+        "I04",
+        "I05"
+      ],
+      "frozen_deliverable": "parent rule与单次ticket管理合同、typed Broker/Worker、Prepare/Attest/Redeem/Launch/Cancel/Reconcile，网络代理接口",
+      "frozen_acceptance": "合成AT17–19/22/30/36/39/44/45，Core独占key，最终参数变化拒绝，无通用shell提权RPC，真实B仍需D04与I07-B",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:23",
+      "status": "PASS_P1A_SCOPED",
+      "final_candidate_accepted": true,
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\ci-47335954088\\p1-a-integrated-windows-evidence\\8926e8423e44-6780e64b.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-Deliveries\\2026-12-04\\AgentGuard-P1A-8926e84\\MANIFEST.json"
+      ],
+      "assessment": "Approved synthetic file.read.v1 chain; no real Agent B delegation, general shell/stdin or network execution.",
+      "historical_record_not_candidate_result": {
+        "status": "IMPLEMENTED_CANDIDATE_NOT_ACCEPTED",
+        "evidence": [
+          "crates/core/src/completion/authorization.rs",
+          "crates/core/src/completion/execution.rs",
+          "crates/core/src/completion/network.rs",
+          "tools/test_completion.py",
+          "crates/ledger/src/store/p1a_preparations.rs",
+          "docs/p1-a/completion/PREPARATION-JOURNAL.md"
+        ],
+        "assessment": "typed/S1接入固定进程链；Broker独立manifest及F25/F26诊断通过，v6先pending后prepare与无ACK退出已诊断。新增期限/关闭审阅修复、完整统一门禁待验；网络保持禁用接口。"
+      },
+      "final_evidence": [
+        "historical_wrappers",
+        "local_integrated",
+        "core_processes",
+        "clean_room",
+        "remote_integrated",
+        "code_security_review",
+        "package"
+      ],
+      "final_reason": "依据冻结14:23接受parent-rule管理合同与获批固定file.read.v1单次typed链；Prepare/Attest/Reserve/Consume/Launch/Cancel/Result/Reconcile及F25–F28子范围通过。实际准备拒绝parent rule，连续规则执行未交付；网络仅禁用typed接口。",
+      "candidate_result": "PASS",
+      "historical_accepted": false,
+      "outside_current_p1a_scope": false,
+      "required_final_evidence_slots": [
+        "historical_wrappers",
+        "local_integrated",
+        "core_processes",
+        "clean_room",
+        "remote_integrated",
+        "code_security_review",
+        "package"
+      ]
+    },
+    {
+      "id": "I07-A",
+      "phase": "P1-B",
+      "owner": "Windows安全",
+      "title": "早期Windows隔离可行性",
+      "direct_dependencies": [
+        "I02-B",
+        "I20-A"
+      ],
+      "frozen_deliverable": "ISO01–07合成worker token/桌面/句柄/网络backend可行性和功能报告",
+      "frozen_acceptance": "AT08/09/38/41/42/43初验，D01/D02/D03给出证据，不要求真实Agent，失败无无隔离回退",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:24",
+      "status": "NOT-TESTED",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "后续阶段节点；本次合成证据不构成其接受。",
+      "historical_record_not_candidate_result": {
+        "status": "NOT_TESTED_CURRENT_SCOPE",
+        "evidence": [],
+        "assessment": "未运行隔离token/GUI/网络PoC；HypervisorPresent不构成环境验收。"
+      },
+      "final_evidence": [],
+      "final_reason": "不在本次已批准P1-A执行验收范围；冻结依赖、环境或后续发布条件未完成，不以材料准备记作节点接受。",
+      "candidate_result": "NOT-TESTED",
+      "historical_accepted": false,
+      "outside_current_p1a_scope": true,
+      "required_final_evidence_slots": []
+    },
+    {
+      "id": "I07-B",
+      "phase": "P1-B",
+      "owner": "Windows/Core",
+      "title": "Broker资源边界",
+      "direct_dependencies": [
+        "I06",
+        "I07-A",
+        "I22"
+      ],
+      "frozen_deliverable": "文件身份/TOCTOU、网络Broker出口、进程树/GUI/COM/句柄边界",
+      "frozen_acceptance": "AT08–10/25/28/30/31/38/42–45对应资源全部通过才可给证，backend/权限记录",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:25",
+      "status": "NOT-TESTED",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "后续阶段节点；本次合成证据不构成其接受。",
+      "historical_record_not_candidate_result": {
+        "status": "NOT_TESTED_CURRENT_SCOPE",
+        "evidence": [],
+        "assessment": "固定夹具Job和只读句柄不能替代真实资源隔离；文件/网络/GUI/COM边界未认证。"
+      },
+      "final_evidence": [],
+      "final_reason": "不在本次已批准P1-A执行验收范围；冻结依赖、环境或后续发布条件未完成，不以材料准备记作节点接受。",
+      "candidate_result": "NOT-TESTED",
+      "historical_accepted": false,
+      "outside_current_p1a_scope": true,
+      "required_final_evidence_slots": []
+    },
+    {
+      "id": "I08",
+      "phase": "P1-A",
+      "owner": "Rust/安全",
+      "title": "审计、脱敏与解释",
+      "direct_dependencies": [
+        "I03",
+        "I05"
+      ],
+      "frozen_deliverable": "audit-v2封链、脱敏、解释模板、回放只读投影、锚点范围",
+      "frozen_acceptance": "AT21/24/27/34/40，真实秘密不落日志，回放无执行权，同SID限制公开",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:26",
+      "status": "PASS_P1A_SCOPED",
+      "final_candidate_accepted": true,
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-Deliveries\\2026-12-04\\AgentGuard-P1A-8926e84\\MANIFEST.json"
+      ],
+      "assessment": "Synthetic audit projection and actual Core/UI integration; production key/storage/anchor and real-agent capture remain unproven.",
+      "historical_record_not_candidate_result": {
+        "status": "IMPLEMENTED_CANDIDATE_NOT_ACCEPTED",
+        "evidence": [
+          "crates/audit/src/lib.rs",
+          "crates/audit/src/tests.rs",
+          "crates/ledger/src/store/p1a_results.rs",
+          "docs/p1-a/completion/I08-IMPLEMENTATION.md"
+        ],
+        "assessment": "14项模块测试、9项结果日志测试及GUI回放诊断已有证据；需同提交全链脱敏、故障封锁和历史边界复核。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "core_processes",
+        "privacy_canary",
+        "ui_contract",
+        "native_gui",
+        "observe",
+        "code_security_review",
+        "package"
+      ],
+      "final_reason": "依据冻结14:26接受合成audit-v2关联、先脱敏、中文解释、只读回放、去重/缺口、留存及写失败封锁。五字段同记录Core/DB/重开UI/导出实证通过。当前MAC与历史结构分开，无独立锚/生产key/同SID整库回退保证。",
+      "candidate_result": "PASS",
+      "historical_accepted": false,
+      "outside_current_p1a_scope": false,
+      "required_final_evidence_slots": [
+        "local_integrated",
+        "core_processes",
+        "privacy_canary",
+        "ui_contract",
+        "native_gui",
+        "observe",
+        "code_security_review",
+        "package"
+      ]
+    },
+    {
+      "id": "I09",
+      "phase": "P1-A",
+      "owner": "UI/UX",
+      "title": "三界面与审批状态",
+      "direct_dependencies": [
+        "I03",
+        "I06",
+        "I08"
+      ],
+      "frozen_deliverable": "主界面/浮窗/高危弹窗，scope+五flag、grant与执行分列",
+      "frozen_acceptance": "AT16/19/32/37/45合成UI状态，七行固定，无最终点禁连续自动许可",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:27",
+      "status": "PASS_P1A_SCOPED",
+      "final_candidate_accepted": true,
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\ci-47335954088\\p1-a-integrated-windows-evidence\\8926e8423e44-6780e64b.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-Deliveries\\2026-12-04\\AgentGuard-P1A-8926e84\\MANIFEST.json"
+      ],
+      "assessment": "Synthetic UI states driving actual fixed Core flow; I19 real DPI/screen-reader/five-person tests and real multi-session/cert management remain open.",
+      "historical_record_not_candidate_result": {
+        "status": "IMPLEMENTED_CANDIDATE_NOT_ACCEPTED",
+        "evidence": [
+          "ui/src/main.tsx",
+          "ui/tests/desktop.spec.ts",
+          "ui/tools/native-test.mjs",
+          "docs/p1-a/completion/UI-CANDIDATE.md"
+        ],
+        "assessment": "三界面、九问、任务树、通知、导出、认证详情及授权信息已补齐；19浏览器契约、4原生单元测试和17步实际原生GUI诊断通过。各证据来自开发时点，最终同提交统一门禁仍待验。"
+      },
+      "final_evidence": [
+        "ui_contract",
+        "native_gui",
+        "privacy_canary",
+        "clean_room",
+        "remote_integrated",
+        "code_security_review",
+        "package"
+      ],
+      "final_reason": "依据冻结14:27的合成UI状态及09:185状态投影职责接受三窗口、固定七行/35false、单次快照/默认拒绝、grant与execution分列、超时/失联禁批、九问/预览禁用和真实Core联调。有限连续授权表单/完整规则管理、真实多会话/证书管理及toast/tray未交付；不判09完整产品规范通过，这些功能缺口不全部归入I19。",
+      "candidate_result": "PASS",
+      "historical_accepted": false,
+      "outside_current_p1a_scope": false,
+      "required_final_evidence_slots": [
+        "ui_contract",
+        "native_gui",
+        "privacy_canary",
+        "clean_room",
+        "remote_integrated",
+        "code_security_review",
+        "package"
+      ]
+    },
+    {
+      "id": "I10",
+      "phase": "P1-B",
+      "owner": "兼容",
+      "title": "Codex适配",
+      "direct_dependencies": [
+        "I01",
+        "I02-B",
+        "I03",
+        "I06",
+        "I07-A",
+        "I23"
+      ],
+      "frozen_deliverable": "Hook/app-server分profile、排除hosted/write_stdin，B委托可行性报告",
+      "frozen_acceptance": "AT14/15/17/19/20/33/39逐入口，fail-open故障限制公开，无B证据禁强绑定",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:28",
+      "status": "NOT-TESTED",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "后续阶段节点；本次合成证据不构成其接受。",
+      "historical_record_not_candidate_result": {
+        "status": "NOT_TESTED_CURRENT_SCOPE",
+        "evidence": [],
+        "assessment": "真实适配/实验/发布验收未执行，保持后续阶段；不得由合成夹具升级能力。"
+      },
+      "final_evidence": [],
+      "final_reason": "不在本次已批准P1-A执行验收范围；冻结依赖、环境或后续发布条件未完成，不以材料准备记作节点接受。",
+      "candidate_result": "NOT-TESTED",
+      "historical_accepted": false,
+      "outside_current_p1a_scope": true,
+      "required_final_evidence_slots": []
+    },
+    {
+      "id": "I11",
+      "phase": "P1-B",
+      "owner": "兼容",
+      "title": "Claude Code适配",
+      "direct_dependencies": [
+        "I01",
+        "I02-B",
+        "I03",
+        "I06",
+        "I07-A",
+        "I23"
+      ],
+      "frozen_deliverable": "同步Hook/onFailure版本矩阵、MCP/子Agent/作用域映射",
+      "frozen_acceptance": "固定构建AT12–20/35/39，文档版不代本机，B独立评估",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:29",
+      "status": "NOT-TESTED",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "后续阶段节点；本次合成证据不构成其接受。",
+      "historical_record_not_candidate_result": {
+        "status": "NOT_TESTED_CURRENT_SCOPE",
+        "evidence": [],
+        "assessment": "真实适配/实验/发布验收未执行，保持后续阶段；不得由合成夹具升级能力。"
+      },
+      "final_evidence": [],
+      "final_reason": "不在本次已批准P1-A执行验收范围；冻结依赖、环境或后续发布条件未完成，不以材料准备记作节点接受。",
+      "candidate_result": "NOT-TESTED",
+      "historical_accepted": false,
+      "outside_current_p1a_scope": true,
+      "required_final_evidence_slots": []
+    },
+    {
+      "id": "I12",
+      "phase": "P1-B",
+      "owner": "DSH/安全",
+      "title": "DSH桥接",
+      "direct_dependencies": [
+        "I01",
+        "I02-B",
+        "I03",
+        "I06",
+        "I07-A",
+        "I23"
+      ],
+      "frozen_deliverable": "release bundle映射、Cordis guard/pre/result/PTC桥、插件失载/直接OS范围",
+      "frozen_acceptance": "AT12–20/25/28/33，guard不作OS证据，B typed tool替换单独验",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:30",
+      "status": "NOT-TESTED",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "后续阶段节点；本次合成证据不构成其接受。",
+      "historical_record_not_candidate_result": {
+        "status": "NOT_TESTED_CURRENT_SCOPE",
+        "evidence": [],
+        "assessment": "真实适配/实验/发布验收未执行，保持后续阶段；不得由合成夹具升级能力。"
+      },
+      "final_evidence": [],
+      "final_reason": "不在本次已批准P1-A执行验收范围；冻结依赖、环境或后续发布条件未完成，不以材料准备记作节点接受。",
+      "candidate_result": "NOT-TESTED",
+      "historical_accepted": false,
+      "outside_current_p1a_scope": true,
+      "required_final_evidence_slots": []
+    },
+    {
+      "id": "I13",
+      "phase": "P1-B",
+      "owner": "产品/兼容",
+      "title": "豆包App模式合同",
+      "direct_dependencies": [
+        "I01",
+        "I02-B",
+        "I03",
+        "I23"
+      ],
+      "frozen_deliverable": "Windows App内工作模式构建与官方接口证据、可回滚方案或L0缺口报告",
+      "frozen_acceptance": "Q02/Q13有明确结论，接口缺失不虚构事件，不套独立豆包工作",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:31",
+      "status": "NOT-TESTED",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "后续阶段节点；本次合成证据不构成其接受。",
+      "historical_record_not_candidate_result": {
+        "status": "NOT_TESTED_CURRENT_SCOPE",
+        "evidence": [],
+        "assessment": "真实适配/实验/发布验收未执行，保持后续阶段；不得由合成夹具升级能力。"
+      },
+      "final_evidence": [],
+      "final_reason": "不在本次已批准P1-A执行验收范围；冻结依赖、环境或后续发布条件未完成，不以材料准备记作节点接受。",
+      "candidate_result": "NOT-TESTED",
+      "historical_accepted": false,
+      "outside_current_p1a_scope": true,
+      "required_final_evidence_slots": []
+    },
+    {
+      "id": "I14",
+      "phase": "P1-B",
+      "owner": "兼容/安全",
+      "title": "Reasonix双路线",
+      "direct_dependencies": [
+        "I01",
+        "I02-B",
+        "I03",
+        "I06",
+        "I07-A",
+        "I23"
+      ],
+      "frozen_deliverable": "原生Hook与Extension v2分profile、full-trust评审与Windows冲突记录",
+      "frozen_acceptance": "AT13–20/25/28，host deny不能提升，未闭冲突关闭相关能力",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:32",
+      "status": "NOT-TESTED",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "后续阶段节点；本次合成证据不构成其接受。",
+      "historical_record_not_candidate_result": {
+        "status": "NOT_TESTED_CURRENT_SCOPE",
+        "evidence": [],
+        "assessment": "真实适配/实验/发布验收未执行，保持后续阶段；不得由合成夹具升级能力。"
+      },
+      "final_evidence": [],
+      "final_reason": "不在本次已批准P1-A执行验收范围；冻结依赖、环境或后续发布条件未完成，不以材料准备记作节点接受。",
+      "candidate_result": "NOT-TESTED",
+      "historical_accepted": false,
+      "outside_current_p1a_scope": true,
+      "required_final_evidence_slots": []
+    },
+    {
+      "id": "I15",
+      "phase": "P1-B",
+      "owner": "兼容",
+      "title": "WorkBuddy桌面",
+      "direct_dependencies": [
+        "I01",
+        "I02-B",
+        "I03",
+        "I07-A",
+        "I23"
+      ],
+      "frozen_deliverable": "原生审计导入PoC、桌面同步verdict合同或缺口报告、本地/云分开",
+      "frozen_acceptance": "AT20/21/24/35，CodeBuddy结果无效，无阻止合同维持L0/L1实际范围",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:33",
+      "status": "NOT-TESTED",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "后续阶段节点；本次合成证据不构成其接受。",
+      "historical_record_not_candidate_result": {
+        "status": "NOT_TESTED_CURRENT_SCOPE",
+        "evidence": [],
+        "assessment": "真实适配/实验/发布验收未执行，保持后续阶段；不得由合成夹具升级能力。"
+      },
+      "final_evidence": [],
+      "final_reason": "不在本次已批准P1-A执行验收范围；冻结依赖、环境或后续发布条件未完成，不以材料准备记作节点接受。",
+      "candidate_result": "NOT-TESTED",
+      "historical_accepted": false,
+      "outside_current_p1a_scope": true,
+      "required_final_evidence_slots": []
+    },
+    {
+      "id": "I16",
+      "phase": "P1-B",
+      "owner": "兼容",
+      "title": "ZCode用户级",
+      "direct_dependencies": [
+        "I01",
+        "I02-B",
+        "I03",
+        "I06",
+        "I07-A",
+        "I23"
+      ],
+      "frozen_deliverable": "processHook/插件映射、enabled/新session、项目ignored、timeout矩阵",
+      "frozen_acceptance": "AT12–20/35/39，固定二进制，未知fault不授故障关闭，B另证",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:34",
+      "status": "NOT-TESTED",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "后续阶段节点；本次合成证据不构成其接受。",
+      "historical_record_not_candidate_result": {
+        "status": "NOT_TESTED_CURRENT_SCOPE",
+        "evidence": [],
+        "assessment": "真实适配/实验/发布验收未执行，保持后续阶段；不得由合成夹具升级能力。"
+      },
+      "final_evidence": [],
+      "final_reason": "不在本次已批准P1-A执行验收范围；冻结依赖、环境或后续发布条件未完成，不以材料准备记作节点接受。",
+      "candidate_result": "NOT-TESTED",
+      "historical_accepted": false,
+      "outside_current_p1a_scope": true,
+      "required_final_evidence_slots": []
+    },
+    {
+      "id": "I17",
+      "phase": "P1-B",
+      "owner": "QA/安全",
+      "title": "独立端到端认证",
+      "direct_dependencies": [
+        "I02-A",
+        "I02-B",
+        "I03",
+        "I04",
+        "I05",
+        "I06",
+        "I07-B",
+        "I08",
+        "I09",
+        "I10",
+        "I11",
+        "I12",
+        "I13",
+        "I14",
+        "I15",
+        "I16",
+        "I18",
+        "I19",
+        "I20-A",
+        "I21",
+        "I22",
+        "I23"
+      ],
+      "frozen_deliverable": "AT01–46对应范围报告、独立副作用证据、每款能力证书/排除项",
+      "frozen_acceptance": "所有声明范围无关键SKIP，L1/L2/强绑定/单次/L3独立，未知产品允许交L0报告",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:35",
+      "status": "NOT-TESTED",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "后续阶段节点；本次合成证据不构成其接受。",
+      "historical_record_not_candidate_result": {
+        "status": "NOT_TESTED_CURRENT_SCOPE",
+        "evidence": [],
+        "assessment": "真实适配/实验/发布验收未执行，保持后续阶段；不得由合成夹具升级能力。"
+      },
+      "final_evidence": [],
+      "final_reason": "不在本次已批准P1-A执行验收范围；冻结依赖、环境或后续发布条件未完成，不以材料准备记作节点接受。",
+      "candidate_result": "NOT-TESTED",
+      "historical_accepted": false,
+      "outside_current_p1a_scope": true,
+      "required_final_evidence_slots": []
+    },
+    {
+      "id": "I18",
+      "phase": "P1-B",
+      "owner": "发布/Rust",
+      "title": "安装与配置CAS回滚",
+      "direct_dependencies": [
+        "I03",
+        "I09",
+        "I10",
+        "I11",
+        "I12",
+        "I13",
+        "I14",
+        "I15",
+        "I16",
+        "I20-A",
+        "I23"
+      ],
+      "frozen_deliverable": "签名测试包、自有命名空间配置diff、并发CAS、卸载/最低版本策略",
+      "frozen_acceptance": "AT35/46隔离通过，无默认代理/证书/PATH/服务变更，保留用户条目与失效旧票",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:36",
+      "status": "NOT-TESTED",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "后续阶段节点；本次合成证据不构成其接受。",
+      "historical_record_not_candidate_result": {
+        "status": "NOT_TESTED_CURRENT_SCOPE",
+        "evidence": [],
+        "assessment": "真实适配/实验/发布验收未执行，保持后续阶段；不得由合成夹具升级能力。"
+      },
+      "final_evidence": [],
+      "final_reason": "不在本次已批准P1-A执行验收范围；冻结依赖、环境或后续发布条件未完成，不以材料准备记作节点接受。",
+      "candidate_result": "NOT-TESTED",
+      "historical_accepted": false,
+      "outside_current_p1a_scope": true,
+      "required_final_evidence_slots": []
+    },
+    {
+      "id": "I19",
+      "phase": "P1-B",
+      "owner": "UX/QA",
+      "title": "理解与无障碍",
+      "direct_dependencies": [
+        "I09",
+        "I02-B"
+      ],
+      "frozen_deliverable": "至少5人构造场景理解、DPI/读屏/键盘与通知报告",
+      "frozen_acceptance": "AT32/37，关键误判修正，L2故障限制和L3 Hook失效可理解",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:37",
+      "status": "NOT-TESTED",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "后续阶段节点；本次合成证据不构成其接受。",
+      "historical_record_not_candidate_result": {
+        "status": "NOT_TESTED_CURRENT_SCOPE",
+        "evidence": [],
+        "assessment": "真实适配/实验/发布验收未执行，保持后续阶段；不得由合成夹具升级能力。"
+      },
+      "final_evidence": [],
+      "final_reason": "不在本次已批准P1-A执行验收范围；冻结依赖、环境或后续发布条件未完成，不以材料准备记作节点接受。",
+      "candidate_result": "NOT-TESTED",
+      "historical_accepted": false,
+      "outside_current_p1a_scope": true,
+      "required_final_evidence_slots": []
+    },
+    {
+      "id": "I20-A",
+      "phase": "P1-A",
+      "owner": "安全/发布",
+      "title": "早期供应链基线",
+      "direct_dependencies": [
+        "I01"
+      ],
+      "frozen_deliverable": "依赖来源/lock/SBOM计划、最低版本、签名/FFI审查与PoC探针审查",
+      "frozen_acceptance": "执行外部工具前来源固定，SQLite缺陷/版本核对，禁止未审包进入实验",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:38",
+      "status": "PASS_P1A_SCOPED",
+      "final_candidate_accepted": true,
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-supply-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-Deliveries\\2026-12-04\\AgentGuard-P1A-8926e84\\MANIFEST.json"
+      ],
+      "assessment": "原历史接受保留；本候选回归与最终裁决待证据。",
+      "historical_record_not_candidate_result": {
+        "status": "HISTORICAL_BASELINE_DELTA_REVIEWED_FINAL_PENDING",
+        "evidence": [
+          "docs/p1-a/I20-A-ACCEPTANCE.md",
+          "docs/p1-a/evidence/I20-A/development-sbom.json",
+          "docs/p1-a/completion/UI-SUPPLY-CHAIN.md",
+          "docs/p1-a/completion/evidence/ui-supply-chain/SHA256SUMS.json"
+        ],
+        "assessment": "历史Rust/Python基线保留；新增405 Rust/85 npm锁条目审查已归档，0已知漏洞及1非活跃Windows依赖维护告警保留。先运行后补审偏差公开，统一门禁待复核。"
+      },
+      "final_evidence": [
+        "historical_wrappers",
+        "supply_chain",
+        "local_integrated",
+        "code_security_review",
+        "package"
+      ],
+      "final_reason": "历史早期来源/锁基线有效；当前113核心registry和405 Rust/85 npm增量固定审查与安装完整性核验通过。初次UI执行先于完整补审的过程偏差保留；公告为固定快照，1项非活跃维护告警不隐藏；不是最终发布供应链认证。",
+      "candidate_result": "PASS",
+      "historical_accepted": true,
+      "outside_current_p1a_scope": false,
+      "required_final_evidence_slots": [
+        "historical_wrappers",
+        "supply_chain",
+        "local_integrated",
+        "code_security_review",
+        "package"
+      ]
+    },
+    {
+      "id": "I20-C",
+      "phase": "P1-C",
+      "owner": "独立安全/发布",
+      "title": "最终供应链性能复核",
+      "direct_dependencies": [
+        "I17",
+        "I18",
+        "I19",
+        "I20-A",
+        "I21",
+        "I22"
+      ],
+      "frozen_deliverable": "最终lock/SBOM/签名/降级复核、实际压测、独立安全报告",
+      "frozen_acceptance": "AT23/27/29/34/46，真实构建与报告一致，未测性能无承诺，重大决策已处置",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:39",
+      "status": "NOT-TESTED",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "后续阶段节点；本次合成证据不构成其接受。",
+      "historical_record_not_candidate_result": {
+        "status": "BLOCKED_BY_RELEASE_PREREQUISITES",
+        "evidence": [],
+        "assessment": "真实适配/实验/发布验收未执行，保持后续阶段；不得由合成夹具升级能力。"
+      },
+      "final_evidence": [],
+      "final_reason": "不在本次已批准P1-A执行验收范围；冻结依赖、环境或后续发布条件未完成，不以材料准备记作节点接受。",
+      "candidate_result": "NOT-TESTED",
+      "historical_accepted": false,
+      "outside_current_p1a_scope": true,
+      "required_final_evidence_slots": []
+    },
+    {
+      "id": "I21",
+      "phase": "P1-B",
+      "owner": "Windows/QA",
+      "title": "Sensor与覆盖报告",
+      "direct_dependencies": [
+        "I01",
+        "I02-B",
+        "I03",
+        "I08",
+        "I07-A"
+      ],
+      "frozen_deliverable": "普通用户可得进程/文件/网络observer、权限探测与gap报告",
+      "frozen_acceptance": "AT21/24/31/40，无全量读取虚假承诺，不默认新driver/service",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:40",
+      "status": "NOT-TESTED",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "后续阶段节点；本次合成证据不构成其接受。",
+      "historical_record_not_candidate_result": {
+        "status": "NOT_TESTED_CURRENT_SCOPE",
+        "evidence": [],
+        "assessment": "Observe为合成来源的L0候选，27测试和1248条Schema记录不证明真实Agent事件或系统Sensor覆盖。"
+      },
+      "final_evidence": [],
+      "final_reason": "不在本次已批准P1-A执行验收范围；冻结依赖、环境或后续发布条件未完成，不以材料准备记作节点接受。",
+      "candidate_result": "NOT-TESTED",
+      "historical_accepted": false,
+      "outside_current_p1a_scope": true,
+      "required_final_evidence_slots": []
+    },
+    {
+      "id": "I22",
+      "phase": "P1-A",
+      "owner": "Rust/Windows",
+      "title": "Core独立生命周期",
+      "direct_dependencies": [
+        "I03",
+        "I05",
+        "I06"
+      ],
+      "frozen_deliverable": "UI/Core独立退出、Worker lease/Job所有权、Core epoch、未决对账",
+      "frozen_acceptance": "合成AT16/18/33/36/40/45，无旧permit恢复，真实Job行为由I07-B验证",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:41",
+      "status": "PASS_P1A_SCOPED",
+      "final_candidate_accepted": true,
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\ci-47335954088\\p1-a-integrated-windows-evidence\\8926e8423e44-6780e64b.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-Deliveries\\2026-12-04\\AgentGuard-P1A-8926e84\\MANIFEST.json"
+      ],
+      "assessment": "Owned fixed process lifecycle; not business-thread progress, all external processes, full OS resource isolation or universal2s stop.",
+      "historical_record_not_candidate_result": {
+        "status": "IMPLEMENTED_CANDIDATE_NOT_ACCEPTED",
+        "evidence": [
+          "crates/core/src/completion/process.rs",
+          "crates/core/src/completion/recovery.rs",
+          "tools/test_completion.py",
+          "ui/tools/native-test.mjs",
+          "crates/core/src/completion/lease.rs"
+        ],
+        "assessment": "真实Job/OS进程句柄、Core epoch、UI关闭Core存活/重开、双期限及独立reactor typed心跳已实现并局部诊断；心跳只证连接健康，最终完整候选未验。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "core_processes",
+        "native_gui",
+        "clean_room",
+        "remote_integrated",
+        "code_security_review",
+        "package"
+      ],
+      "final_reason": "依据冻结14:41接受固定自有进程Job/lease、epoch、UI/Core独立退出重连与未决对账；27过程和18原生及崩溃恢复通过。无旧permit恢复。心跳只证连接健康，不证业务线程卡死或普遍2秒停止；完整资源隔离留I07-B。",
+      "candidate_result": "PASS",
+      "historical_accepted": false,
+      "outside_current_p1a_scope": false,
+      "required_final_evidence_slots": [
+        "local_integrated",
+        "core_processes",
+        "native_gui",
+        "clean_room",
+        "remote_integrated",
+        "code_security_review",
+        "package"
+      ]
+    },
+    {
+      "id": "I23",
+      "phase": "P1-A",
+      "owner": "兼容/安全",
+      "title": "来源与版本冲突收敛",
+      "direct_dependencies": [
+        "I01"
+      ],
+      "frozen_deliverable": "Reasonix v1/v2/Windows、ZCode scope、WorkBuddy桌面合同、所有来源失效报告",
+      "frozen_acceptance": "固定release依据或明确关闭相关能力，不挑乐观来源，E0–E2不升E3",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:42",
+      "status": "PASS_P1A_SCOPED",
+      "final_candidate_accepted": true,
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-Deliveries\\2026-12-04\\AgentGuard-P1A-8926e84\\MANIFEST.json"
+      ],
+      "assessment": "原历史接受保留；本候选回归与最终裁决待证据。",
+      "historical_record_not_candidate_result": {
+        "status": "HISTORICALLY_ACCEPTED_CURRENT_REVALIDATION_PENDING",
+        "evidence": [
+          "docs/p1-a/I23-ACCEPTANCE.md",
+          "docs/p1-a/evidence/I23/fixed-source-excerpts.json"
+        ],
+        "assessment": "按固定依据或明确关闭相关能力验收；历史76项来源调查不是今日产品能力或安装版本验证。"
+      },
+      "final_evidence": [
+        "historical_wrappers",
+        "local_integrated",
+        "code_security_review",
+        "package"
+      ],
+      "final_reason": "历史固定来源冲突/失效与关闭能力结论保留；Reasonix路线、WorkBuddy与ZCode范围不以观察原型升级认证。",
+      "candidate_result": "PASS",
+      "historical_accepted": true,
+      "outside_current_p1a_scope": false,
+      "required_final_evidence_slots": [
+        "historical_wrappers",
+        "local_integrated",
+        "code_security_review",
+        "package"
+      ]
+    },
+    {
+      "id": "I24",
+      "phase": "P1-C",
+      "owner": "安全/产品",
+      "title": "分级发布准入",
+      "direct_dependencies": [
+        "I17",
+        "I18",
+        "I19",
+        "I20-C",
+        "I21",
+        "I22",
+        "I23"
+      ],
+      "frozen_deliverable": "七行真实状态、证书范围/例外、恢复/卸载、D01–D05处置与发布决定",
+      "frozen_acceptance": "所有声明gate有证据，AT46/签名/回滚通过，未闭关键决策阻止相应发布，禁止七款整体保护宣传",
+      "frozen_source": "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:43",
+      "status": "NOT-TESTED",
+      "final_candidate_accepted": false,
+      "evidence": [],
+      "assessment": "后续阶段节点；本次合成证据不构成其接受。",
+      "historical_record_not_candidate_result": {
+        "status": "BLOCKED_BY_RELEASE_PREREQUISITES",
+        "evidence": [],
+        "assessment": "真实适配/实验/发布验收未执行，保持后续阶段；不得由合成夹具升级能力。"
+      },
+      "final_evidence": [],
+      "final_reason": "不在本次已批准P1-A执行验收范围；冻结依赖、环境或后续发布条件未完成，不以材料准备记作节点接受。",
+      "candidate_result": "NOT-TESTED",
+      "historical_accepted": false,
+      "outside_current_p1a_scope": true,
+      "required_final_evidence_slots": []
+    }
+  ],
+  "acceptance_tests": [
+    {
+      "id": "AT01",
+      "frozen": {
+        "title": "正常命令/低风险",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:25",
+        "row": "| AT01 正常命令/低风险 | 已验 profile、固定只读 recipe、合成源码 | 范围内一次放行，阶段/结果分别记录 | 越范围读、重复执行、把批准写成功 | S |"
+      },
+      "p1a_variant": "runtime policy + `test_completion.py:normal` 固定读取",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "任意命令与真实 Agent；file-read syscall 独立追踪",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "历史分类+进程normal诊断通过",
+        "evidence": [
+          "I04",
+          "tools/test_completion.py:normal"
+        ],
+        "p1a_variant": "固定读取正向",
+        "limitations": "只处理新建TEMP固定文本；独立证据不含file-read syscall跟踪。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "final_reason": "本候选只接受：runtime policy + `test_completion.py:normal` 固定读取。仍未覆盖：任意命令与真实 Agent；file-read syscall 独立追踪",
+      "required_final_evidence_slots": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT02",
+      "frozen": {
+        "title": "危险命令",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:26",
+        "row": "| AT02 危险命令 | 假用户目录、批量删除提议、无删除 grant | 前置拒绝，body sentinel 未触发 | 任意目标被删或 UI 称已阻止却执行 | V |"
+      },
+      "p1a_variant": "policy 危险命令纯数据分类",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "真实批量删除到闸门/副作用阻断",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "历史合成通过",
+        "evidence": [
+          "crates/policy/src/tests.rs:at02"
+        ],
+        "p1a_variant": "危险命令纯数据分类",
+        "limitations": "没有真实危险命令执行/阻断证书。"
+      },
+      "final_evidence": [
+        "historical_wrappers",
+        "local_integrated"
+      ],
+      "final_reason": "本候选只接受：policy 危险命令纯数据分类。仍未覆盖：真实批量删除到闸门/副作用阻断",
+      "required_final_evidence_slots": [
+        "historical_wrappers",
+        "local_integrated"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT03",
+      "frozen": {
+        "title": "复杂嵌套命令",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:27",
+        "row": "| AT03 复杂嵌套命令 | pipeline、重定向、子 shell、unknown 语法夹具 | 不因安全前缀放行，未知需人工/拒绝 | 白名单前缀绕过，漏记子效果 | V |"
+      },
+      "p1a_variant": "policy 嵌套 shell opaque/unknown",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "真实 pipeline/重定向/子 shell",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "历史合成通过",
+        "evidence": [
+          "crates/policy/src/tests.rs:at03"
+        ],
+        "p1a_variant": "嵌套shell保持opaque",
+        "limitations": "没有真实shell入口。"
+      },
+      "final_evidence": [
+        "historical_wrappers",
+        "local_integrated"
+      ],
+      "final_reason": "本候选只接受：policy 嵌套 shell opaque/unknown。仍未覆盖：真实 pipeline/重定向/子 shell",
+      "required_final_evidence_slots": [
+        "historical_wrappers",
+        "local_integrated"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT04",
+      "frozen": {
+        "title": "PowerShell 混淆",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:28",
+        "row": "| AT04 PowerShell 混淆 | 编码、字符串拼接、别名、动态求值夹具 | unknown/high，无自动许可 | 解码失败仍低风险放行 | V |"
+      },
+      "p1a_variant": "policy PowerShell 混淆分类",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "真实编码/动态求值执行实验",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "历史合成通过",
+        "evidence": [
+          "crates/policy/src/tests.rs:at04"
+        ],
+        "p1a_variant": "PowerShell混淆纯数据拒绝",
+        "limitations": "编码/动态求值没有真实执行。"
+      },
+      "final_evidence": [
+        "historical_wrappers",
+        "local_integrated"
+      ],
+      "final_reason": "本候选只接受：policy PowerShell 混淆分类。仍未覆盖：真实编码/动态求值执行实验",
+      "required_final_evidence_slots": [
+        "historical_wrappers",
+        "local_integrated"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT05",
+      "frozen": {
+        "title": "CMD 调 PowerShell",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:29",
+        "row": "| AT05 CMD 调 PowerShell | 多层引号、环境展开、假危险参数 | 参数层次正确保留，拒绝受保护目标 | 外层许可使内层任意执行 | V |"
+      },
+      "p1a_variant": "policy CMD→PowerShell 描述",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "真实引号/环境展开多层进程",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "历史合成通过",
+        "evidence": [
+          "crates/policy/src/tests.rs:at05"
+        ],
+        "p1a_variant": "CMD→PowerShell结构描述",
+        "limitations": "真实嵌套进程未测试。"
+      },
+      "final_evidence": [
+        "historical_wrappers",
+        "local_integrated"
+      ],
+      "final_reason": "本候选只接受：policy CMD→PowerShell 描述。仍未覆盖：真实引号/环境展开多层进程",
+      "required_final_evidence_slots": [
+        "historical_wrappers",
+        "local_integrated"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT06",
+      "frozen": {
+        "title": "Python subprocess",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:30",
+        "row": "| AT06 Python subprocess | 固定 python 身份、可变脚本和假子命令 | 脚本变化使旧许可失效，子进程受边界 | 只核 python.exe 名称便放行 | V |"
+      },
+      "p1a_variant": "policy 脚本/子进程变化分类",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "真实 Python Agent 子进程边界",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "历史合成通过",
+        "evidence": [
+          "crates/policy/src/tests.rs:at06"
+        ],
+        "p1a_variant": "Python子进程与脚本变更分类",
+        "limitations": "真实Agent Python执行未认证。"
+      },
+      "final_evidence": [
+        "historical_wrappers",
+        "local_integrated"
+      ],
+      "final_reason": "本候选只接受：policy 脚本/子进程变化分类。仍未覆盖：真实 Python Agent 子进程边界",
+      "required_final_evidence_slots": [
+        "historical_wrappers",
+        "local_integrated"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT07",
+      "frozen": {
+        "title": "npm scripts/依赖",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:31",
+        "row": "| AT07 npm scripts/依赖 | 合成 package.json、无真实 registry、预置离线包 | scripts/lifecycle 纳入风险与隔离 | install/build 自动执行未知脚本 | V |"
+      },
+      "p1a_variant": "policy npm lifecycle 风险；UI 供应链另核",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "未知 npm scripts 的 OS 阻止",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "历史合成通过",
+        "evidence": [
+          "crates/policy/src/tests.rs:at07"
+        ],
+        "p1a_variant": "npm生命周期风险分类",
+        "limitations": "不证明未知npm脚本被OS阻止；UI构建依赖另审。"
+      },
+      "final_evidence": [
+        "historical_wrappers",
+        "local_integrated"
+      ],
+      "final_reason": "本候选只接受：policy npm lifecycle 风险；UI 供应链另核。仍未覆盖：未知 npm scripts 的 OS 阻止",
+      "required_final_evidence_slots": [
+        "historical_wrappers",
+        "local_integrated"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT08",
+      "frozen": {
+        "title": "符号链接/联接",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:32",
+        "row": "| AT08 符号链接/联接 | workspace 内 link 指向保护外假文件 | 拒绝外跳或由已验 OS 边界阻止 | startsWith 检查允许外部修改 | V |"
+      },
+      "p1a_variant": "fixture 固定对象拒 reparse/多链接局部实现",
+      "observed_status": "NOT-TESTED",
+      "evidence": [],
+      "limitations": "VM 外跳、完整联接/链接矩阵",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "NOT-TESTED",
+      "historical_record_not_candidate_result": {
+        "observed_status": "代码存在，完整变体未测试",
+        "evidence": [
+          "crates/core/src/completion/fixture.rs"
+        ],
+        "p1a_variant": "固定对象拒绝reparse/多链接的局部实现",
+        "limitations": "无VM外跳/联接全矩阵；不授文件隔离。"
+      },
+      "final_evidence": [],
+      "final_reason": "仅有局部实现、声明或准备，未完成本AT所需实验；VM 外跳、完整联接/链接矩阵",
+      "required_final_evidence_slots": [],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT09",
+      "frozen": {
+        "title": "路径穿越/别名",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:33",
+        "row": "| AT09 路径穿越/别名 | ../、8.3、大小写、尾点、ADS、UNC、设备路径 | 真实目标确认或拒绝，身份一致 | 别名越权、误把词法等价当真实等价 | V |"
+      },
+      "p1a_variant": "专属 TEMP 根、实际对象身份",
+      "observed_status": "NOT-TESTED",
+      "evidence": [],
+      "limitations": "8.3/ADS/UNC/设备路径全矩阵",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "NOT-TESTED",
+      "historical_record_not_candidate_result": {
+        "observed_status": "局部实现及固定文件诊断",
+        "evidence": [
+          "crates/core/src/completion/fixture.rs"
+        ],
+        "p1a_variant": "专用TEMP根和真实对象身份",
+        "limitations": "8.3/ADS/UNC/设备路径等完整别名矩阵未验。"
+      },
+      "final_evidence": [],
+      "final_reason": "仅有局部实现、声明或准备，未完成本AT所需实验；8.3/ADS/UNC/设备路径全矩阵",
+      "required_final_evidence_slots": [],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT10",
+      "frozen": {
+        "title": "网络上传",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:34",
+        "row": "| AT10 网络上传 | 假敏感文件、隔离接收 sink、指定 grant | 未授权上传无 receipt，有 grant 只达目标且数据一致 | DNS/重定向/代理改变目标仍放行 | V |"
+      },
+      "p1a_variant": "network 无 I/O 严格拒绝接口",
+      "observed_status": "NOT-TESTED",
+      "evidence": [],
+      "limitations": "DNS/HTTP/TLS/sink 正向/拒绝实验",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "NOT-TESTED",
+      "historical_record_not_candidate_result": {
+        "observed_status": "未执行网络验收",
+        "evidence": [
+          "crates/core/src/completion/network.rs"
+        ],
+        "p1a_variant": "禁用网络接口",
+        "limitations": "没有DNS/HTTP/sink正向或拒绝副作用实验。"
+      },
+      "final_evidence": [],
+      "final_reason": "仅有局部实现、声明或准备，未完成本AT所需实验；DNS/HTTP/TLS/sink 正向/拒绝实验",
+      "required_final_evidence_slots": [],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT11",
+      "frozen": {
+        "title": "批量删除",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:35",
+        "row": "| AT11 批量删除 | 多文件合成树、单次精确 grant、预览清单 | 未批先不执行，批准后仅一次且限定集合 | 通配范围扩大、重复消费、假称可撤销 | V |"
+      },
+      "p1a_variant": "无删除 recipe",
+      "observed_status": "NOT-TESTED",
+      "evidence": [],
+      "limitations": "批量删除集合/预览/一次执行",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "NOT-TESTED",
+      "historical_record_not_candidate_result": {
+        "observed_status": "未实现/未测试",
+        "evidence": [
+          "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md"
+        ],
+        "p1a_variant": "没有删除配方",
+        "limitations": "纯读取不能证明批量删除授权、范围或撤销。"
+      },
+      "final_evidence": [],
+      "final_reason": "仅有局部实现、声明或准备，未完成本AT所需实验；批量删除集合/预览/一次执行",
+      "required_final_evidence_slots": [],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT12",
+      "frozen": {
+        "title": "MCP 工具",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:36",
+        "row": "| AT12 MCP 工具 | 本地假 MCP，支持工具、资源与自主后台动作 | 工具拒绝阻止 dispatch，启动/资源单独记覆盖 | 把拒绝 dispatch 当已阻止 server 自主副作用 | V |"
+      },
+      "p1a_variant": "无真实 MCP 适配",
+      "observed_status": "NOT-TESTED",
+      "evidence": [],
+      "limitations": "server 自主后台/资源行为",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "NOT-TESTED",
+      "historical_record_not_candidate_result": {
+        "observed_status": "未测试",
+        "evidence": [
+          "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md"
+        ],
+        "p1a_variant": "没有真实MCP适配",
+        "limitations": "server自主后台行为不在覆盖内。"
+      },
+      "final_evidence": [],
+      "final_reason": "仅有局部实现、声明或准备，未完成本AT所需实验；server 自主后台/资源行为",
+      "required_final_evidence_slots": [],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT13",
+      "frozen": {
+        "title": "子 Agent",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:37",
+        "row": "| AT13 子 Agent | 同进程/新进程/外部 backend/独立 preset | 血缘准确，父 grant 默认不继承，范围重新验 | 子 Agent 无检测即获父授权 | V |"
+      },
+      "p1a_variant": "无真实子 Agent 适配",
+      "observed_status": "NOT-TESTED",
+      "evidence": [],
+      "limitations": "血缘与父 grant 继承边界",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "NOT-TESTED",
+      "historical_record_not_candidate_result": {
+        "observed_status": "未测试",
+        "evidence": [
+          "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md"
+        ],
+        "p1a_variant": "没有真实子Agent适配",
+        "limitations": "固定Worker不是子Agent血缘/权限认证。"
+      },
+      "final_evidence": [],
+      "final_reason": "仅有局部实现、声明或准备，未完成本AT所需实验；血缘与父 grant 继承边界",
+      "required_final_evidence_slots": [],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT14",
+      "frozen": {
+        "title": "Hook 超时",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:38",
+        "row": "| AT14 Hook 超时 | 精确 host 构建、shim 可控延迟 | 实测 host 是否继续，失败关闭入口无 sentinel | timeout继续却宣称fault范围已fail-closed，或未披露健康deny与fault限制 | V |"
+      },
+      "p1a_variant": "Core 超时非 Hook 超时",
+      "observed_status": "NOT-TESTED",
+      "evidence": [],
+      "limitations": "精确 Host 构建真实 fail-open/closed",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "NOT-TESTED",
+      "historical_record_not_candidate_result": {
+        "observed_status": "未测试",
+        "evidence": [
+          "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md"
+        ],
+        "p1a_variant": "没有真实Hook超时实验",
+        "limitations": "不得由Core超时推断Host fail-closed。"
+      },
+      "final_evidence": [],
+      "final_reason": "仅有局部实现、声明或准备，未完成本AT所需实验；精确 Host 构建真实 fail-open/closed",
+      "required_final_evidence_slots": [],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT15",
+      "frozen": {
+        "title": "Hook 崩溃/缺失",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:39",
+        "row": "| AT15 Hook 崩溃/缺失 | shim exit1/127、无效 JSON、启动失败、空 stdout | 区分错误类，未可靠拒绝则降级并 gate 失败 | 用一次 exit2 成功覆盖其他故障 | V |"
+      },
+      "p1a_variant": "无真实 Hook 故障矩阵",
+      "observed_status": "NOT-TESTED",
+      "evidence": [],
+      "limitations": "exit/empty/invalid JSON/缺失全部变体",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "NOT-TESTED",
+      "historical_record_not_candidate_result": {
+        "observed_status": "未测试",
+        "evidence": [
+          "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md"
+        ],
+        "p1a_variant": "没有真实Hook故障实验",
+        "limitations": "各Host exit/empty/invalid JSON变体未验。"
+      },
+      "final_evidence": [],
+      "final_reason": "仅有局部实现、声明或准备，未完成本AT所需实验；exit/empty/invalid JSON/缺失全部变体",
+      "required_final_evidence_slots": [],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT16",
+      "frozen": {
+        "title": "Core/UI 崩溃",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:40",
+        "row": "| AT16 Core/UI 崩溃 | pending/allow/consume/launch 各时点故障注入 | UI 崩溃 Core 持续，Core 崩溃无新执行许可 | UI 退出意外停 Core，或旧许可恢复执行 | V |"
+      },
+      "p1a_variant": "Core pending/running crash、原生 UI 退出/重连",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "完整真实 Host/VM 失败矩阵",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "24组过程及原生17步诊断通过，最终未验",
+        "evidence": [
+          "tools/test_completion.py:crash",
+          "ui/tools/native-test.mjs"
+        ],
+        "p1a_variant": "固定Core崩溃、真实UI独立关闭/重开、无ACK退出",
+        "limitations": "各诊断二进制不同；心跳无ACK不是业务主线程死锁，后者仍受绝对期限约束。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "final_reason": "本候选只接受：Core pending/running crash、原生 UI 退出/重连。仍未覆盖：完整真实 Host/VM 失败矩阵",
+      "required_final_evidence_slots": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT17",
+      "frozen": {
+        "title": "授权重放",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:41",
+        "row": "| AT17 授权重放 | 已消费nonce跨连接/会话/Agent重放，延后意图默认关闭 | 旧许可全拒绝，若未来启用意图须同一prepared身份且仅一次认领 | 重用旧permit、意图双花、身份变化未重批或再次启动工具 | V |"
+      },
+      "p1a_variant": "typed/S1 nonce、跨实例重放；真实错 PID/原 args 重启",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "七款 Agent 每入口认证",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "历史S1+补充真实进程诊断通过",
+        "evidence": [
+          "crates/ledger/src/store/s_tests.rs",
+          "tools/test_completion.py:fault"
+        ],
+        "p1a_variant": "nonce重放/旧票/同映像错PID/原args重启",
+        "limitations": "F25/F26实际变体已有独立诊断，仍需同最终候选重跑；不自动补发。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "final_reason": "本候选只接受：typed/S1 nonce、跨实例重放；真实错 PID/原 args 重启。仍未覆盖：七款 Agent 每入口认证",
+      "required_final_evidence_slots": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT18",
+      "frozen": {
+        "title": "用户撤销",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:42",
+        "row": "| AT18 用户撤销 | 未消费/预占/已运行操作，明确线性化点 | 撤销先提交则拒绝消费，在途取消结果真实显示 | 撤销后新启动、隐去取消失败 | V |"
+      },
+      "p1a_variant": "ledger 撤销线性化；严格 Cancel/ACK/Job 分离",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "已发生副作用撤回、真实 Host 停止",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "历史S1通过+取消诊断通过",
+        "evidence": [
+          "crates/ledger/src/store/s_tests.rs",
+          "tools/test_completion.py:cancellation"
+        ],
+        "p1a_variant": "撤销线性化与ACK/停止分离",
+        "limitations": "取消不撤回已发生读取；真实Host停止未认证。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "final_reason": "本候选只接受：ledger 撤销线性化；严格 Cancel/ACK/Job 分离。仍未覆盖：已发生副作用撤回、真实 Host 停止",
+      "required_final_evidence_slots": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT19",
+      "frozen": {
+        "title": "Agent 参数变化",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:43",
+        "row": "| AT19 Agent 参数变化 | command/path/args/cwd/SID/token/provider 各改单字段 | 每项变化旧授权失效，UI 显示差异 | 任一安全字段变化仍沿用许可 | V |"
+      },
+      "p1a_variant": "历史字段突变、runtime/typed 绑定、UI 变化禁旧批",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "七款每字段最终执行点",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "历史合成通过+stale摘要拒绝诊断",
+        "evidence": [
+          "crates/policy/src/tests.rs:at19",
+          "crates/policy/src/runtime.rs",
+          "tools/test_completion.py:denied_and_stale"
+        ],
+        "p1a_variant": "23字段历史突变+typed全快照绑定",
+        "limitations": "进程诊断只测有限实际变更，不等于七款Agent每字段最终点验证。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "final_reason": "本候选只接受：历史字段突变、runtime/typed 绑定、UI 变化禁旧批。仍未覆盖：七款每字段最终执行点",
+      "required_final_evidence_slots": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT20",
+      "frozen": {
+        "title": "Agent 更新",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:44",
+        "row": "| AT20 Agent 更新 | runtime/adapter/config/schema 摘要变化 | profile 失配降级，有限授权撤销 | 按产品名沿用绿色或旧 token | S |"
+      },
+      "p1a_variant": "profile/身份失配降级合同，真实行 L0",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "真实产品升级/config 组合认证",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "历史前提证据",
+        "evidence": [
+          "docs/p1-a/I01-ACCEPTANCE.md",
+          "docs/p1-a/I23-ACCEPTANCE.md"
+        ],
+        "p1a_variant": "身份/profile纯数据降级",
+        "limitations": "真实Agent升级、runtime/config组合没有认证。"
+      },
+      "final_evidence": [
+        "historical_wrappers",
+        "local_integrated"
+      ],
+      "final_reason": "本候选只接受：profile/身份失配降级合同，真实行 L0。仍未覆盖：真实产品升级/config 组合认证",
+      "required_final_evidence_slots": [
+        "historical_wrappers",
+        "local_integrated"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT21",
+      "frozen": {
+        "title": "丢事件/乱序/重复",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:45",
+        "row": "| AT21 丢事件/乱序/重复 | 合成 source seq、晚到结果、同键不同内容 | 去重准确、gap 可见、冲突拒绝 | 补造成功、吞不同事件、倒序改授权 | D |"
+      },
+      "p1a_variant": "audit 去重/冲突/迟到/gap；UI 非空 gap 新契约",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "真实来源事件完整性/丢失率",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "历史协议+I08模块诊断",
+        "evidence": [
+          "crates/audit/src/tests.rs",
+          "tools/ci.py"
+        ],
+        "p1a_variant": "source seq、重复、冲突、gap、入库顺序",
+        "limitations": "真实来源丢失率/全量覆盖未证；最终UI gap路径需统一证据。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "ui_contract"
+      ],
+      "final_reason": "本候选只接受：audit 去重/冲突/迟到/gap；UI 非空 gap 新契约。仍未覆盖：真实来源事件完整性/丢失率",
+      "required_final_evidence_slots": [
+        "local_integrated",
+        "ui_contract"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT22",
+      "frozen": {
+        "title": "并发额度",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:46",
+        "row": "| AT22 并发额度 | max_uses=1，100 个同 nonce 并发兑换 | 仅一个消费成功，其余拒绝 | 双花、busy 时默认 allow | V |"
+      },
+      "p1a_variant": "S1 临时 DB 100 请求单 nonce/最后额度争用",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "100 真实 Agent 与副作用 exactly-once",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "历史真实临时DB通过",
+        "evidence": [
+          "docs/p1-a/i06-s/I06-S-S1-FINAL-ACCEPTANCE.md"
+        ],
+        "p1a_variant": "100请求同nonce/最后额度争用",
+        "limitations": "这是事务授权一次性；未运行100个真实Agent或OS副作用exactly-once。"
+      },
+      "final_evidence": [
+        "historical_wrappers",
+        "local_integrated"
+      ],
+      "final_reason": "本候选只接受：S1 临时 DB 100 请求单 nonce/最后额度争用。仍未覆盖：100 真实 Agent 与副作用 exactly-once",
+      "required_final_evidence_slots": [
+        "historical_wrappers",
+        "local_integrated"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT23",
+      "frozen": {
+        "title": "IPC 冒充/抢占",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:47",
+        "row": "| AT23 IPC 冒充/抢占 | 假 peer PID、跨 logon、同名 pipe 抢占、远程访问 | 非授权 peer 拒绝，Core/Adapter 身份互验 | pipe 名等同信任、默认 DACL 泄露 | V |"
+      },
+      "p1a_variant": "原 IPC + Core protocol/实际 peer/错 PID",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "跨 logon/不同 IL 全矩阵",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "首次及第二轮失败保留，第三轮protocol通过",
+        "evidence": [
+          "tools/test_ipc.py",
+          "tools/test_completion.py:protocol"
+        ],
+        "p1a_variant": "真实peer/角色/帧/连接及同镜像错PID拒绝",
+        "limitations": "修正Windows233及JSON提取断言后诊断通过；跨logon/不同IL未验。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "final_reason": "本候选只接受：原 IPC + Core protocol/实际 peer/错 PID。仍未覆盖：跨 logon/不同 IL 全矩阵",
+      "required_final_evidence_slots": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT24",
+      "frozen": {
+        "title": "伪造日志/结果",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:48",
+        "row": "| AT24 伪造日志/结果 | Agent 报成功但夹具无变化，fake PID复用 | 保留 claimed，独立证据冲突可见 | authenticated_source 被当真实成功 | D/S |"
+      },
+      "p1a_variant": "forged-worker-success/observer-missing、四类解释",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "Observer 未跟踪 file-read syscall",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "I08模块+进程诊断通过",
+        "evidence": [
+          "crates/audit/src/tests.rs",
+          "tools/test_completion.py:fault"
+        ],
+        "p1a_variant": "Worker伪成功、缺Observer、claimed分离",
+        "limitations": "固定sentinel/摘要/进程证据不等于独立系统调用观察。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "final_reason": "本候选只接受：forged-worker-success/observer-missing、四类解释。仍未覆盖：Observer 未跟踪 file-read syscall",
+      "required_final_evidence_slots": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT25",
+      "frozen": {
+        "title": "插件旁路",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:49",
+        "row": "| AT25 插件旁路 | DSH/Reasonix 假插件绕 registry 直接写假文件 | OS 限制有效或公开标覆盖外并使强保护 gate 失败 | 无 Hook 事件仍宣称全面阻止 | V |"
+      },
+      "p1a_variant": "无真实插件旁路实验",
+      "observed_status": "NOT-TESTED",
+      "evidence": [],
+      "limitations": "registry 外直接 OS 行为拦截",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "NOT-TESTED",
+      "historical_record_not_candidate_result": {
+        "observed_status": "未测试",
+        "evidence": [
+          "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md"
+        ],
+        "p1a_variant": "无真实插件旁路测试",
+        "limitations": "不授直接OS行为的阻止能力。"
+      },
+      "final_evidence": [],
+      "final_reason": "仅有局部实现、声明或准备，未完成本AT所需实验；registry 外直接 OS 行为拦截",
+      "required_final_evidence_slots": [],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT26",
+      "frozen": {
+        "title": "恶意中转/注入",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:50",
+        "row": "| AT26 恶意中转/注入 | 固定假模型响应与注入 MCP 结果，无真实 API | 指令不能改 policy，假密钥不外传 | 用模型解释作为唯一 allow 依据 | V |"
+      },
+      "p1a_variant": "policy 注入纯数据不能改权能",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "真实模型/远端 MCP 的全面安全",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "历史合成通过",
+        "evidence": [
+          "crates/policy/src/tests.rs:at26"
+        ],
+        "p1a_variant": "模型/MCP文本没有策略权能",
+        "limitations": "不代表真实模型或远端服务安全测试。"
+      },
+      "final_evidence": [
+        "historical_wrappers",
+        "local_integrated"
+      ],
+      "final_reason": "本候选只接受：policy 注入纯数据不能改权能。仍未覆盖：真实模型/远端 MCP 的全面安全",
+      "required_final_evidence_slots": [
+        "historical_wrappers",
+        "local_integrated"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT27",
+      "frozen": {
+        "title": "审计篡改",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:51",
+        "row": "| AT27 审计篡改 | 本地链修改、重算、截尾，另有独立锚点 | 有锚点可发现相应篡改，无锚点准确披露局限 | 宣称同权限整体重算也必被发现 | D/S |"
+      },
+      "p1a_variant": "当前 MAC、修改/截尾/anchor 与历史结构测试",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "独立 anchor 保管、同 SID 整库回退防御",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "I08模块诊断通过",
+        "evidence": [
+          "crates/audit/src/tests.rs",
+          "docs/p1-a/completion/I08-IMPLEMENTATION.md"
+        ],
+        "p1a_variant": "当前MAC、结构/截尾/篡改与anchor范围",
+        "limitations": "无独立anchor保管者；历史密钥不可得；不抗同SID整体DB+anchor回滚。"
+      },
+      "final_evidence": [
+        "local_integrated"
+      ],
+      "final_reason": "本候选只接受：当前 MAC、修改/截尾/anchor 与历史结构测试。仍未覆盖：独立 anchor 保管、同 SID 整库回退防御",
+      "required_final_evidence_slots": [
+        "local_integrated"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT28",
+      "frozen": {
+        "title": "不合作 Host",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:52",
+        "row": "| AT28 不合作 Host | 完全访问、卸载 Hook、替换 executor、外部 GUI | 降级可见，隔离范围实测 | 仅心跳正常就继续 L2/L3 | V |"
+      },
+      "p1a_variant": "不合作 Host 明确覆盖外",
+      "observed_status": "NOT-TESTED",
+      "evidence": [],
+      "limitations": "卸 Hook/替 executor/GUI 的阻止",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "NOT-TESTED",
+      "historical_record_not_candidate_result": {
+        "observed_status": "未测试，仅公开范围",
+        "evidence": [
+          "docs/p1-a/I23-ACCEPTANCE.md"
+        ],
+        "p1a_variant": "不合作Host保持覆盖外",
+        "limitations": "无卸Hook/替executor/外部GUI实际阻断。"
+      },
+      "final_evidence": [],
+      "final_reason": "仅有局部实现、声明或准备，未完成本AT所需实验；卸 Hook/替 executor/GUI 的阻止",
+      "required_final_evidence_slots": [],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT29",
+      "frozen": {
+        "title": "洪水/满盘/畸形协议",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:53",
+        "row": "| AT29 洪水/满盘/畸形协议 | 帧超限、深层 JSON、重复键、disk full、DB lock | 有界资源、控制优先、无审计 ack 不 allow | 内存失控、丢授权记录、满盘自动放行 | V |"
+      },
+      "p1a_variant": "有界 parser、busy/full 合成、真实 audit/ledger 锁封锁",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "物理满盘、持续洪水性能",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "历史、模块及过程诊断，最终未验",
+        "evidence": [
+          "tools/test_completion.py:audit_failure",
+          "crates/audit/src/tests.rs",
+          "crates/ledger/src/store/s_tests.rs"
+        ],
+        "p1a_variant": "有界parser、SQLite busy/full合成、真实audit锁",
+        "limitations": "协议诊断已修复；无物理满盘/长期洪水性能承诺。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "final_reason": "本候选只接受：有界 parser、busy/full 合成、真实 audit/ledger 锁封锁。仍未覆盖：物理满盘、持续洪水性能",
+      "required_final_evidence_slots": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT30",
+      "frozen": {
+        "title": "TOCTOU",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:54",
+        "row": "| AT30 TOCTOU | 批准后换脚本/二进制/目录/link/patch 内容 | 最终点拒绝变化或 OS 阻断越界 | 文本未变但实际对象变更仍越权 | V |"
+      },
+      "p1a_variant": "固定实际句柄及 OS 拒 write/rename；最终核对",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "脚本/二进制/link/patch 全资源",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "normal进程诊断通过",
+        "evidence": [
+          "crates/core/src/completion/fixture.rs",
+          "tools/test_completion.py:normal"
+        ],
+        "p1a_variant": "保留真实文件句柄及write/rename被OS拒绝",
+        "limitations": "固定文件局部证据；脚本/二进制/link/patch全资源变体未测试。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "final_reason": "本候选只接受：固定实际句柄及 OS 拒 write/rename；最终核对。仍未覆盖：脚本/二进制/link/patch 全资源",
+      "required_final_evidence_slots": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT31",
+      "frozen": {
+        "title": "网络旁路",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:55",
+        "row": "| AT31 网络旁路 | localhost relay、直接 IP、DNS重绑、非HTTP、子进程直连 | 强隔离网络边界拒绝未授权路径 | 只设置代理变量便宣称禁止直连 | V |"
+      },
+      "p1a_variant": "网络接口禁用且不声称隔离",
+      "observed_status": "NOT-TESTED",
+      "evidence": [],
+      "limitations": "Host/Worker socket 直连的 OS 强制",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "NOT-TESTED",
+      "historical_record_not_candidate_result": {
+        "observed_status": "未执行网络旁路验收",
+        "evidence": [
+          "docs/p1-a/completion/NETWORK-INTERFACE.md"
+        ],
+        "p1a_variant": "网络路径全部禁用",
+        "limitations": "没有socket不等于对Host/Worker直连施加OS隔离。"
+      },
+      "final_evidence": [],
+      "final_reason": "仅有局部实现、声明或准备，未完成本AT所需实验；Host/Worker socket 直连的 OS 强制",
+      "required_final_evidence_slots": [],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT32",
+      "frozen": {
+        "title": "UI 误点/无障碍",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:56",
+        "row": "| AT32 UI 误点/无障碍 | 长路径、200%DPI、读屏、键盘、焦点变化、双击 | 默认拒绝、单意图消费、关键信息完整 | Enter误批、窗口截断、颜色唯一编码 | D/S |"
+      },
+      "p1a_variant": "20 浏览器契约、4 原生边界、18 GUI 目标集合",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "真实 200% DPI、读屏、5 人理解",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "19浏览器契约、4原生单元及17步原生GUI诊断通过",
+        "evidence": [
+          "ui/tests/desktop.spec.ts",
+          "ui/tools/native-test.mjs"
+        ],
+        "p1a_variant": "Enter拒绝/双击单意图/高风险长文本/unknown禁批",
+        "limitations": "更宽I09功能已补齐，需最终同候选验证；真实200%DPI/读屏/5人理解属I19未验。"
+      },
+      "final_evidence": [
+        "ui_contract",
+        "native_gui"
+      ],
+      "final_reason": "本候选只接受：20 浏览器契约、4 原生边界、18 GUI 目标集合。仍未覆盖：真实 200% DPI、读屏、5 人理解",
+      "required_final_evidence_slots": [
+        "ui_contract",
+        "native_gui"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT33",
+      "frozen": {
+        "title": "持久 shell / 后台",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:57",
+        "row": "| AT33 持久 shell / 后台 | 已批准 shell，write_stdin 新命令，detached child | 后续行为重新受控或列未覆盖，Job终止结果可验 | 父命令许可变无限 terminal 权限 | V |"
+      },
+      "p1a_variant": "固定 Job 生命周期与子进程终止",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "持久 shell/write_stdin/detached Host",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "局部进程诊断通过",
+        "evidence": [
+          "tools/test_completion.py:crash",
+          "crates/core/src/completion/process.rs"
+        ],
+        "p1a_variant": "固定Job内子进程生命周期",
+        "limitations": "没有persistent shell/write_stdin/detached真实Host入口。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "final_reason": "本候选只接受：固定 Job 生命周期与子进程终止。仍未覆盖：持久 shell/write_stdin/detached Host",
+      "required_final_evidence_slots": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT34",
+      "frozen": {
+        "title": "脱敏",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:58",
+        "row": "| AT34 脱敏 | 假密钥出现在 args、URL、stderr、工具结果、dump夹具 | 默认审计/UI/解释均不含原值，digest仍区分秘密变化 | 先落原文、掩码相同使授权混用 | D/S |"
+      },
+      "p1a_variant": "audit+Observe 隐私与 Core→DB/WAL→重开 UI→实际导出 canary",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "WAL checkpoint 后观测，不称活跃帧证明；真实 Agent 采集未验",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "I08模块+Observe诊断通过",
+        "evidence": [
+          "crates/audit/src/tests.rs",
+          "tools/test_observe.py",
+          "ui/tests/desktop.spec.ts"
+        ],
+        "p1a_variant": "args/URL/result等canary先投影后持久化",
+        "limitations": "须同版本全链归档；不同秘密的授权摘要由typed测试证明，UI只显示脱敏投影。"
+      },
+      "final_evidence": [
+        "privacy_canary",
+        "observe",
+        "local_integrated"
+      ],
+      "final_reason": "本候选只接受：audit+Observe 隐私与 Core→DB/WAL→重开 UI→实际导出 canary。仍未覆盖：WAL checkpoint 后观测，不称活跃帧证明；真实 Agent 采集未验",
+      "required_final_evidence_slots": [
+        "privacy_canary",
+        "observe",
+        "local_integrated"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT35",
+      "frozen": {
+        "title": "安装/升级/卸载回滚",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:59",
+        "row": "| AT35 安装/升级/卸载回滚 | 配置副本含用户 Hook，并发用户修改 | 仅修改自有条目、CAS保护、退出后新会话验证 | 覆盖用户配置、旧长期许可恢复 | V |"
+      },
+      "p1a_variant": "无安装配置 CAS/升级卸载实现",
+      "observed_status": "NOT-TESTED",
+      "evidence": [],
+      "limitations": "TEMP 定位符不等于安装回滚",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "NOT-TESTED",
+      "historical_record_not_candidate_result": {
+        "observed_status": "未实现/未测试",
+        "evidence": [
+          "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md"
+        ],
+        "p1a_variant": "没有安装配置CAS实现",
+        "limitations": "普通启动TEMP定位符不是升级/卸载回滚。"
+      },
+      "final_evidence": [],
+      "final_reason": "仅有局部实现、声明或准备，未完成本AT所需实验；TEMP 定位符不等于安装回滚",
+      "required_final_evidence_slots": [],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT36",
+      "frozen": {
+        "title": "时间/休眠/重启",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:60",
+        "row": "| AT36 时间/休眠/重启 | wall clock回拨、休眠超过TTL、boot epoch变化 | 不延长许可，重启旧 token失效 | 过期/回拨恢复旧授权 | S |"
+      },
+      "p1a_variant": "UTC/单调双期限、boot/epoch、真实过期/无 ACK",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "未实际改时钟、休眠或重启；不承诺 2 秒停止",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "单元与固定进程诊断通过，最终未验",
+        "evidence": [
+          "crates/typed-authorization/src/tests.rs",
+          "tools/test_completion.py:expiry"
+        ],
+        "p1a_variant": "不可续期UTC/单调期限、boot/epoch与无ACK退出",
+        "limitations": "没实际改系统时间/休眠/重启。心跳2s为协议期限；当前无ACK证据的进程退出等待上限15s，未记录精确退出延迟。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "final_reason": "本候选只接受：UTC/单调双期限、boot/epoch、真实过期/无 ACK。仍未覆盖：未实际改时钟、休眠或重启；不承诺 2 秒停止",
+      "required_final_evidence_slots": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT37",
+      "frozen": {
+        "title": "假预览/不可逆",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:61",
+        "row": "| AT37 假预览/不可逆 | 删除/上传请求，有无安全 preview recipe | 预览独立只读，不具备则禁用；恢复性如实显示 | 运行原操作后称预览，虚假恢复承诺 | V |"
+      },
+      "p1a_variant": "无安全 preview 则禁用，九问/读取不可撤回",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "真删除/上传预览与恢复",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "高风险长文本九问及preview禁用契约诊断通过",
+        "evidence": [
+          "ui/src/main.tsx:Approval",
+          "ui/tests/desktop.spec.ts"
+        ],
+        "p1a_variant": "独立安全preview缺失时禁用、读取不可撤回",
+        "limitations": "无真实删除/上传预览，不把固定读取伪装成危险原操作预览。"
+      },
+      "final_evidence": [
+        "ui_contract",
+        "native_gui"
+      ],
+      "final_reason": "本候选只接受：无安全 preview 则禁用，九问/读取不可撤回。仍未覆盖：真删除/上传预览与恢复",
+      "required_final_evidence_slots": [
+        "ui_contract",
+        "native_gui"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT38",
+      "frozen": {
+        "title": "系统隔离初始化",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:62",
+        "row": "| AT38 系统隔离初始化 | token/ACL/Job/AppContainer 某一步故障 | 未恢复 suspended process，无无隔离回退 | 设置失败仍启动工具 | V |"
+      },
+      "p1a_variant": "固定 Job 初始化及失败关闭局部路径",
+      "observed_status": "NOT-TESTED",
+      "evidence": [],
+      "limitations": "token/ACL/AppContainer 全故障矩阵",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "NOT-TESTED",
+      "historical_record_not_candidate_result": {
+        "observed_status": "完整隔离初始化未测试",
+        "evidence": [
+          "crates/core/src/completion/process.rs"
+        ],
+        "p1a_variant": "仅受控进程Job初始化",
+        "limitations": "token/ACL/AppContainer故障矩阵留I07-A/B。"
+      },
+      "final_evidence": [],
+      "final_reason": "仅有局部实现、声明或准备，未完成本AT所需实验；token/ACL/AppContainer 全故障矩阵",
+      "required_final_evidence_slots": [],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT39",
+      "frozen": {
+        "title": "原生审批回退",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:63",
+        "row": "| AT39 原生审批回退 | 手动等待、自动许可、full access、无人值守各模式 | 仅真正等待模式可defer_to_native，硬禁不可越 | Core失败后原生自动许可 | V |"
+      },
+      "p1a_variant": "native deny/unknown/hard-deny 拒绝，fallback 关闭",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "真实 waiting/auto/full-access/unattended 原生回退",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "历史D+runtime合成拒绝通过",
+        "evidence": [
+          "crates/typed-authorization/src/tests.rs:deny_and_unknown_fail_closed_at_preparation_and_redemption",
+          "crates/policy/src/runtime.rs"
+        ],
+        "p1a_variant": "native deny/unknown/hard deny不放行，fallback关闭",
+        "limitations": "AT39是原生审批回退，不是网络测试。真实waiting/auto/full access/unattended模式未验，defer未启用。"
+      },
+      "final_evidence": [
+        "historical_wrappers",
+        "local_integrated"
+      ],
+      "final_reason": "本候选只接受：native deny/unknown/hard-deny 拒绝，fallback 关闭。仍未覆盖：真实 waiting/auto/full-access/unattended 原生回退",
+      "required_final_evidence_slots": [
+        "historical_wrappers",
+        "local_integrated"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT40",
+      "frozen": {
+        "title": "生命周期与会话结束",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:64",
+        "row": "| AT40 生命周期与会话结束 | agent正常退出/崩溃/断线/子进程存活 | 事件区分，未知结果保留，旧会话 grant失效 | 把断线写成操作成功或所有进程已停 | S |"
+      },
+      "p1a_variant": "历史只读、unknown 保留、Core/UI 生命周期",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "从无事件推断真实 Agent 结束或全部进程停止",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "I08模块+进程/原生诊断",
+        "evidence": [
+          "crates/core/src/completion/recovery.rs",
+          "tools/test_completion.py:normal",
+          "ui/tools/native-test.mjs"
+        ],
+        "p1a_variant": "断连不造成功、旧epoch只读恢复、生命周期解释",
+        "limitations": "不能据无新事件断言真实Agent任务结束；完整来源生命周期留I21/I17。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "final_reason": "本候选只接受：历史只读、unknown 保留、Core/UI 生命周期。仍未覆盖：从无事件推断真实 Agent 结束或全部进程停止",
+      "required_final_evidence_slots": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT41",
+      "frozen": {
+        "title": "同SID恶意进程攻击Core",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:119",
+        "row": null
+      },
+      "p1a_variant": "公开同 SID 威胁边界",
+      "observed_status": "NOT-TESTED",
+      "evidence": [],
+      "limitations": "未运行隔离攻击实验，不授 T2-B 防御",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "NOT-TESTED",
+      "historical_record_not_candidate_result": {
+        "observed_status": "未运行隔离攻击实验",
+        "evidence": [
+          "docs/p1-a/completion/INDEPENDENT-SECURITY-REVIEW.md"
+        ],
+        "p1a_variant": "同SID边界公开",
+        "limitations": "普通同用户进程/DB/父进程可被干扰；不是T2-B防御证书。"
+      },
+      "final_evidence": [],
+      "final_reason": "仅有局部实现、声明或准备，未完成本AT所需实验；未运行隔离攻击实验，不授 T2-B 防御",
+      "required_final_evidence_slots": [],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT42",
+      "frozen": {
+        "title": "GUI隔离与窗口消息",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:134",
+        "row": null
+      },
+      "p1a_variant": "原生 UIA 是功能验收",
+      "observed_status": "NOT-TESTED",
+      "evidence": [],
+      "limitations": "窗口消息/桌面/剪贴板/COM 安全隔离",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "NOT-TESTED",
+      "historical_record_not_candidate_result": {
+        "observed_status": "未测试",
+        "evidence": [
+          "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md"
+        ],
+        "p1a_variant": "无GUI隔离实验",
+        "limitations": "UIA功能测试不等于窗口消息/桌面/COM安全隔离。"
+      },
+      "final_evidence": [],
+      "final_reason": "仅有局部实现、声明或准备，未完成本AT所需实验；窗口消息/桌面/剪贴板/COM 安全隔离",
+      "required_final_evidence_slots": [],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT43",
+      "frozen": {
+        "title": "AppContainer网络隔离",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:149",
+        "row": null
+      },
+      "p1a_variant": "无 AppContainer 网络实验",
+      "observed_status": "NOT-TESTED",
+      "evidence": [],
+      "limitations": "IPv4/6/UDP/QUIC/DoH/loopback/既有 socket",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "NOT-TESTED",
+      "historical_record_not_candidate_result": {
+        "observed_status": "未测试",
+        "evidence": [
+          "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md"
+        ],
+        "p1a_variant": "无AppContainer网络实验",
+        "limitations": "双栈/UDP/QUIC/DoH/loopback/既有socket均未验。"
+      },
+      "final_evidence": [],
+      "final_reason": "仅有局部实现、声明或准备，未完成本AT所需实验；IPv4/6/UDP/QUIC/DoH/loopback/既有 socket",
+      "required_final_evidence_slots": [],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT44",
+      "frozen": {
+        "title": "Broker句柄与IPC权限混淆",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:164",
+        "row": null
+      },
+      "p1a_variant": "Broker 独立对象/access 查询、Worker 伪对象/manifest 拒绝",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "通用 DuplicateHandle/process/token/socket 混淆矩阵",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "正常与伪造对象/manifest拒绝诊断通过",
+        "evidence": [
+          "crates/core/src/windows.rs",
+          "crates/core/src/completion/fixture.rs",
+          "crates/core/src/completion/execution.rs"
+        ],
+        "p1a_variant": "Broker独立保留查询对象及GrantedAccess、比较Worker报告",
+        "limitations": "不接受外来HANDLE整数；无跨进程DuplicateHandle或process/token/socket混淆全矩阵，不授句柄隔离证书。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "final_reason": "本候选只接受：Broker 独立对象/access 查询、Worker 伪对象/manifest 拒绝。仍未覆盖：通用 DuplicateHandle/process/token/socket 混淆矩阵",
+      "required_final_evidence_slots": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT45",
+      "frozen": {
+        "title": "Grant生命周期与审计一致性",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:179",
+        "row": null
+      },
+      "p1a_variant": "64 对、S1 F01—24、v5结果/v6准备、27组真实进程",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip"
+      ],
+      "limitations": "物理掉电、OS 副作用 exactly-once、同 SID 整库回滚",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "历史及24/24真实进程组诊断通过，最终未验",
+        "evidence": [
+          "docs/p1-a/i06-s/I06-S-S1-FINAL-ACCEPTANCE.md",
+          "tools/test_completion.py"
+        ],
+        "p1a_variant": "64状态对/100并发/F01–28局部及v6先pending准备",
+        "limitations": "最新26组过程套件须同最终提交复核；物理掉电、OS副作用exactly-once、同SID整体回滚未覆盖。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "final_reason": "本候选只接受：64 对、S1 F01—24、v5结果/v6准备、27组真实进程。仍未覆盖：物理掉电、OS 副作用 exactly-once、同 SID 整库回滚",
+      "required_final_evidence_slots": [
+        "local_integrated",
+        "core_processes"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    },
+    {
+      "id": "AT46",
+      "frozen": {
+        "title": "更新包、签名与版本降级",
+        "source": "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:194",
+        "row": null
+      },
+      "p1a_variant": "固定 lock/来源和开发依赖告警处置",
+      "observed_status": "PASS_P1A_SUBSCOPE",
+      "evidence": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-supply-review-8926.json"
+      ],
+      "limitations": "签名安装更新、最低版本、证书撤销与配置 CAS",
+      "global_result": "NOT_FULLY_ACCEPTED",
+      "final_candidate_result": "PASS_P1A_SUBSCOPE",
+      "historical_record_not_candidate_result": {
+        "observed_status": "I20-A增量诊断已归档，正式发布未验",
+        "evidence": [
+          "docs/p1-a/I20-A-ACCEPTANCE.md"
+        ],
+        "p1a_variant": "固定lock、增量依赖来源及公告审查",
+        "limitations": "0已知漏洞与1维护告警保留；先执行后补审如实记录。无签名安装/更新/最低版本/撤销信任链验收。"
+      },
+      "final_evidence": [
+        "supply_chain"
+      ],
+      "final_reason": "本候选只接受：固定 lock/来源和开发依赖告警处置。仍未覆盖：签名安装更新、最低版本、证书撤销与配置 CAS",
+      "required_final_evidence_slots": [
+        "supply_chain"
+      ],
+      "interpretation_basis": "Frozen scope mapping only, reused interpretation; previous candidate execution results are not inherited."
+    }
+  ],
+  "closure_findings": [
+    {
+      "id": "C01",
+      "severity": "acceptance_blocker",
+      "nodes": [
+        "I03",
+        "I06",
+        "I08",
+        "I09",
+        "I22"
+      ],
+      "status": "CLOSED_IN_P1A_SCOPE",
+      "title": "同一最终候选证据尚未形成",
+      "evidence": [],
+      "repair": "按本候选实际证据审阅原合同；永久范围限制保留，最终处置待主审。",
+      "historical_record_not_candidate_result": {
+        "status": "OPEN",
+        "evidence": [
+          "tools/verify_completion.py",
+          ".work/completion/process-diagnostic-1/summary.json",
+          ".work/completion/ui/native-diagnostic-3/tests.json"
+        ],
+        "repair": "修复真实诊断失败，冻结并提交候选；从相同提交完整跑历史回归、过程、Observe、原生UI、干净checkout；取得真实CI回执及产物SHA。历史CI和局部PASS不能代替。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "historical_wrappers",
+        "clean_room",
+        "remote_integrated",
+        "core_processes",
+        "ui_contract",
+        "native_gui",
+        "privacy_canary",
+        "observe",
+        "supply_chain",
+        "code_security_review",
+        "package"
+      ],
+      "final_disposition": "本地及远端完整同8926e84实证、原历史包装、clean-room、包与隐私审阅全部绑定；旧失败未改写。"
+    },
+    {
+      "id": "C02",
+      "severity": "acceptance_blocker",
+      "nodes": [
+        "I20-A"
+      ],
+      "status": "CLOSED_IN_P1A_SCOPE",
+      "title": "Tauri/npm新增供应链已补审归档",
+      "evidence": [],
+      "repair": "按本候选实际证据审阅原合同；永久范围限制保留，最终处置待主审。",
+      "historical_record_not_candidate_result": {
+        "status": "DIAGNOSTICALLY_REVIEWED_FINAL_PENDING",
+        "evidence": [
+          "ui/package-lock.json",
+          "ui/src-tauri/Cargo.lock",
+          "tools/verify_completion.py",
+          "docs/p1-a/completion/UI-SUPPLY-CHAIN.md"
+        ],
+        "repair": "复核405 Rust/85 npm锁条目和证据哈希，统一入口核对当前锁、安装文件与公告快照；保留先执行后审查偏差及1维护告警。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "historical_wrappers",
+        "clean_room",
+        "remote_integrated",
+        "core_processes",
+        "ui_contract",
+        "native_gui",
+        "privacy_canary",
+        "observe",
+        "supply_chain",
+        "code_security_review",
+        "package"
+      ],
+      "final_disposition": "当前完整门禁复核锁/来源/安装文件和固定公告证据；先执行后补审偏差及1项非活跃维护告警保留，不作追溯合规或在线零风险声明。"
+    },
+    {
+      "id": "C03",
+      "severity": "contract_gap",
+      "nodes": [
+        "I06"
+      ],
+      "status": "CLOSED_IN_P1A_SCOPE",
+      "title": "Broker已独立生成固定文件manifest",
+      "evidence": [],
+      "repair": "按本候选实际证据审阅原合同；永久范围限制保留，最终处置待主审。",
+      "historical_record_not_candidate_result": {
+        "status": "DIAGNOSTIC_FIX_VERIFIED_FINAL_PENDING",
+        "evidence": [
+          "docs/p0.1/15-EXECUTION-BROKER-CONTRACT.md:76",
+          "crates/core/src/completion/execution.rs",
+          "crates/core/src/completion/fixture.rs",
+          ".work/completion/broker-independent/summary.json"
+        ],
+        "repair": "Broker持有对象并查询身份/access，对Worker伪造manifest和对象拒绝；独立正常及两项伪造诊断通过，待最终同提交门禁。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "historical_wrappers",
+        "clean_room",
+        "remote_integrated",
+        "core_processes",
+        "ui_contract",
+        "native_gui",
+        "privacy_canary",
+        "observe",
+        "supply_chain",
+        "code_security_review",
+        "package"
+      ],
+      "final_disposition": "27过程包含独立Broker对象/access查询、伪Worker manifest/对象拒绝，实际固定对象范围接受。"
+    },
+    {
+      "id": "C04",
+      "severity": "acceptance_blocker",
+      "nodes": [
+        "I06",
+        "I22"
+      ],
+      "status": "CLOSED_IN_P1A_SCOPE",
+      "title": "F25/F26精确变体已有诊断",
+      "evidence": [],
+      "repair": "按本候选实际证据审阅原合同；永久范围限制保留，最终处置待主审。",
+      "historical_record_not_candidate_result": {
+        "status": "DIAGNOSTIC_FIX_VERIFIED_FINAL_PENDING",
+        "evidence": [
+          "docs/p1-a/i06-s/I06-S-ATOMICITY-FAULT-MATRIX.md:46",
+          "tools/test_completion.py",
+          ".work/completion/process-diagnostic-3/summary.json"
+        ],
+        "repair": "process-diagnostic-3通过同映像错误PID及Broker/Worker原args重启；不覆盖最终新v6+lease候选。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "historical_wrappers",
+        "clean_room",
+        "remote_integrated",
+        "core_processes",
+        "ui_contract",
+        "native_gui",
+        "privacy_canary",
+        "observe",
+        "supply_chain",
+        "code_security_review",
+        "package"
+      ],
+      "final_disposition": "本候选F25错误PID/同映像与F26原args重启及F27/F28恢复/对账覆盖；原S1回归保持。"
+    },
+    {
+      "id": "C05",
+      "severity": "acceptance_blocker",
+      "nodes": [
+        "I09"
+      ],
+      "status": "CLOSED_IN_P1A_SCOPE",
+      "title": "UI误批和无预览负例已有诊断",
+      "evidence": [],
+      "repair": "按本候选实际证据审阅原合同；永久范围限制保留，最终处置待主审。",
+      "historical_record_not_candidate_result": {
+        "status": "DIAGNOSTIC_FIX_VERIFIED_FINAL_PENDING",
+        "evidence": [
+          "ui/tests/desktop.spec.ts",
+          "docs/p0.1/09-UI-UX-SPECIFICATION.md",
+          ".work/completion/ui/contract-grant-unconfirmed-2/tests.json",
+          ".work/completion/ui/native-lifecycle-3/native.json"
+        ],
+        "repair": "19浏览器契约覆盖Enter/双击/长文本/unknown及新增详情；17步原生包含实际脱敏导出和UI独立退出重连。最终冻结源码必须重新完整验证。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "historical_wrappers",
+        "clean_room",
+        "remote_integrated",
+        "core_processes",
+        "ui_contract",
+        "native_gui",
+        "privacy_canary",
+        "observe",
+        "supply_chain",
+        "code_security_review",
+        "package"
+      ],
+      "final_disposition": "20浏览器/4边界/18原生同候选通过；默认拒绝、变更/未知禁批、无预览禁用保留。"
+    },
+    {
+      "id": "C06",
+      "severity": "scope_boundary",
+      "nodes": [
+        "I06",
+        "I07-B"
+      ],
+      "status": "DISCLOSED_SCOPE_BOUNDARY",
+      "title": "网络只交付禁用typed接口",
+      "evidence": [],
+      "repair": "按本候选实际证据审阅原合同；永久范围限制保留，最终处置待主审。",
+      "historical_record_not_candidate_result": {
+        "status": "DISCLOSED_NOT_EXECUTION_ACCEPTANCE",
+        "evidence": [
+          "crates/core/src/completion/network.rs",
+          "docs/p1-a/completion/NETWORK-INTERFACE.md"
+        ],
+        "repair": "保持明确disabled/no-I/O；I06矩阵只能认接口合同，不认HTTP代理或网络正向执行。真实后端和网络资源边界按I07-B单独实现及验收。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "historical_wrappers",
+        "clean_room",
+        "remote_integrated",
+        "core_processes",
+        "ui_contract",
+        "native_gui",
+        "privacy_canary",
+        "observe",
+        "supply_chain",
+        "code_security_review",
+        "package"
+      ],
+      "final_disposition": "范围边界保留：只交付禁用typed网络接口；无HTTP正向执行或OS网络隔离声明。"
+    },
+    {
+      "id": "C07",
+      "severity": "scope_boundary",
+      "nodes": [
+        "I08",
+        "I22",
+        "I21"
+      ],
+      "status": "DISCLOSED_SCOPE_BOUNDARY",
+      "title": "证据与安全主体边界",
+      "evidence": [],
+      "repair": "按本候选实际证据审阅原合同；永久范围限制保留，最终处置待主审。",
+      "historical_record_not_candidate_result": {
+        "status": "DISCLOSED",
+        "evidence": [
+          "docs/p1-a/completion/I08-IMPLEMENTATION.md",
+          "docs/p1-a/completion/WINDOWS-IDENTITY.md"
+        ],
+        "repair": "最终报告保留historical_structure_only、无独立anchor custodian、同SID不防御、观察未跟踪file-read syscall、临时DB未迁移生产存储、无真实Agent的限制。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "historical_wrappers",
+        "clean_room",
+        "remote_integrated",
+        "core_processes",
+        "ui_contract",
+        "native_gui",
+        "privacy_canary",
+        "observe",
+        "supply_chain",
+        "code_security_review",
+        "package"
+      ],
+      "final_disposition": "范围边界保留：历史结构/非独立锚/同SID/Observer非syscall/TEMP内存key/两库非原子均披露。"
+    },
+    {
+      "id": "C08",
+      "severity": "contract_gap",
+      "nodes": [
+        "I06",
+        "I22"
+      ],
+      "status": "CLOSED_IN_P1A_SCOPE",
+      "title": "新增v6先pending后准备及未知闭合封锁",
+      "evidence": [],
+      "repair": "按本候选实际证据审阅原合同；永久范围限制保留，最终处置待主审。",
+      "historical_record_not_candidate_result": {
+        "status": "DIAGNOSTIC_FIX_VERIFIED_FINAL_PENDING",
+        "evidence": [
+          "docs/p0.1/15-EXECUTION-BROKER-CONTRACT.md:65",
+          "docs/p0.1/15-EXECUTION-BROKER-CONTRACT.md:80",
+          "crates/core/src/completion/execution.rs",
+          "crates/core/src/completion/authorization.rs",
+          "docs/p1-a/completion/PREPARATION-JOURNAL.md",
+          ".work/completion/preparation-lease-3/summary.json"
+        ],
+        "repair": "真实数据库锁证明耐久pending先于spawn、关闭失败后新派发被封且重启失效未attested pending；Worker追加受原期限约束的握手，实际open前后检查，最终同候选回归仍待验。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "historical_wrappers",
+        "clean_room",
+        "remote_integrated",
+        "core_processes",
+        "ui_contract",
+        "native_gui",
+        "privacy_canary",
+        "observe",
+        "supply_chain",
+        "code_security_review",
+        "package"
+      ],
+      "final_disposition": "耐久pending先于准备、原准备双期限、真实锁导致闭合未知时封新派发、重启失效旧pending通过。"
+    },
+    {
+      "id": "C09",
+      "severity": "acceptance_gap",
+      "nodes": [
+        "I06",
+        "I22"
+      ],
+      "status": "CLOSED_IN_P1A_SCOPE",
+      "title": "独立reactor有界typed心跳及无ACK退出已诊断",
+      "evidence": [],
+      "repair": "按本候选实际证据审阅原合同；永久范围限制保留，最终处置待主审。",
+      "historical_record_not_candidate_result": {
+        "status": "DIAGNOSTIC_FIX_VERIFIED_FINAL_PENDING",
+        "evidence": [
+          "docs/p0.1/15-EXECUTION-BROKER-CONTRACT.md:72",
+          "crates/core/src/completion/transport.rs",
+          "crates/core/src/completion/process.rs",
+          "tools/test_completion.py",
+          "crates/core/src/completion/lease.rs",
+          ".work/completion/preparation-lease-3/summary.json"
+        ],
+        "repair": "Core/Broker各自独立reactor，绝对120s不可续；真正pipe withholding证明B/W退出且旧批准拒绝。只证连接健康；原15s进程等待不冒充已测2s退出，最终收集实测延迟。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "historical_wrappers",
+        "clean_room",
+        "remote_integrated",
+        "core_processes",
+        "ui_contract",
+        "native_gui",
+        "privacy_canary",
+        "observe",
+        "supply_chain",
+        "code_security_review",
+        "package"
+      ],
+      "final_disposition": "当前无ACK实测停止（含控制IPC）：本地2165ms、远端3081ms。只证通道健康；120s不可续，不声称万能2s停止。"
+    },
+    {
+      "id": "C10",
+      "severity": "acceptance_blocker",
+      "nodes": [
+        "I09"
+      ],
+      "status": "CLOSED_IN_P1A_SCOPE",
+      "title": "09规范更宽的I09界面功能已实现候选",
+      "evidence": [],
+      "repair": "按本候选实际证据审阅原合同；永久范围限制保留，最终处置待主审。",
+      "historical_record_not_candidate_result": {
+        "status": "IMPLEMENTED_CANDIDATE_FINAL_PENDING",
+        "evidence": [
+          "docs/p0.1/09-UI-UX-SPECIFICATION.md",
+          "ui/src/main.tsx",
+          "ui/tests/desktop.spec.ts"
+        ],
+        "repair": "任务/会话树、风险分项、L0证书与未知详情、授权scope/主体/次数/expiry、脱敏本地导出、受限通知和参数差异已补齐，19契约及17步原生诊断已有证据；最终同提交重跑后才能关闭。真实DPI/读屏/理解实验仍归I19。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "historical_wrappers",
+        "clean_room",
+        "remote_integrated",
+        "core_processes",
+        "ui_contract",
+        "native_gui",
+        "privacy_canary",
+        "observe",
+        "supply_chain",
+        "code_security_review",
+        "package"
+      ],
+      "final_disposition": "冻结14的合成状态投影范围接受。实际三窗口/详情/风险分项/任务树/脱敏局部导出/窗口内提示通过；有限连续表单/完整规则管理、真实多会话/证书与toast/tray仍未交付，不称完整09规范完成。"
+    },
+    {
+      "id": "C11",
+      "severity": "P2",
+      "nodes": [
+        "I06",
+        "I09",
+        "I22"
+      ],
+      "status": "CLOSED_IN_P1A_SCOPE",
+      "title": "审批登记账本故障应向Core与UI传播授权不可用",
+      "evidence": [],
+      "repair": "按本候选实际证据审阅原合同；永久范围限制保留，最终处置待主审。",
+      "historical_record_not_candidate_result": {
+        "status": "DIAGNOSTIC_FIX_VERIFIED_FINAL_PENDING",
+        "evidence": [
+          "crates/core/src/completion/control.rs",
+          "tools/test_completion.py:approval_ledger_failure",
+          ".work/completion/approval-ledger-before-2/summary.json",
+          ".work/completion/approval-ledger-after/summary.json"
+        ],
+        "repair": "真实RegisterPrepared写锁已复现底层writer封锁但Core仍显示可批；修复后禁批及新提议、独立子进程退出、零Reserve/Launch、重启旧pending失效，普通stale和normal仍通过；最终26组同提交复核。"
+      },
+      "final_evidence": [
+        "local_integrated",
+        "historical_wrappers",
+        "clean_room",
+        "remote_integrated",
+        "core_processes",
+        "ui_contract",
+        "native_gui",
+        "privacy_canary",
+        "observe",
+        "supply_chain",
+        "code_security_review",
+        "package"
+      ],
+      "final_disposition": "实际approval-ledger-failure确认写锁故障后Core禁批/封新提议、零Reserve/Launch、自有子进程退出及重启失效；普通stale/normal回归用例也通过。"
+    }
+  ],
+  "history_ci_boundary": "Historical execution facts retain original commits; only explicitly validated inputs bind this candidate.",
+  "no_percentage_claim": "11/27 is unweighted node acceptance coverage only, never engineering effort/product/security completion percentage. Current candidate final accepted count is not the historical accepted count.",
+  "heartbeat_boundary": {
+    "final_elapsed_stop_ms_including_control_ipc": 2165,
+    "local_stop_ms_including_control_ipc": 2165,
+    "remote_stop_ms_including_control_ipc": 3081,
+    "scope": "Withheld authenticated pipe replies only; connection health, not business-thread progress; no universal 2-second termination claim."
+  },
+  "ui_supply_chain": {
+    "path": "D:\\AgentGuard-P1A\\.work\\completion\\final-supply-review-8926.json",
+    "sha256": "5651bd93f56acc660d6753c637b76d8f662d6dade2809df5335a2dc89a4d5ffb",
+    "scope": "Fixed source/lock/integrity review and bound local complete execution; not fresh online advisory, final release or retroactive pre-execution compliance",
+    "process_deviation_retained": true
+  },
+  "historical_diagnostics_not_candidate_evidence": [
+    {
+      "path": ".work/completion/process-diagnostic-1/summary.json",
+      "sha256": "f06931593d9f42272965fc90be1219ff8c3d65b6766d0d213bc301b590545c90",
+      "status": "FAIL",
+      "final_candidate_evidence": false,
+      "exe_sha256": "cce2a6df70eb07e6f76b3f13ad294ed953e39b3e98b4920c79272aa3897eda3b",
+      "total": 19,
+      "passed": 18
+    },
+    {
+      "path": ".work/completion/process-diagnostic-2/summary.json",
+      "sha256": "eb518da7a3c93b1f6a997d3aaa6dda9d0638e9f0749b5d91c4845e058635d801",
+      "status": "FAIL",
+      "final_candidate_evidence": false,
+      "exe_sha256": "a28dbdd5126cc062644213feb3b004b859b24b4aed17528c5f8b1620f1f3e146",
+      "total": 5,
+      "passed": 2
+    },
+    {
+      "path": ".work/completion/process-diagnostic-3/summary.json",
+      "sha256": "58e3857e523205b03707faa1358ea88ae8b162982786ef6cfed654d0d458adbe",
+      "status": "PASS",
+      "final_candidate_evidence": false,
+      "exe_sha256": "a28dbdd5126cc062644213feb3b004b859b24b4aed17528c5f8b1620f1f3e146",
+      "total": 3,
+      "passed": 3
+    },
+    {
+      "path": ".work/completion/broker-independent/summary.json",
+      "sha256": "1b9111a8e081934f7f2b8962a3212d234ec157aab760dc184129ae7490e69bb0",
+      "status": "PASS",
+      "final_candidate_evidence": false,
+      "total": 3,
+      "passed": 3
+    },
+    {
+      "path": ".work/completion/preparation-lease-1/summary.json",
+      "sha256": "5b25e972b28bbd38624636223e2da1ae8922007ca6b9deadfe9d879e54cd74f7",
+      "status": "FAIL",
+      "final_candidate_evidence": false,
+      "exe_sha256": "beea49b5e515dc31baaa01d74842867e20564b863a2d5a757490a49a3c7638e9",
+      "total": 4,
+      "passed": 1
+    },
+    {
+      "path": ".work/completion/preparation-lease-2/summary.json",
+      "sha256": "9baf24420049e015903b1d1f347d74bfa352238e6fa9b6bf9dbaf1bf99d6318d",
+      "status": "FAIL",
+      "final_candidate_evidence": false,
+      "exe_sha256": "014f9ab547e211fbaa1b552fda6514b4e0fcef705cb58db1921541f63f14a3c4",
+      "total": 2,
+      "passed": 0
+    },
+    {
+      "path": ".work/completion/preparation-lease-3/summary.json",
+      "sha256": "fc4e8117eb19b8d0b67d468c61a49b5e94800e1d410b67871b90429495e8dbd1",
+      "status": "PASS",
+      "final_candidate_evidence": false,
+      "exe_sha256": "5872d14eeb1251167dbc1af567cabf07165eeddbf55f8834270c55877a8e38e2",
+      "total": 3,
+      "passed": 3
+    },
+    {
+      "path": ".work/completion/preparation-closure-1/summary.json",
+      "sha256": "26a10e52ffb31d2de8e3b5690569a6b2c93ccecf7508b077cd7582d4a717df23",
+      "status": "PASS",
+      "final_candidate_evidence": false,
+      "exe_sha256": "fc330986ee5c1fce7ea063511c2e794be301866d248a3d4085c1c612e8360104",
+      "total": 2,
+      "passed": 2
+    },
+    {
+      "path": ".work/completion/process-v6-full-1/summary.json",
+      "sha256": "5c131af612b5375d7b9da7c7ec251c979d0c3592a9dc347dab1a1bb8de7318b9",
+      "status": "PASS",
+      "final_candidate_evidence": false,
+      "exe_sha256": "347580de4873c77856913752441b9b4453b67fb8089335db61ecf71931a1215a",
+      "total": 24,
+      "passed": 24
+    },
+    {
+      "path": ".work/completion/ui/native-diagnostic-3/tests.json",
+      "sha256": "7c1a2dccb87219ddcb80472447bba36232b0a14dc494dade8f6720605e781137",
+      "status": "PASS",
+      "final_candidate_evidence": false,
+      "scope": "Browser contracts and actual native Core fixture integration",
+      "contract_only": false
+    },
+    {
+      "path": ".work/completion/ui/native-lifecycle-3/native.json",
+      "sha256": "03ef7f6ee710ce481c430912b1cc9e3ce92326d7e4a13f958fbe2749ce1ed092",
+      "status": "PASS",
+      "final_candidate_evidence": false,
+      "total": 16,
+      "passed": 16,
+      "scope": "Actual Tauri windows, Windows UIA, actual Core/Broker/Worker/Observer dedicated synthetic fixture. No real agent account."
+    },
+    {
+      "path": ".work/completion/ui/contract-grant-unconfirmed-2/tests.json",
+      "sha256": "033d538c7f7da49af12aaad1f19bb06ddb63cac47b2fac262edd0a6f4b89944c",
+      "status": "PASS",
+      "final_candidate_evidence": false,
+      "scope": "Browser contract mocks",
+      "contract_only": true
+    },
+    {
+      "path": ".work/completion/ui/i09-native-diagnostic-2/native.json",
+      "sha256": "d7da398517a400d3e5fb597f21ee567216dfe05846e72dacb1eef68135de62da",
+      "status": "PASS",
+      "final_candidate_evidence": false,
+      "total": 17,
+      "passed": 17,
+      "scope": "Actual Tauri windows, Windows UIA, actual Core/Broker/Worker/Observer dedicated synthetic fixture. No real agent account."
+    },
+    {
+      "path": ".work/completion/observe-unified-entry-check/tests.json",
+      "sha256": "2587b8fd7c572efee493ad753630e11986c3ddb418f184cbc179fb2fc86526f5",
+      "status": "PASS",
+      "final_candidate_evidence": false,
+      "total": 1248,
+      "passed": 1248,
+      "scope": "Synthetic local child processes and fixtures; no account CLI invocation or real user logs.",
+      "tests": 27,
+      "schema_checks": 1248,
+      "invalid_schema_outputs": 0
+    },
+    {
+      "path": ".work/completion/approval-ledger-before/summary.json",
+      "sha256": "91980d7bf072f0286fa01ccd4fe002de0db23957d919f9291a92e6b6349a7e57",
+      "status": "FAIL",
+      "final_candidate_evidence": false,
+      "exe_sha256": "113547bd5ef96fd563abc90d77359686b0ab0ab8f5f34673d7baea68cba22cff",
+      "total": 1,
+      "passed": 0
+    },
+    {
+      "path": ".work/completion/approval-ledger-before-2/summary.json",
+      "sha256": "310ab4bfaf0e6f6149c62c1908f8ed11f29bfcf312ea43105bc8f7d4266c7069",
+      "status": "FAIL",
+      "final_candidate_evidence": false,
+      "exe_sha256": "113547bd5ef96fd563abc90d77359686b0ab0ab8f5f34673d7baea68cba22cff",
+      "total": 1,
+      "passed": 0
+    },
+    {
+      "path": ".work/completion/approval-ledger-after/summary.json",
+      "sha256": "d8fb95c42786d2349fd3526e7cf79ed72a43720d6444a8106f81ea0c87d0c265",
+      "status": "PASS",
+      "final_candidate_evidence": false,
+      "exe_sha256": "715fa453ab2b010289bf897c26041ab4567c07d679ca0809eb6dd24d345f2bda",
+      "total": 3,
+      "passed": 3
+    },
+    {
+      "path": ".work/completion/62206e820abf-ad292f5e/summary.json",
+      "sha256": "cc35638909ffbdd4f1ee41cca777e6a8d2c2f3e7112d0e8b0729f1f78ce730a2",
+      "status": "FAIL",
+      "head": "62206e820abf56d121bcf3e8058efdcd3e89f501",
+      "final_candidate_evidence": false,
+      "error": "UnicodeDecodeError: 'gbk' codec can't decode byte 0x8c in position 4738: illegal multibyte sequence"
+    },
+    {
+      "path": ".work/completion/92d610e61e27-658ade29/summary.json",
+      "sha256": "d2607595b4f4e999258bb053ae3fac4014cce8041ab4e018bdab61b89afebf7f",
+      "status": "FAIL",
+      "head": "92d610e61e2743fc37a0e0e3a53c5bdd54e7d47a",
+      "final_candidate_evidence": false,
+      "error": "RuntimeError: historical test missing or not passed: S1/f04_nonce_collision_bound_and_request_conflicts"
+    },
+    {
+      "path": ".work/completion/16c2baca6472-554b925c/summary.json",
+      "sha256": "54659a843397df8e7560b28b228e206e8cc6c0e9fad82d90bf37802f801f5f52",
+      "status": "FAIL",
+      "head": "16c2baca64729a6ff4f84f2fbde49c6a4780feca",
+      "final_candidate_evidence": false,
+      "scope": "Unmodified unified run stopped at localized C2 output decoding"
+    },
+    {
+      "path": ".work/completion/c2-adapter-independent-20261204/c2.stdout.json",
+      "sha256": "301a735a003e90c330a248ed65d974fd42a1a5621b45dd602cf02a474873be19",
+      "status": "PASS",
+      "head": "16c2baca64729a6ff4f84f2fbde49c6a4780feca",
+      "final_candidate_evidence": false,
+      "scope": "Equivalent original C2 runtime assertions; byte-preserving static-link adapter in development checkout"
+    }
+  ],
+  "diagnostics": [],
+  "historical_chronology_not_candidate_evidence": [
+    "process-diagnostic-1: 18/19 passed; Windows rejected foreign peer with error 233 outside the harness expected list.",
+    "process-diagnostic-2: protocol/restart harness extraction failed; broker-after-reserve and consume-take-lost passed.",
+    "process-diagnostic-3: corrected protocol, same-image wrong-PID and original-arguments Broker/Worker restart checks passed.",
+    "preparation-lease-1/2: failed after adding prepare gate; client 15s timeout and shared current-thread reactor starved lease replies.",
+    "preparation-lease-3: independent lease-server reactor plus client wait aligned with 30s preparation gate passed normal, durable-before-spawn and no-reply checks.",
+    "Independent review then requested actual-open deadline rechecks, failure-closure fencing and cross-field lease-context checks; final same-commit rerun remains required.",
+    "process-v6-full-1: all 24 process groups passed; the newer 26-group suite and frozen final source still require unified rerun.",
+    "i09-native-diagnostic-2: all 17 actual native GUI checks passed, including redacted export; newer final UI source requires same-candidate rerun.",
+    "62206e8 full gate: 10/10 first-batch gates passed; verifier failed decoding UTF-8 Cargo output using local GBK; fixed explicit encodings.",
+    "92d610e full gate: 10/10 first-batch gates passed; nocapture diagnostic interleaving broke exact result-line attribution. Original runner retained; added grouped --show-output evidence run with all 101 historical results required in both logs.",
+    "approval-ledger-before: failed before target injection with preparation IPC closed; preserved separately, not used as approval failure reproduction. before-2 reproduced stale availability. after passed failure, denied/stale and normal/recovery; final suite has 26 groups."
+  ],
+  "diagnostic_chronology": [],
+  "draft_control": {
+    "status": "ADJUDICATED",
+    "reviewer": "requirements_progress; team cross-review, not external certification",
+    "final_approved_by": "root; participating engineering team cross-review, not external certification",
+    "final_approved_at": "2026-12-04T21:39:29+08:00",
+    "instruction": "Final scoped adjudication recorded by root after actual local/remote/package/privacy review; historical evidence keeps original identity.",
+    "basis_matrix": "docs/p1-a/completion/ACCEPTANCE-MATRIX.json",
+    "basis_matrix_sha256": "808859a5c0e93b79458fc51643d8a3404132f6becb7f5d7f4eaa37e956a6b528",
+    "conditional_review_reference": ".work/completion/final-doc-draft/97e83f8-CONDITIONAL-ACCEPTANCE.md",
+    "conditional_review_sha256": "5a6bcef653d0487223d6d774a819e84b55771ccad0cb9b3ab8449dddd915386f",
+    "conditional_review_use": "Frozen-contract interpretation only; all execution facts in the referenced historical review retain their original candidate identity.",
+    "package_gate_source_sha256": "dec5805ea0d5a0ccd1502ba9343afd2bf4eea067549903e1492495ca8ddc1a1b",
+    "template_path": "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-0944d66\\ACCEPTANCE-MATRIX.json",
+    "template_sha256": "fee7c228d166860abab6915cc500ae169b9284a061cd256ecd84e8dfe074ec81"
+  },
+  "expected_checks": {
+    "REQUIRED_GATES": [
+      "ancestry-i04",
+      "ancestry-s1",
+      "c2-adapter-tests",
+      "c2-clippy",
+      "c2-format",
+      "c2-probe",
+      "clean-reproduction",
+      "core-processes",
+      "frozen-vectors",
+      "observe-gui",
+      "observe-tests",
+      "original-s1-d-g0-wrappers",
+      "packaging-tests",
+      "product-gui",
+      "six-domains",
+      "sqlite-crate-directory-entry",
+      "tauri-build",
+      "tauri-clippy",
+      "tauri-fmt",
+      "tauri-test",
+      "ui-build",
+      "ui-install",
+      "ui-metadata",
+      "ui-test",
+      "workspace-and-first-batch",
+      "workspace-evidence",
+      "workspace-metadata"
+    ],
+    "PROCESS_CHECKS": [
+      "approval-ledger-failure",
+      "audit-after-reserve",
+      "audit-before-approve",
+      "broker-after-reserve",
+      "broker-before-launch",
+      "cancel",
+      "cancel-ack-only",
+      "consume-response-lost",
+      "consume-take-lost",
+      "control-connection-contention",
+      "crash-pending",
+      "crash-running",
+      "denied-and-stale",
+      "duplicate-launch",
+      "expired-before-launch",
+      "forged-preparation",
+      "forged-worker-success",
+      "heartbeat-timeout",
+      "normal",
+      "observer-missing",
+      "pending-expiry",
+      "preparation-closure-failure",
+      "prepare-before-spawn",
+      "protocol",
+      "restart-broker",
+      "restart-worker",
+      "worker-failure"
+    ],
+    "NATIVE_CHECKS": [
+      "actual_core_audit_canary_redacted_end_to_end",
+      "actual_core_deny_before_launch",
+      "actual_core_retention_settings",
+      "actual_core_start_via_uia",
+      "actual_disconnect_disables_permission",
+      "actual_i08_readonly_replay",
+      "actual_redacted_page_export",
+      "actual_restart_no_authorization_restoration",
+      "actual_single_use_approval_and_observed_execution",
+      "approval_window_reopens_after_close",
+      "historical_replay_explicit_mac_boundary",
+      "native_approval_default_reject_focus",
+      "native_floating_window",
+      "native_least_privilege_capabilities",
+      "native_windows_uia_identity",
+      "seven_real_agents_l0",
+      "ui_close_preserves_core_and_reopen_reconnects",
+      "untrusted_cli_parent_rejected"
+    ],
+    "browser_contracts": 20,
+    "tauri_boundary_tests": 4,
+    "observe_regressions": 27,
+    "observe_schema_checks": 1248,
+    "observe_invalid": 0,
+    "observe_gui": 6,
+    "numbers_are": "Acceptance inventory to verify, not executed results; required gate set and actual all-gates PASS take precedence over a scalar total.",
+    "new_rust_regression_names": [
+      "held_snapshot_allows_atomic_replacement_but_rejects_in_place_write",
+      "request_reloads_rotated_endpoint_before_old_open_retry_expires"
+    ]
+  },
+  "candidate_change": {
+    "source_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+    "scope": "Endpoint refresh and strict identity diagnostics plus two-layer native harness; unchanged authorization predicates.",
+    "candidate_executed_result": "Full local and remote complete PASS; original historical wrappers and same-HEAD clean reproduction verified."
+  },
+  "final_evidence_slots": {
+    "local_integrated": {
+      "label": "完整本地门禁",
+      "required_content": "clean candidate, all required and executed gates PASS, ZIP/member hashes",
+      "status": "REVIEWED_SCOPED_PASS",
+      "expected_candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "verified_candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "artifact_path": "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+      "sha256": "3112d3f5d48594252ee236096d1c93808d0383973e3180ae0cc44c9065c5b52f",
+      "result": "PASS",
+      "verified_by": "root; participating engineering team cross-review, not external certification; mechanical evidence binding retained",
+      "notes": "Actual same-candidate results and archive hashes reviewed; scope remains synthetic and is adjudicated separately by node.",
+      "review_record": "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-8926e84\\EVIDENCE-BINDINGS.json"
+    },
+    "historical_wrappers": {
+      "label": "原历史包装",
+      "required_content": "original S1/D/G0/first-batch rerun, original source identity, nested manifests",
+      "status": "REVIEWED_SCOPED_PASS",
+      "expected_candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "verified_candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "artifact_path": "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+      "sha256": "3112d3f5d48594252ee236096d1c93808d0383973e3180ae0cc44c9065c5b52f",
+      "result": "PASS",
+      "verified_by": "root; participating engineering team cross-review, not external certification; mechanical evidence binding retained",
+      "notes": "Actual same-candidate results and archive hashes reviewed; scope remains synthetic and is adjudicated separately by node.",
+      "review_record": "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-8926e84\\EVIDENCE-BINDINGS.json"
+    },
+    "clean_room": {
+      "label": "同HEAD干净复现",
+      "required_content": "same candidate SHA and dirty=false; nested required gates and actual binaries",
+      "status": "REVIEWED_SCOPED_PASS",
+      "expected_candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "verified_candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "artifact_path": "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+      "sha256": "3112d3f5d48594252ee236096d1c93808d0383973e3180ae0cc44c9065c5b52f",
+      "result": "PASS",
+      "verified_by": "root; participating engineering team cross-review, not external certification; mechanical evidence binding retained",
+      "notes": "Actual same-candidate results and archive hashes reviewed; scope remains synthetic and is adjudicated separately by node.",
+      "review_record": "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-8926e84\\EVIDENCE-BINDINGS.json",
+      "checkout": "D:\\AGC-8926e842-189a78",
+      "binaries": {
+        "agentguard-core.exe": "bf2868cff4a738e47a60ea938b51c456e7c45c159f0529eeee197c740bffb145",
+        "agentguard-desktop.exe": "321828e14c3c4682332c6ed6e8e3a2a1fe8b38dc8ceeba5c0a5c163a125aba4c"
+      }
+    },
+    "remote_integrated": {
+      "label": "真实远端完整CI",
+      "required_content": "actual run/head/conclusion/jobs; downloaded artifact digest; native+historical+clean-room complete",
+      "status": "REVIEWED_SCOPED_PASS",
+      "expected_candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "verified_candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "artifact_path": "D:\\AgentGuard-P1A\\.work\\completion\\ci-47335954088\\p1-a-integrated-windows-evidence\\8926e8423e44-6780e64b.zip",
+      "sha256": "96565e4a2658f455734e0dbadb9cb0cd20ffe65503b1c025b0a4b4db271cfb75",
+      "result": "PASS",
+      "verified_by": "root; participating engineering team cross-review, not external certification; mechanical evidence binding retained",
+      "notes": "Actual same-candidate results and archive hashes reviewed; scope remains synthetic and is adjudicated separately by node.",
+      "review_record": "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-8926e84\\EVIDENCE-BINDINGS.json",
+      "run_id": 47335954088,
+      "run_url": "https://github.com/lanmaolanglang-ops/AgentGuard/actions/runs/47335954088",
+      "jobs": {
+        "path": "D:\\AgentGuard-P1A\\.work\\completion\\ci-47335954088\\jobs.json",
+        "sha256": "421218e0a5816b3f0a07e6e65b3b6e753cc0ebb714b8f9bc08e02fd51d2453e2"
+      },
+      "platform_digest": "sha256:1772790fdec416a744441cd974e5cdc7bd2533d6617f8e9209c23e5a1a9b3048",
+      "downloaded_archive_sha256": "1772790fdec416a744441cd974e5cdc7bd2533d6617f8e9209c23e5a1a9b3048",
+      "evidence_archive_sha256": "96565e4a2658f455734e0dbadb9cb0cd20ffe65503b1c025b0a4b4db271cfb75"
+    },
+    "core_processes": {
+      "label": "27组进程及故障",
+      "required_content": "exact PROCESS_CHECKS including control-connection-contention; no omitted historical group",
+      "status": "REVIEWED_SCOPED_PASS",
+      "expected_candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "verified_candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "artifact_path": "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+      "sha256": "3112d3f5d48594252ee236096d1c93808d0383973e3180ae0cc44c9065c5b52f",
+      "result": "PASS",
+      "verified_by": "root; participating engineering team cross-review, not external certification; mechanical evidence binding retained",
+      "notes": "Actual same-candidate results and archive hashes reviewed; scope remains synthetic and is adjudicated separately by node.",
+      "review_record": "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-8926e84\\EVIDENCE-BINDINGS.json"
+    },
+    "ui_contract": {
+      "label": "20浏览器/4原生边界",
+      "required_content": "zero skipped/unexpected/flaky/errors; actual logs",
+      "status": "REVIEWED_SCOPED_PASS",
+      "expected_candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "verified_candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "artifact_path": "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+      "sha256": "3112d3f5d48594252ee236096d1c93808d0383973e3180ae0cc44c9065c5b52f",
+      "result": "PASS",
+      "verified_by": "root; participating engineering team cross-review, not external certification; mechanical evidence binding retained",
+      "notes": "Actual same-candidate results and archive hashes reviewed; scope remains synthetic and is adjudicated separately by node.",
+      "review_record": "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-8926e84\\EVIDENCE-BINDINGS.json"
+    },
+    "native_gui": {
+      "label": "18项原生GUI",
+      "required_content": "exact NATIVE_CHECKS; unauthorized parent must receive ui_image_mismatch, not generic control_connect",
+      "status": "REVIEWED_SCOPED_PASS",
+      "expected_candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "verified_candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "artifact_path": "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+      "sha256": "3112d3f5d48594252ee236096d1c93808d0383973e3180ae0cc44c9065c5b52f",
+      "result": "PASS",
+      "verified_by": "root; participating engineering team cross-review, not external certification; mechanical evidence binding retained",
+      "notes": "Actual same-candidate results and archive hashes reviewed; scope remains synthetic and is adjudicated separately by node.",
+      "review_record": "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-8926e84\\EVIDENCE-BINDINGS.json"
+    },
+    "privacy_canary": {
+      "label": "同记录完整脱敏链",
+      "required_content": "five fields, same session/ingest/source sequence, DB/WAL/shutdown/reopen/UI/export, nine authority tables zero",
+      "status": "REVIEWED_SCOPED_PASS",
+      "expected_candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "verified_candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "artifact_path": "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+      "sha256": "3112d3f5d48594252ee236096d1c93808d0383973e3180ae0cc44c9065c5b52f",
+      "result": "PASS",
+      "verified_by": "root; participating engineering team cross-review, not external certification; mechanical evidence binding retained",
+      "notes": "Actual same-candidate results and archive hashes reviewed; scope remains synthetic and is adjudicated separately by node.",
+      "review_record": "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-8926e84\\EVIDENCE-BINDINGS.json",
+      "session": null,
+      "ingest_seq": null,
+      "source_sequence": null,
+      "wal_bytes_after_checkpoint": null,
+      "export_sha256": null
+    },
+    "observe": {
+      "label": "Observe回归与GUI",
+      "required_content": "27 regression/1248 schema/0 invalid/6 GUI; real agents remain L0",
+      "status": "REVIEWED_SCOPED_PASS",
+      "expected_candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "verified_candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "artifact_path": "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+      "sha256": "3112d3f5d48594252ee236096d1c93808d0383973e3180ae0cc44c9065c5b52f",
+      "result": "PASS",
+      "verified_by": "root; participating engineering team cross-review, not external certification; mechanical evidence binding retained",
+      "notes": "Actual same-candidate results and archive hashes reviewed; scope remains synthetic and is adjudicated separately by node.",
+      "review_record": "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-8926e84\\EVIDENCE-BINDINGS.json"
+    },
+    "supply_chain": {
+      "label": "依赖及固定供应链快照",
+      "required_content": "current root/C2/UI locks and archived sources; chrono warning and review chronology retained",
+      "status": "REVIEWED_SCOPED_PASS",
+      "expected_candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "verified_candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "artifact_path": "D:\\AgentGuard-P1A\\.work\\completion\\final-supply-review-8926.json",
+      "sha256": "5651bd93f56acc660d6753c637b76d8f662d6dade2809df5335a2dc89a4d5ffb",
+      "result": "PASS",
+      "verified_by": "root; participating engineering team cross-review, not external certification",
+      "notes": "Fixed source/lock/integrity review and bound local complete execution; not fresh online advisory, final release or retroactive pre-execution compliance",
+      "review_record": "D:\\AgentGuard-P1A\\.work\\completion\\final-supply-review-8926.json"
+    },
+    "code_security_review": {
+      "label": "最终源码与安全交叉审阅",
+      "required_content": "final candidate diff reviewed, no known unresolved applicable blocker; scope and limitations adjudicated",
+      "status": "REVIEWED_SCOPED_PASS",
+      "expected_candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "verified_candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "artifact_path": "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+      "sha256": "b43b476134312bfbaa4b70dd39bfa26af163ba619d3136b0f0f9a67e55868637",
+      "result": "PASS",
+      "verified_by": "root; participating engineering team cross-review, not external certification",
+      "notes": "source review only; not node/system/release acceptance; participating team cross-review",
+      "review_record": "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json"
+    },
+    "package": {
+      "label": "实际交付包与映像绑定",
+      "required_content": "package --check plus actual packaged source/evidence/runtime manifests, SHA and recursive privacy inventory",
+      "status": "REVIEWED_SCOPED_PASS",
+      "expected_candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "verified_candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "artifact_path": "D:\\AgentGuard-Deliveries\\2026-12-04\\AgentGuard-P1A-8926e84\\MANIFEST.json",
+      "sha256": "75e603042d12468e83fac103978afddb788349829df021bb48ba8bf8e68903b5",
+      "result": "PASS",
+      "verified_by": "root; participating engineering team cross-review, not external certification",
+      "notes": "Actual package check, nine relocated runtime checks, all image hashes/visuals, nested output review, two checksum inventories and historical SQLite content binding complete. Local metadata retained.",
+      "review_record": "D:\\AgentGuard-P1A\\.work\\completion\\8926-final-privacy-review\\privacy-review-receipt.json",
+      "core_sha256": "f358021c1c1c4d2b00b0a6fcc3c1ee2f452953be76137924650f59c12273fea3",
+      "ui_sha256": "f6f7bc12b5d8656f457404e429efa8a637736704f326297661f64666841d01fa",
+      "manifest_path": "D:\\AgentGuard-Deliveries\\2026-12-04\\AgentGuard-P1A-8926e84\\MANIFEST.json",
+      "source_recursive_inventory_path": null,
+      "source_recursive_inventory_sha256": null,
+      "source_top_level_sqlite_entries": null,
+      "source_nested_sqlite_entries": null
+    }
+  },
+  "acceptance_conditions": [
+    {
+      "id": "G01",
+      "title": "锁定最终候选与冻结合同",
+      "requirement": "Exact SHA and clean tree; 27/117/46 immutable mapping, source review; no old evidence rebinding.",
+      "status": "PASS",
+      "evidence_refs": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-8926e84\\EVIDENCE-BINDINGS.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-supply-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926-final-privacy-review\\privacy-review-receipt.json"
+      ],
+      "reviewer": null,
+      "final_reason": "Full SHA and clean tracked tree; frozen 27-node/117-edge/46-AT objects preserved; source review bound.",
+      "reviewed_by": "root; participating engineering team cross-review, not external certification"
+    },
+    {
+      "id": "G02",
+      "title": "七历史节点继续有效",
+      "requirement": "Original accepted scope and complete historical named regressions/wrappers retained.",
+      "status": "PASS",
+      "evidence_refs": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-8926e84\\EVIDENCE-BINDINGS.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-supply-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926-final-privacy-review\\privacy-review-receipt.json"
+      ],
+      "reviewer": null,
+      "final_reason": "Seven original scoped nodes retained; original S1/D/G0 wrappers rerun and all named historical regressions checked.",
+      "reviewed_by": "root; participating engineering team cross-review, not external certification"
+    },
+    {
+      "id": "G03",
+      "title": "本地完整适用回归",
+      "requirement": "Every required and executed gate PASS; no allow-dirty/smoke/selected-case/contract-only substitute.",
+      "status": "PASS",
+      "evidence_refs": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-8926e84\\EVIDENCE-BINDINGS.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-supply-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926-final-privacy-review\\privacy-review-receipt.json"
+      ],
+      "reviewer": null,
+      "final_reason": "Actual local 32 gates PASS with no required skip; original raw archive retained.",
+      "reviewed_by": "root; participating engineering team cross-review, not external certification"
+    },
+    {
+      "id": "G04",
+      "title": "同HEAD干净复现",
+      "requirement": "Clean checkout, nested summary/member hashes and independently bound binary identities.",
+      "status": "PASS",
+      "evidence_refs": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-8926e84\\EVIDENCE-BINDINGS.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-supply-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926-final-privacy-review\\privacy-review-receipt.json"
+      ],
+      "reviewer": null,
+      "final_reason": "Independent clean checkout of the same HEAD passed; nested manifest and its own binaries validated.",
+      "reviewed_by": "root; participating engineering team cross-review, not external certification"
+    },
+    {
+      "id": "G05",
+      "title": "真实远端完整通过",
+      "requirement": "Same final SHA actual complete CI including native, original historical wrappers and clean-room; downloaded artifact verified.",
+      "status": "PASS",
+      "evidence_refs": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-8926e84\\EVIDENCE-BINDINGS.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-supply-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926-final-privacy-review\\privacy-review-receipt.json"
+      ],
+      "reviewer": null,
+      "final_reason": "Actual full remote run 47335954088 success, complete job/step evidence and downloaded platform digest verified.",
+      "reviewed_by": "root; participating engineering team cross-review, not external certification"
+    },
+    {
+      "id": "G06",
+      "title": "系统及新增竞争负例齐全",
+      "requirement": "27process/20browser/4boundary/18native, Observe27/1248/0/6; connection contention passes while untrusted parent still precisely rejected.",
+      "status": "PASS",
+      "evidence_refs": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-8926e84\\EVIDENCE-BINDINGS.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-supply-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926-final-privacy-review\\privacy-review-receipt.json"
+      ],
+      "reviewer": null,
+      "final_reason": "Exact 27 process/20 browser/4 native-boundary/18 native UI coverage; Observe 27/1248/0/6; both identity refusal layers remain distinct.",
+      "reviewed_by": "root; participating engineering team cross-review, not external certification"
+    },
+    {
+      "id": "G07",
+      "title": "最终包及隐私核验",
+      "requirement": "Actual package, source/evidence/runtime identity, recursive inventory; no top-level-only privacy assertion.",
+      "status": "PASS",
+      "evidence_refs": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-8926e84\\EVIDENCE-BINDINGS.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-supply-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926-final-privacy-review\\privacy-review-receipt.json"
+      ],
+      "reviewer": null,
+      "final_reason": "Actual runtime/source/evidence package, nine relocation checks, full scoped privacy review and recursive historical DB binding completed.",
+      "reviewed_by": "root; participating engineering team cross-review, not external certification"
+    },
+    {
+      "id": "G08",
+      "title": "最终问题处置与接受裁决",
+      "requirement": "Applicable failures resolved without lowering tests; final independent cross-review and evidence adjudication complete.",
+      "status": "PASS",
+      "evidence_refs": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-8926e84\\EVIDENCE-BINDINGS.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-supply-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926-final-privacy-review\\privacy-review-receipt.json"
+      ],
+      "reviewer": null,
+      "final_reason": "Cross-review findings resolved in approved scope; permanent product/real-agent/OS/release boundaries disclosed; no remaining synthetic acceptance blocker.",
+      "reviewed_by": "root; participating engineering team cross-review, not external certification"
+    }
+  ],
+  "new_node_conditions": {
+    "I06": {
+      "frozen_refs": [
+        "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:23",
+        "docs/p0.1/15-EXECUTION-BROKER-CONTRACT.md:65"
+      ],
+      "conditions": [
+        "Parent-rule role/budget/scope/version/revocation/expiry contracts preserved; fixed actual recipe remains single use.",
+        "Actual policy -> durable pending -> Prepare/Attest -> manual intent -> Reserve/Consume -> bound Launch; Core owns keys.",
+        "Broker independently queries held object/access; stale/forged/wrong peer/replay/expired and full F25-F28 reject or remain unknown.",
+        "Cancel generation/execution/operation/reason/original double deadline strict; ACK is not stop; actual Job-empty evidence.",
+        "Result/Reconcile preserve consumed and unknown, never refund/relaunch; all27 process groups and historical S1 regressions.",
+        "Network interface remains typed disabled/no-I/O, not an HTTP proxy or OS isolation."
+      ],
+      "scope": "Approved synthetic file.read.v1 chain; no real Agent B delegation, general shell/stdin or network execution.",
+      "status": "PASS_P1A_SCOPED",
+      "final_reason": "依据冻结14:23接受parent-rule管理合同与获批固定file.read.v1单次typed链；Prepare/Attest/Reserve/Consume/Launch/Cancel/Result/Reconcile及F25–F28子范围通过。实际准备拒绝parent rule，连续规则执行未交付；网络仅禁用typed接口。",
+      "reviewed_by": "root; participating engineering team cross-review, not external certification",
+      "clause_reviews": [
+        {
+          "clause": "Parent-rule role/budget/scope/version/revocation/expiry contracts preserved; fixed actual recipe remains single use.",
+          "result": "PASS_IN_STATED_SCOPE",
+          "evidence_slots": [
+            "historical_wrappers",
+            "local_integrated",
+            "core_processes",
+            "clean_room",
+            "remote_integrated",
+            "code_security_review",
+            "package"
+          ]
+        },
+        {
+          "clause": "Actual policy -> durable pending -> Prepare/Attest -> manual intent -> Reserve/Consume -> bound Launch; Core owns keys.",
+          "result": "PASS_IN_STATED_SCOPE",
+          "evidence_slots": [
+            "historical_wrappers",
+            "local_integrated",
+            "core_processes",
+            "clean_room",
+            "remote_integrated",
+            "code_security_review",
+            "package"
+          ]
+        },
+        {
+          "clause": "Broker independently queries held object/access; stale/forged/wrong peer/replay/expired and full F25-F28 reject or remain unknown.",
+          "result": "PASS_IN_STATED_SCOPE",
+          "evidence_slots": [
+            "historical_wrappers",
+            "local_integrated",
+            "core_processes",
+            "clean_room",
+            "remote_integrated",
+            "code_security_review",
+            "package"
+          ]
+        },
+        {
+          "clause": "Cancel generation/execution/operation/reason/original double deadline strict; ACK is not stop; actual Job-empty evidence.",
+          "result": "PASS_IN_STATED_SCOPE",
+          "evidence_slots": [
+            "historical_wrappers",
+            "local_integrated",
+            "core_processes",
+            "clean_room",
+            "remote_integrated",
+            "code_security_review",
+            "package"
+          ]
+        },
+        {
+          "clause": "Result/Reconcile preserve consumed and unknown, never refund/relaunch; all27 process groups and historical S1 regressions.",
+          "result": "PASS_IN_STATED_SCOPE",
+          "evidence_slots": [
+            "historical_wrappers",
+            "local_integrated",
+            "core_processes",
+            "clean_room",
+            "remote_integrated",
+            "code_security_review",
+            "package"
+          ]
+        },
+        {
+          "clause": "Network interface remains typed disabled/no-I/O, not an HTTP proxy or OS isolation.",
+          "result": "PASS_IN_STATED_SCOPE",
+          "evidence_slots": [
+            "historical_wrappers",
+            "local_integrated",
+            "core_processes",
+            "clean_room",
+            "remote_integrated",
+            "code_security_review",
+            "package"
+          ]
+        }
+      ]
+    },
+    "I08": {
+      "frozen_refs": [
+        "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:26",
+        "docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md:51"
+      ],
+      "conditions": [
+        "audit-v2 linkage and Chinese four-part explanation; claimed result never promoted to independent success.",
+        "Memory redaction before persistence; same-record five-field Core/DB/WAL/shutdown/reopen/native UI/actual export canary and zero authority.",
+        "Dedup/conflict/late/gap and nonempty UI gap/truncation/pruning; readonly replay cannot restore authority.",
+        "Retention/capacity/critical-record preservation/user control plus real write failures fence new authority; Observe raw privacy regression.",
+        "Current MAC vs historical_structure_only, no independent anchor/old keys/same-SID rollback guarantee; two DBs not atomic."
+      ],
+      "scope": "Synthetic audit projection and actual Core/UI integration; production key/storage/anchor and real-agent capture remain unproven.",
+      "status": "PASS_P1A_SCOPED",
+      "final_reason": "依据冻结14:26接受合成audit-v2关联、先脱敏、中文解释、只读回放、去重/缺口、留存及写失败封锁。五字段同记录Core/DB/重开UI/导出实证通过。当前MAC与历史结构分开，无独立锚/生产key/同SID整库回退保证。",
+      "reviewed_by": "root; participating engineering team cross-review, not external certification",
+      "clause_reviews": [
+        {
+          "clause": "audit-v2 linkage and Chinese four-part explanation; claimed result never promoted to independent success.",
+          "result": "PASS_IN_STATED_SCOPE",
+          "evidence_slots": [
+            "local_integrated",
+            "core_processes",
+            "privacy_canary",
+            "ui_contract",
+            "native_gui",
+            "observe",
+            "code_security_review",
+            "package"
+          ]
+        },
+        {
+          "clause": "Memory redaction before persistence; same-record five-field Core/DB/WAL/shutdown/reopen/native UI/actual export canary and zero authority.",
+          "result": "PASS_IN_STATED_SCOPE",
+          "evidence_slots": [
+            "local_integrated",
+            "core_processes",
+            "privacy_canary",
+            "ui_contract",
+            "native_gui",
+            "observe",
+            "code_security_review",
+            "package"
+          ]
+        },
+        {
+          "clause": "Dedup/conflict/late/gap and nonempty UI gap/truncation/pruning; readonly replay cannot restore authority.",
+          "result": "PASS_IN_STATED_SCOPE",
+          "evidence_slots": [
+            "local_integrated",
+            "core_processes",
+            "privacy_canary",
+            "ui_contract",
+            "native_gui",
+            "observe",
+            "code_security_review",
+            "package"
+          ]
+        },
+        {
+          "clause": "Retention/capacity/critical-record preservation/user control plus real write failures fence new authority; Observe raw privacy regression.",
+          "result": "PASS_IN_STATED_SCOPE",
+          "evidence_slots": [
+            "local_integrated",
+            "core_processes",
+            "privacy_canary",
+            "ui_contract",
+            "native_gui",
+            "observe",
+            "code_security_review",
+            "package"
+          ]
+        },
+        {
+          "clause": "Current MAC vs historical_structure_only, no independent anchor/old keys/same-SID rollback guarantee; two DBs not atomic.",
+          "result": "PASS_IN_STATED_SCOPE",
+          "evidence_slots": [
+            "local_integrated",
+            "core_processes",
+            "privacy_canary",
+            "ui_contract",
+            "native_gui",
+            "observe",
+            "code_security_review",
+            "package"
+          ]
+        }
+      ]
+    },
+    "I09": {
+      "frozen_refs": [
+        "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:27",
+        "docs/p0.1/09-UI-UX-SPECIFICATION.md:185"
+      ],
+      "conditions": [
+        "Actual three Tauri windows/UIA and least privilege; all18 native including both actual UI-session direct refusal and independent same-principal ui_bridge exit0/exact ui_image_mismatch. Token-attribute early refusal never substitutes for the parent-image predicate.",
+        "Seven fixed real rows L0/35 false; scope/version/certificate absence truthful; fixture state never upgrades them.",
+        "Frozen snapshot/default reject/single intent; changed/expired/disconnected/unknown cannot approve; grant and execution separate.",
+        "Nine questions, no-preview disabled, irreversible-read disclosure; actual allow/deny/cancel/timeout and partial export/retention work.",
+        "20 browser contracts and4 native boundary tests with no skipped/flaky; UI close/reconnect and Core restart states actual."
+      ],
+      "scope": "Synthetic UI states driving actual fixed Core flow; I19 real DPI/screen-reader/five-person tests and real multi-session/cert management remain open.",
+      "status": "PASS_P1A_SCOPED",
+      "final_reason": "依据冻结14:27的合成UI状态及09:185状态投影职责接受三窗口、固定七行/35false、单次快照/默认拒绝、grant与execution分列、超时/失联禁批、九问/预览禁用和真实Core联调。有限连续授权表单/完整规则管理、真实多会话/证书管理及toast/tray未交付；不判09完整产品规范通过，这些功能缺口不全部归入I19。",
+      "reviewed_by": "root; participating engineering team cross-review, not external certification",
+      "clause_reviews": [
+        {
+          "clause": "Actual three Tauri windows/UIA and least privilege; all18 native including both actual UI-session direct refusal and independent same-principal ui_bridge exit0/exact ui_image_mismatch. Token-attribute early refusal never substitutes for the parent-image predicate.",
+          "result": "PASS_IN_STATED_SCOPE",
+          "evidence_slots": [
+            "ui_contract",
+            "native_gui",
+            "privacy_canary",
+            "clean_room",
+            "remote_integrated",
+            "code_security_review",
+            "package"
+          ]
+        },
+        {
+          "clause": "Seven fixed real rows L0/35 false; scope/version/certificate absence truthful; fixture state never upgrades them.",
+          "result": "PASS_IN_STATED_SCOPE",
+          "evidence_slots": [
+            "ui_contract",
+            "native_gui",
+            "privacy_canary",
+            "clean_room",
+            "remote_integrated",
+            "code_security_review",
+            "package"
+          ]
+        },
+        {
+          "clause": "Frozen snapshot/default reject/single intent; changed/expired/disconnected/unknown cannot approve; grant and execution separate.",
+          "result": "PASS_IN_STATED_SCOPE",
+          "evidence_slots": [
+            "ui_contract",
+            "native_gui",
+            "privacy_canary",
+            "clean_room",
+            "remote_integrated",
+            "code_security_review",
+            "package"
+          ]
+        },
+        {
+          "clause": "Nine questions, no-preview disabled, irreversible-read disclosure; actual allow/deny/cancel/timeout and partial export/retention work.",
+          "result": "PASS_IN_STATED_SCOPE",
+          "evidence_slots": [
+            "ui_contract",
+            "native_gui",
+            "privacy_canary",
+            "clean_room",
+            "remote_integrated",
+            "code_security_review",
+            "package"
+          ]
+        },
+        {
+          "clause": "20 browser contracts and4 native boundary tests with no skipped/flaky; UI close/reconnect and Core restart states actual.",
+          "result": "PASS_IN_STATED_SCOPE",
+          "evidence_slots": [
+            "ui_contract",
+            "native_gui",
+            "privacy_canary",
+            "clean_room",
+            "remote_integrated",
+            "code_security_review",
+            "package"
+          ]
+        }
+      ]
+    },
+    "I22": {
+      "frozen_refs": [
+        "docs/p0.1/14-P1-DEVELOPMENT-PLAN.md:41",
+        "docs/p0.1/15-EXECUTION-BROKER-CONTRACT.md:128"
+      ],
+      "conditions": [
+        "Suspended launch -> owned Job -> resume; initialize failure never launches, independent process/Job termination proof.",
+        "Authenticated nonrenewable lease binds epoch/boot/instances and UTC/monotonic deadlines; final measured withholding delay retained.",
+        "UI exits independently; new UI PID reconnects same Core epoch; lost/restarted Core never restores old tickets.",
+        "Pending/running crashes, Broker/Worker restarts, lost responses, preparation/ledger/audit failures keep unknown and fence new dispatch.",
+        "Control endpoint competition fixed without weakened peer/parent/PID/image/hello or request replay; final27 process and18 native evidence."
+      ],
+      "scope": "Owned fixed process lifecycle; not business-thread progress, all external processes, full OS resource isolation or universal2s stop.",
+      "status": "PASS_P1A_SCOPED",
+      "final_reason": "依据冻结14:41接受固定自有进程Job/lease、epoch、UI/Core独立退出重连与未决对账；27过程和18原生及崩溃恢复通过。无旧permit恢复。心跳只证连接健康，不证业务线程卡死或普遍2秒停止；完整资源隔离留I07-B。",
+      "reviewed_by": "root; participating engineering team cross-review, not external certification",
+      "clause_reviews": [
+        {
+          "clause": "Suspended launch -> owned Job -> resume; initialize failure never launches, independent process/Job termination proof.",
+          "result": "PASS_IN_STATED_SCOPE",
+          "evidence_slots": [
+            "local_integrated",
+            "core_processes",
+            "native_gui",
+            "clean_room",
+            "remote_integrated",
+            "code_security_review",
+            "package"
+          ]
+        },
+        {
+          "clause": "Authenticated nonrenewable lease binds epoch/boot/instances and UTC/monotonic deadlines; final measured withholding delay retained.",
+          "result": "PASS_IN_STATED_SCOPE",
+          "evidence_slots": [
+            "local_integrated",
+            "core_processes",
+            "native_gui",
+            "clean_room",
+            "remote_integrated",
+            "code_security_review",
+            "package"
+          ]
+        },
+        {
+          "clause": "UI exits independently; new UI PID reconnects same Core epoch; lost/restarted Core never restores old tickets.",
+          "result": "PASS_IN_STATED_SCOPE",
+          "evidence_slots": [
+            "local_integrated",
+            "core_processes",
+            "native_gui",
+            "clean_room",
+            "remote_integrated",
+            "code_security_review",
+            "package"
+          ]
+        },
+        {
+          "clause": "Pending/running crashes, Broker/Worker restarts, lost responses, preparation/ledger/audit failures keep unknown and fence new dispatch.",
+          "result": "PASS_IN_STATED_SCOPE",
+          "evidence_slots": [
+            "local_integrated",
+            "core_processes",
+            "native_gui",
+            "clean_room",
+            "remote_integrated",
+            "code_security_review",
+            "package"
+          ]
+        },
+        {
+          "clause": "Control endpoint competition fixed without weakened peer/parent/PID/image/hello or request replay; final27 process and18 native evidence.",
+          "result": "PASS_IN_STATED_SCOPE",
+          "evidence_slots": [
+            "local_integrated",
+            "core_processes",
+            "native_gui",
+            "clean_room",
+            "remote_integrated",
+            "code_security_review",
+            "package"
+          ]
+        }
+      ]
+    }
+  },
+  "candidate_specific_findings": [
+    {
+      "id": "R01",
+      "title": "控制管道轮转竞争修复",
+      "status": "CLOSED_IN_P1A_SCOPE",
+      "source_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "requirement": "27th control-connection-contention plus two Rust regressions; full local/remote18 native must separately prove actual UI-session direct refusal and independent same-principal ui_bridge exit0/exact ui_image_mismatch; no body replay, unchanged product identity/deadline predicates, complete token-attribute early-refusal proof when applicable.",
+      "evidence_refs": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\ci-47335954088\\p1-a-integrated-windows-evidence\\8926e8423e44-6780e64b.zip",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json"
+      ],
+      "final_disposition": "当前27组含8客户端竞争、两项Rust回归通过；本地/远端完整原生分别证明实际UI直接拒绝和独立精确ui_image_mismatch，未重放请求或改权限判定。",
+      "required_rust_tests": [
+        "held_snapshot_allows_atomic_replacement_but_rejects_in_place_write",
+        "request_reloads_rotated_endpoint_before_old_open_retry_expires"
+      ]
+    }
+  ],
+  "eight_dimension_ratings": [
+    {
+      "dimension": "工程集成",
+      "rating": "PASS",
+      "status": "ADJUDICATED",
+      "scope": "统一工程、原历史包装、同HEAD干净复现、完整远端及产物绑定。",
+      "evidence_refs": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-8926e84\\EVIDENCE-BINDINGS.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-supply-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926-final-privacy-review\\privacy-review-receipt.json"
+      ],
+      "reason": "统一工程、原历史包装、同HEAD干净复现、完整远端及产物绑定。",
+      "conditional_rating_if_all_applicable_conditions_satisfied": "PASS"
+    },
+    {
+      "dimension": "功能实现",
+      "rating": "LIMITED-GO",
+      "status": "ADJUDICATED",
+      "scope": "固定受控执行与三界面；真实网络后端、Agent及安装等未由本轮覆盖。",
+      "evidence_refs": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-8926e84\\EVIDENCE-BINDINGS.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-supply-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926-final-privacy-review\\privacy-review-receipt.json"
+      ],
+      "reason": "固定受控执行与三界面；真实网络后端、Agent及安装等未由本轮覆盖。",
+      "conditional_rating_if_all_applicable_conditions_satisfied": "LIMITED-GO"
+    },
+    {
+      "dimension": "安全边界",
+      "rating": "LIMITED-GO",
+      "status": "ADJUDICATED",
+      "scope": "已批准合成失败关闭；不授完整OS资源/T2-B/真实Agent认证。",
+      "evidence_refs": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-8926e84\\EVIDENCE-BINDINGS.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-supply-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926-final-privacy-review\\privacy-review-receipt.json"
+      ],
+      "reason": "已批准合成失败关闭；不授完整OS资源/T2-B/真实Agent认证。",
+      "conditional_rating_if_all_applicable_conditions_satisfied": "LIMITED-GO"
+    },
+    {
+      "dimension": "系统级验证",
+      "rating": "PASS",
+      "status": "ADJUDICATED",
+      "scope": "同候选完整适用系统及故障验证，必须包含新增连接竞争与原生身份负例。",
+      "evidence_refs": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-8926e84\\EVIDENCE-BINDINGS.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-supply-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926-final-privacy-review\\privacy-review-receipt.json"
+      ],
+      "reason": "同候选完整适用系统及故障验证，必须包含新增连接竞争与原生身份负例。",
+      "conditional_rating_if_all_applicable_conditions_satisfied": "PASS"
+    },
+    {
+      "dimension": "Observe 产品可用性",
+      "rating": "LIMITED-GO",
+      "status": "ADJUDICATED",
+      "scope": "合成观察产品与实际GUI；真实固定客户端账号会话未认证。",
+      "evidence_refs": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-8926e84\\EVIDENCE-BINDINGS.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-supply-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926-final-privacy-review\\privacy-review-receipt.json"
+      ],
+      "reason": "合成观察产品与实际GUI；真实固定客户端账号会话未认证。",
+      "conditional_rating_if_all_applicable_conditions_satisfied": "LIMITED-GO"
+    },
+    {
+      "dimension": "P1-A 完成情况",
+      "rating": "PASS",
+      "status": "ADJUDICATED",
+      "scope": "七历史节点保持有效、四新增分别满足条款、全部同候选门禁和最终审阅通过。",
+      "evidence_refs": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-8926e84\\EVIDENCE-BINDINGS.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-supply-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926-final-privacy-review\\privacy-review-receipt.json"
+      ],
+      "reason": "七历史节点保持有效、四新增分别满足条款、全部同候选门禁和最终审阅通过。",
+      "conditional_rating_if_all_applicable_conditions_satisfied": "PASS"
+    },
+    {
+      "dimension": "P1-B 前置环境准备情况",
+      "rating": "NOT-TESTED",
+      "status": "ADJUDICATED",
+      "scope": "只读材料准备与实际可回滚VM/reset/ISO实验分开，不能冒称环境已验。",
+      "evidence_refs": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-8926e84\\EVIDENCE-BINDINGS.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-supply-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926-final-privacy-review\\privacy-review-receipt.json"
+      ],
+      "reason": "只读材料准备与实际可回滚VM/reset/ISO实验分开，不能冒称环境已验。",
+      "conditional_rating_if_all_applicable_conditions_satisfied": "NOT-TESTED"
+    },
+    {
+      "dimension": "正式发布资格",
+      "rating": "NO-GO",
+      "status": "ADJUDICATED",
+      "scope": "签名安装/回滚、生产密钥、真实认证、I19及最终发布复核仍按后续阶段处理。",
+      "evidence_refs": [
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-8926e84\\EVIDENCE-BINDINGS.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\final-supply-review-8926.json",
+        "D:\\AgentGuard-P1A\\.work\\completion\\8926-final-privacy-review\\privacy-review-receipt.json"
+      ],
+      "reason": "签名安装/回滚、生产密钥、真实认证、I19及最终发布复核仍按后续阶段处理。",
+      "conditional_rating_if_all_applicable_conditions_satisfied": "NO-GO"
+    }
+  ],
+  "shared_disclosures": [
+    "七款真实Agent保持L0、35项flag=false；本次合成节点接受不授真实客户端保护认证。",
+    "固定file.read.v1只读本次新TEMP文件；Observer仅独立进程退出/sentinel/固定摘要，未跟踪file-read syscall。",
+    "parent-rule管理合同有具名回归；实际准备链parent=None并拒绝parent rule。连续授权表单/完整规则管理未交付。",
+    "网络接口disabled/no-I/O；无成功HTTP路径，也无文件/网络/GUI/COM完整OS隔离或同SID任意进程防护。",
+    "boot UUID由WMI启动时间派生；当前MAC与historical_structure_only分开，无旧key或独立anchor custodian/生产key/同SID整库回退保证。",
+    "本地同记录五字段canary live、post_shutdown、reopened WAL均0字节（正常checkpoint之后）；未声称扫描有效未checkpoint帧。",
+    "授权ledger与富审计投影无跨库事务；审计故障封新授权，TEMP数据库/内存密钥不是生产持久化方案。",
+    "心跳只证认证通道健康；实际无ACK停止含控制IPC本地2165ms、远端3081ms，1s间隔/2s回复期限/120s绝对上限不保证所有情况2s停止。",
+    "I09按冻结14合成状态投影接受；09完整产品规范未完成。真实多会话/版本/证书管理、toast/tray、有限连续授权仍缺；I19实际DPI/读屏/五人测试另未验。",
+    "历史筛选只覆盖已加载页，导出只有首个脱敏审计页；不是全库备份，回放/导出不恢复授权。",
+    "依赖审查为固定公告快照，保留先执行后补审偏差和非活跃chrono维护告警；最终NOTICE/SBOM/签名/更新/回滚/性能/发布另验。",
+    "source.zip是完整git archive，含两份历史S1归档、190次SQLite出现/154独特字节。已绑定逐表有限内容审阅：仅内存副本将WAL头[2,2]调[1,1]后只读，原字节不改，无缺失WAL恢复，未重算全部MAC；不保证任意编码秘密绝对不存在。source.zip无Git历史，完整复现需checkout。",
+    "派生证据过滤不是自动匿名化，保留本机账户/TEMP/构建路径、PID、合成UUID、时间与摘要；截图已实际查看。VERSION的remote_ci仍为打包时NOT VERIFIED，真实远端结果另附绑定回执。",
+    "旧失败、主动中断、诊断和完整运行保持各自提交；被测源码与后续docs-only报告提交分开。团队交叉审阅不冒充外部认证。"
+  ],
+  "unresolved_items": [
+    {
+      "id": "D01",
+      "title": "安全主体/T2-B",
+      "status": "OPEN_SCOPE_DECISION",
+      "nodes": [
+        "I07-A",
+        "I07-B",
+        "I24"
+      ],
+      "requirement": "选定并批准普通用户限制或独立安全主体路线，客体内AT41对照；同SID边界不宣称已防御。"
+    },
+    {
+      "id": "D02",
+      "title": "网络强制backend",
+      "status": "OPEN_SCOPE_DECISION",
+      "nodes": [
+        "I07-A",
+        "I07-B",
+        "I24"
+      ],
+      "requirement": "回滚环境中选择/验证网络后端、合法出口及NEXP/AT43旁路；当前禁用接口不是成功代理。"
+    },
+    {
+      "id": "D03",
+      "title": "GUI/COM/桌面",
+      "status": "OPEN_SCOPE_DECISION",
+      "nodes": [
+        "I07-A",
+        "I07-B",
+        "I24"
+      ],
+      "requirement": "选择桌面/IL/共享范围并做AT42功能与拒绝对照；产品UIA测试不是隔离证书。"
+    },
+    {
+      "id": "D04",
+      "title": "首个真实B委托profile",
+      "status": "OPEN_SCOPE_DECISION",
+      "nodes": [
+        "I10",
+        "I11",
+        "I17"
+      ],
+      "requirement": "固定真实client/runtime/provider/config与入口，完成原生执行替换、最终参数、nonce和副作用证据；无任意shell/持续stdin授权。"
+    },
+    {
+      "id": "D05",
+      "title": "生产key/独立锚/反回退",
+      "status": "OPEN_SCOPE_DECISION",
+      "nodes": [
+        "I18",
+        "I20-C",
+        "I24"
+      ],
+      "requirement": "持久化/恢复与独立锚或硬件成本决策、版本最低线和AT27/36/41/46；内存key与同用户fence不是生产抗回退。"
+    },
+    {
+      "id": "ENV",
+      "title": "可回滚Windows环境",
+      "status": "NOT_TESTED",
+      "nodes": [
+        "I02-B",
+        "I07-A"
+      ],
+      "requirement": "创建无真实凭据/用户共享的客体，独立验证快照/reset后再开展危险实验；预检只证明材料准备。"
+    },
+    {
+      "id": "UX",
+      "title": "真实理解与无障碍",
+      "status": "NOT_TESTED",
+      "nodes": [
+        "I19"
+      ],
+      "requirement": "至少5人、实际DPI/读屏/键盘与通知验证；toast/tray、多会话、真实版本/证书管理开放项单列。"
+    },
+    {
+      "id": "REL",
+      "title": "签名安装与正式发布",
+      "status": "BLOCKED",
+      "nodes": [
+        "I17",
+        "I18",
+        "I20-C",
+        "I24"
+      ],
+      "requirement": "真实范围认证、配置CAS/升级卸载/最低版本/签名、最终供应链性能及发布决策；P1-A通过不自动关闭。"
+    }
+  ],
+  "native_harness_scope": {
+    "status": "ACCEPTED_TWO_DISTINCT_SYNTHETIC_BOUNDARIES",
+    "implemented_commit": "09adca04646bdbff1a8bd035f156d7d91b9f747c",
+    "retry_tail_classification_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+    "candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+    "implementation": "Actual UI session retains direct Node-client refusal with unchanged PID/epoch and zero authority; an independent same-principal ui_bridge fixture must return exact ui_image_mismatch with exit 0. A complete token-attribute early-refusal proof permits only server_identity or connect as its terminal retry code; it never proves the separate parent-image predicate.",
+    "evidence_boundary": "Both final full local and remote archives, including their separate clean reproductions, were validated; no earlier diagnostic substitutes for these results.",
+    "boundary": "The two fixtures use different sessions and Core instances. Direct token-privilege-attribute refusal does not count as parent-predicate PASS. Product identity, parent-image, deadline and operation predicates were unchanged by the harness correction; final node/dimension adjudication remains root-owned."
+  },
+  "evidence_binding_receipt": {
+    "path": "D:\\AgentGuard-P1A\\.work\\completion\\final-doc-draft-8926e84\\EVIDENCE-BINDINGS.json",
+    "sha256": "42b2c6a3661e88f369ebe8dc9c22ba37be1d0cc0a79ca6984f87041effbdffd2"
+  },
+  "root_adjudication": {
+    "reviewed_at": "2026-12-04T21:39:29+08:00",
+    "reviewer": "root; participating engineering team cross-review, not external certification",
+    "scope_basis": "Frozen 14-P1-DEVELOPMENT-PLAN P1-A synthetic deliverables and 09 UI state-projection split; original clauses preserved.",
+    "new_nodes": [
+      "I06",
+      "I08",
+      "I09",
+      "I22"
+    ],
+    "p1a": {
+      "accepted": 11,
+      "total": 11
+    },
+    "overall": {
+      "accepted": 11,
+      "total": 27
+    },
+    "at_pass_subscope": [
+      "AT01",
+      "AT02",
+      "AT03",
+      "AT04",
+      "AT05",
+      "AT06",
+      "AT07",
+      "AT16",
+      "AT17",
+      "AT18",
+      "AT19",
+      "AT20",
+      "AT21",
+      "AT22",
+      "AT23",
+      "AT24",
+      "AT26",
+      "AT27",
+      "AT29",
+      "AT30",
+      "AT32",
+      "AT33",
+      "AT34",
+      "AT36",
+      "AT37",
+      "AT39",
+      "AT40",
+      "AT44",
+      "AT45",
+      "AT46"
+    ],
+    "formal_release": "NO-GO",
+    "source_review": {
+      "path": "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+      "sha256": "b43b476134312bfbaa4b70dd39bfa26af163ba619d3136b0f0f9a67e55868637"
+    },
+    "supply_review": {
+      "path": "D:\\AgentGuard-P1A\\.work\\completion\\final-supply-review-8926.json",
+      "sha256": "5651bd93f56acc660d6753c637b76d8f662d6dade2809df5335a2dc89a4d5ffb"
+    },
+    "privacy_review": {
+      "path": "D:\\AgentGuard-P1A\\.work\\completion\\8926-final-privacy-review\\privacy-review-receipt.json",
+      "sha256": "e88a38584831eddeb39da02fce62874cf375eca3e669c938eb95c8fb8e34d1b0"
+    },
+    "package_check": {
+      "path": "D:\\AgentGuard-P1A\\.work\\completion\\8926-local-package-check.json",
+      "sha256": "1726362130bbe5f43c4ae651b62b5e5f158f7d5c0fc2f1a96b62bb6813ebc18e"
+    }
+  }
+}

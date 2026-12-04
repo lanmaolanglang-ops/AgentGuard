@@ -1,0 +1,1 @@
+{"identifier":"desktop","description":"Local status and approval windows; only native event subscription","windows":["main","monitor","approval"],"permissions":["core:event:allow-listen","core:event:allow-unlisten"]}

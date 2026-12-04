@@ -1,0 +1,111 @@
+{
+  "audit_date": "2026-12-04",
+  "scope": "I04 policy and G0 ledger, inherited I05/C2",
+  "i04_head": "5f17822",
+  "g0_head": "8c2a026",
+  "i04_tests_passed": 10,
+  "i04_tests_failed": 0,
+  "g0_tests_passed": 27,
+  "g0_tests_failed": 0,
+  "g0_tests_ignored": 1,
+  "ignored_reason": "child_fixture is invoked by parent AT tests",
+  "g0_cases_observed": [
+    "G0a-01",
+    "G0a-02",
+    "G0a-03",
+    "G0a-04",
+    "G0a-05",
+    "G0a-06",
+    "G0a-07",
+    "G0a-08",
+    "G0a-09",
+    "G0a-10",
+    "G0b-01",
+    "G0b-02",
+    "G0b-03",
+    "G0b-04",
+    "G0b-05",
+    "G0b-06",
+    "G0b-07",
+    "G0b-08",
+    "G0b-09",
+    "G0b-10",
+    "G0b-11",
+    "G0b-12",
+    "G0c-01",
+    "G0c-02",
+    "G0c-03",
+    "G0c-04",
+    "G0c-05",
+    "G0c-06",
+    "G0c-07",
+    "G0c-08",
+    "G0c-09",
+    "G0c-10",
+    "G0c-11",
+    "G0c-12",
+    "G0c-13",
+    "G0c-14"
+  ],
+  "g0_cases_count": 36,
+  "crash_faults_observed": [
+    "consume-before-audit",
+    "consume-before-commit",
+    "launch-after-marker",
+    "launch-before-marker",
+    "reserve-before-audit",
+    "reserve-before-commit",
+    "response-before-send"
+  ],
+  "state_pairs": {
+    "rejected": 49,
+    "legal": 15,
+    "total": 64
+  },
+  "i04_fmt": "PASS",
+  "i04_clippy": "PASS",
+  "g0_fmt": "PASS",
+  "g0_clippy": "PASS",
+  "c2_result": "PASS",
+  "toolchain": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "verification_limit": "Full tools/verify_g0.py wrapper not rerun; first-batch checks assigned to parent. Historical remote CI not reverified.",
+  "toolchain_attempt": "Explicit cargo +1.97.1 triggered rustup synchronization and failed; stopped and reran with existing default stable 1.97.1 successfully.",
+  "logs": [
+    {
+      "sha256": "cf8271e50515d9da81e4277b056c67fdd024ea537949a139161f4e65d454975c",
+      "name": "c2-probe.log"
+    },
+    {
+      "sha256": "8dad88748515a1b8f11bc2b42bd3d8c6a43e161bb8b7bdbbd7250a2600484df1",
+      "name": "g0-clippy.log"
+    },
+    {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "g0-fmt.log"
+    },
+    {
+      "sha256": "c2073d538c817bbe354b715c465e7d092edfc6c53851b82e987886aeb8c765df",
+      "name": "g0-ledger-tests-default.log"
+    },
+    {
+      "sha256": "1a59995d8fb41f06cc05be94bcf26f83bf18c6f65a5abb87a106ad1b95780328",
+      "name": "g0-ledger-tests.log"
+    },
+    {
+      "sha256": "b83c4082950bebc68fda4357fe4ae72309d4b3b70c4e4a28d1966eeecaaa29a0",
+      "name": "i04-clippy.log"
+    },
+    {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "i04-fmt.log"
+    },
+    {
+      "sha256": "fbd01ce8104e514f7d8718b3dc173fd100ff6e61ef10593291a544d2342d7733",
+      "name": "i04-policy-tests-default.log"
+    },
+    {
+      "sha256": "4facb64f98641a89681237f20e6141601ab4f6d3fe4a9592ad0bfd0ea67a8446",
+      "name": "i04-policy-tests.log"
+    }
+  ]
+}

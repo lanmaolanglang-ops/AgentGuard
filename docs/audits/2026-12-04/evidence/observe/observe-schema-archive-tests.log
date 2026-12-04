@@ -1,0 +1,37 @@
+test_denials_do_not_infer_from_errors (test_claude_events.ClaudeObserveTests.test_denials_do_not_infer_from_errors) ... ok
+test_replay_and_reject_wrong_thread (test_claude_events.ClaudeObserveTests.test_replay_and_reject_wrong_thread) ... ok
+test_requests_results_and_namespaces (test_claude_events.ClaudeObserveTests.test_requests_results_and_namespaces) ... ok
+test_compaction_keeps_the_same_session_and_does_not_repeat_calls (test_reasonix_events.ReasonixObserveTests.test_compaction_keeps_the_same_session_and_does_not_repeat_calls) ... ok
+test_delete_summary_hides_credentials_and_skips_quoted_or_heredoc_text (test_reasonix_events.ReasonixObserveTests.test_delete_summary_hides_credentials_and_skips_quoted_or_heredoc_text) ... ok
+test_missing_revision_stops_at_prior_evidence (test_reasonix_events.ReasonixObserveTests.test_missing_revision_stops_at_prior_evidence) ... ok
+test_partial_record_snapshot_replay_and_unknown_outcome (test_reasonix_events.ReasonixObserveTests.test_partial_record_snapshot_replay_and_unknown_outcome) ... ok
+test_realistic_delete_chain_keeps_operation_and_outcome_separate (test_reasonix_events.ReasonixObserveTests.test_realistic_delete_chain_keeps_operation_and_outcome_separate) ... ok
+test_typed_outcomes_redaction_and_session_scope (test_reasonix_events.ReasonixObserveTests.test_typed_outcomes_redaction_and_session_scope) ... ok
+test_incremental_duplicate_restart_and_thread_boundary (test_session.ObserveSessionTests.test_incremental_duplicate_restart_and_thread_boundary) ... ok
+test_results_reports_and_diagnostic_are_distinct (test_session.ObserveSessionTests.test_results_reports_and_diagnostic_are_distinct) ... ok
+test_truncated_line_and_capture_interruption_remain_unknown (test_session.ObserveSessionTests.test_truncated_line_and_capture_interruption_remain_unknown) ... ok
+test_truncated_source_is_not_rebound (test_session.ObserveSessionTests.test_truncated_source_is_not_rebound) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.210s
+
+OK
+{
+  "schema": {
+    "tests_run": 13,
+    "test_failures": 0,
+    "test_errors": 0,
+    "validation_observations": 104,
+    "invalid_observations": 0,
+    "note": "Checks final feed and session outputs; repeated outputs are counted separately."
+  },
+  "archive": {
+    "inner_sha256": "bc69a85c0f931cfe1aeb2e2e8ef99b41ada5181dd9909b9e75fae18fc49110f2",
+    "inner_expected_sha256": "bc69a85c0f931cfe1aeb2e2e8ef99b41ada5181dd9909b9e75fae18fc49110f2",
+    "outer_sha256": "1dd9b327da1cb6f343d65e8c225f9f811deab120e57d6a523c53a9ccb51d5176",
+    "outer_expected_sha256": "1dd9b327da1cb6f343d65e8c225f9f811deab120e57d6a523c53a9ccb51d5176",
+    "files_checked": 248,
+    "file_mismatches": [],
+    "pass": true
+  }
+}

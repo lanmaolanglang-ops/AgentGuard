@@ -1,0 +1,162 @@
+{
+  "audit_date": "2026-12-04",
+  "timezone": "Asia/Shanghai",
+  "finalized_at": "2026-12-04T10:14:00.056780+08:00",
+  "conclusion": "P1-A synthetic engineering through I06-S S1; full protection product and release not complete; Observe V0.5 remains an untracked local prototype.",
+  "scope": {
+    "registered_worktrees": 7,
+    "source_file_copies_hashed": 1004,
+    "source_hash_mismatches_after_audit": [],
+    "remote_metadata_read_live": true
+  },
+  "progress_metric": {
+    "name": "equal_weight_planned_node_acceptance_coverage",
+    "not_product_or_effort_completion_percentage": true,
+    "accepted_nodes": [
+      "I01",
+      "I02-A",
+      "I03",
+      "I04",
+      "I05",
+      "I20-A",
+      "I23"
+    ],
+    "partial_nodes": [
+      "I06"
+    ],
+    "overall": {
+      "accepted": 7,
+      "total": 27,
+      "percent": 25.9
+    },
+    "p1_a": {
+      "accepted": 7,
+      "total": 11,
+      "percent": 63.6
+    },
+    "p1_b": {
+      "accepted": 0,
+      "total": 14
+    },
+    "p1_c": {
+      "accepted": 0,
+      "total": 2
+    },
+    "root_only": {
+      "accepted": 5,
+      "total": 27
+    }
+  },
+  "capability_certification": {
+    "agents_at_L0": 7,
+    "true_protection_flags": 0,
+    "total_flags": 35
+  },
+  "tests": {
+    "root_gates": {
+      "passed": 10,
+      "failed": 0
+    },
+    "root_test_functions": {
+      "python": 17,
+      "rust": 14,
+      "windows_ipc_cli": 13
+    },
+    "i04": {
+      "passed": 10,
+      "failed": 0
+    },
+    "g0": {
+      "passed": 27,
+      "failed": 0,
+      "ignored_helper": 1
+    },
+    "c2": "PASS",
+    "i06_s_typed": {
+      "failed": 0,
+      "passed": 24
+    },
+    "i06_s_ledger": {
+      "cwd": "D:\\AgentGuard-I06-S\\crates\\ledger",
+      "ignored": 1,
+      "failed": 0,
+      "s1_f00_to_f24": 25,
+      "command": "cargo test --locked --offline --target-dir ..\\..\\.work\\audit-s1-target -- --nocapture",
+      "independent_snapshots": 95,
+      "passed": 53,
+      "g0_tests": 27,
+      "helper_probe": 1
+    },
+    "observe": {
+      "ui_visual_checked": false,
+      "schema_invalid": 0,
+      "passed": 13,
+      "real_agent_invocation_checked": false,
+      "tests": 13,
+      "schema_output_checks": 104
+    },
+    "counts_overlap": "G0 tests repeat in S1; schema checks are output validations, not independent test cases.",
+    "noncanonical_attempts": [
+      "Explicit cargo +1.97.1 triggered rustup synchronization and failed; stopped and reran with existing default stable 1.97.1 successfully.",
+      {
+        "cause": "Invocation from repository root did not load crates/ledger/.cargo/config.toml; corrected cwd passed with no source change.",
+        "exit": 101,
+        "passed": 1,
+        "ignored": 1,
+        "failed": 52
+      }
+    ]
+  },
+  "historical_ci": {
+    "run_id": 42350924634,
+    "run_date": "2026-11-07",
+    "api_conclusion": "success",
+    "code_sha": "39f4da80aeb6dcd99df309855ab7a9ebd562f002",
+    "current_remote_artifact_count": 0,
+    "local_archive_verified": true,
+    "manifest_entries": 248
+  },
+  "findings": [
+    {
+      "id": "A01",
+      "priority": "P1",
+      "title": "No unified integrated delivery baseline"
+    },
+    {
+      "id": "A02",
+      "priority": "P1",
+      "title": "I06 process execution chain incomplete"
+    },
+    {
+      "id": "A03",
+      "priority": "P1_Observe_delivery",
+      "title": "Observe source and tests are untracked and outside CI"
+    },
+    {
+      "id": "A04",
+      "priority": "P1_regular_use_release",
+      "title": "Raw capture retention and privacy acceptance incomplete"
+    },
+    {
+      "id": "A05",
+      "priority": "P2",
+      "title": "Separate test entrypoints and cwd-dependent SQLite configuration"
+    },
+    {
+      "id": "A06",
+      "priority": "P2",
+      "title": "Historical evidence depends on local ignored archives"
+    },
+    {
+      "id": "A07",
+      "priority": "P2",
+      "title": "Project-wide current progress entrypoint outdated"
+    }
+  ],
+  "limitations": [
+    "No real Agent invocation or real user session data was audited.",
+    "No GUI interaction, OS isolation, production lifecycle, performance or current vulnerability database audit.",
+    "Full verify_g0.py and verify_i06_s.py wrappers were not rerun; actual module and fault tests are enumerated.",
+    "95 S1 observation JSON records are packaged; 95 synthetic SQLite snapshots remain under .work/audit-2026-12-04/observe/s1-observations and are not duplicated in this report directory."
+  ]
+}

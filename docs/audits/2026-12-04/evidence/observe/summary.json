@@ -1,0 +1,50 @@
+{
+  "audit_date": "2026-12-04",
+  "worktree": "D:\\AgentGuard-I06-S",
+  "head": "0e26efb",
+  "tracked_changes": [],
+  "untracked": [
+    "observe/"
+  ],
+  "observe": {
+    "ui_visual_checked": false,
+    "schema_invalid": 0,
+    "passed": 13,
+    "real_agent_invocation_checked": false,
+    "tests": 13,
+    "schema_output_checks": 104
+  },
+  "typed": {
+    "failed": 0,
+    "passed": 24
+  },
+  "ledger_s1": {
+    "cwd": "D:\\AgentGuard-I06-S\\crates\\ledger",
+    "ignored": 1,
+    "failed": 0,
+    "s1_f00_to_f24": 25,
+    "command": "cargo test --locked --offline --target-dir ..\\..\\.work\\audit-s1-target -- --nocapture",
+    "independent_snapshots": 95,
+    "passed": 53,
+    "g0_tests": 27,
+    "helper_probe": 1
+  },
+  "initial_noncanonical_attempt": {
+    "cause": "Invocation from repository root did not load crates/ledger/.cargo/config.toml; corrected cwd passed with no source change.",
+    "exit": 101,
+    "passed": 1,
+    "ignored": 1,
+    "failed": 52
+  },
+  "historical_archive": {
+    "all_match": true,
+    "inner_digest_match": true,
+    "outer_digest_match": true,
+    "manifest_files": 248
+  },
+  "limitations": [
+    "No complete verify_i06_s.py rerun because pre-existing untracked observe/ violates clean-tree gate; direct component and independent snapshot tests ran.",
+    "No real Broker/Worker process chain, production keys, OS isolation or side-effect exactly-once certification.",
+    "No UI visual/manual acceptance, CLI launcher E2E or log retention tests in existing Observe suite."
+  ]
+}

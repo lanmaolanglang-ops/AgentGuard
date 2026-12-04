@@ -1,0 +1,26 @@
+{
+  "database_source": "https://github.com/RustSec/advisory-db",
+  "npm_audit_command": "npm audit --json --registry=https://registry.npmjs.org",
+  "cargo_audit_version": "0.22.2",
+  "cargo_audit_command": "cargo audit --file ui/src-tauri/Cargo.lock --db .work/completion/ui-supply-chain/rustsec-db --no-fetch --json",
+  "database_commit": "7a3b44c6877a878e00632e8177af5636e07403ee",
+  "chrono_windows_active": false,
+  "npm_audit_exit_code": 0,
+  "locks": [
+    {
+      "Path": "D:\\AgentGuard-P1A\\ui\\package-lock.json",
+      "Hash": "D5E89B41FA3151D87D0831D87EAE191CE7077D6E87E13F678C7852F9FD6F9D40"
+    },
+    {
+      "Path": "D:\\AgentGuard-P1A\\ui\\src-tauri\\Cargo.lock",
+      "Hash": "8A2107A3E7E508B0646D9D95E8FE61CFF496856AF1AE8CE7F7A793F0003C020C"
+    }
+  ],
+  "chronology": "Full UI dependency review performed after initial install/build; not retroactive pre-execution approval",
+  "chrono_tree_all": "warning: nothing to print",
+  "database_commit_time": "2026-12-03T18:26:27+01:00",
+  "chrono_tree_windows": "warning: nothing to print",
+  "reviewed_utc": "2026-12-04T04:56:42.9333245Z",
+  "webview2_runtime_directory_version": "158.0.4370.45",
+  "cargo_audit_exit_code": 0
+}

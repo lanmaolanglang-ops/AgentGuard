@@ -1,0 +1,556 @@
+{
+  "candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+  "status": "EVIDENCE_VALIDATED_ACCEPTANCE_PENDING",
+  "inputs": {
+    "local_audit": {
+      "path": "D:\\AgentGuard-P1A\\.work\\completion\\8926-local-complete-audit.json",
+      "sha256": "0f5703a9db462024982d636c24b771e41e58012983039520f608c4f7e1500d5a"
+    },
+    "remote_audit": {
+      "path": "D:\\AgentGuard-P1A\\.work\\completion\\ci-47335954088\\analysis.json",
+      "sha256": "55f94831fd1561f8d2e0e4d1436f948471f6710802f50393f87d6ecd4ee310e6"
+    },
+    "relocation": {
+      "path": "D:\\AgentGuard-P1A\\.work\\completion\\8926-relocated-smoke\\summary.json",
+      "sha256": "42b31a729e0785492061a0160e933777e17dd0bbf82cfbce52ced63cb6007749"
+    },
+    "privacy": {
+      "path": "D:\\AgentGuard-P1A\\.work\\completion\\8926-final-privacy-review\\privacy-review-receipt.json",
+      "sha256": "e88a38584831eddeb39da02fce62874cf375eca3e669c938eb95c8fb8e34d1b0"
+    }
+  },
+  "local": {
+    "path": "D:\\AgentGuard-P1A\\.work\\completion\\8926e8423e44-0ac7bf5d.zip",
+    "sha256": "3112d3f5d48594252ee236096d1c93808d0383973e3180ae0cc44c9065c5b52f",
+    "member_count": 634,
+    "verified_member_hashes": 633,
+    "summary": {
+      "head": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "dirty": false,
+      "result": "PASS",
+      "historical_wrappers": {
+        "result": "PASS",
+        "sha256": "f86d5e929b403b589e055f3276db25c4f2a5d6c9aa938b7b60e89088b7dbb8ca"
+      },
+      "clean_room": {
+        "result": "PASS",
+        "head": "8926e8423e442dac41179f68c690cc10d48293c8",
+        "checkout": "D:\\AGC-8926e842-189a78"
+      },
+      "observe": {
+        "result": "PASS",
+        "tests": 27,
+        "schema_checks": 1248,
+        "invalid_schema_outputs": 0,
+        "scope": "Synthetic local child processes and fixtures; no account CLI invocation or real user logs."
+      },
+      "gates": {
+        "ancestry-s1": "PASS",
+        "ancestry-i04": "PASS",
+        "workspace-metadata": "PASS",
+        "workspace-and-first-batch": "PASS",
+        "workspace-evidence": "PASS",
+        "sqlite-crate-directory-entry": "PASS",
+        "six-domains": "PASS",
+        "frozen-vectors": "PASS",
+        "baseline-checkout": "PASS",
+        "old-writer-lock": "PASS",
+        "old-writer-v3-v4": "PASS",
+        "c2-adapter-tests": "PASS",
+        "c2-probe": "PASS",
+        "c2-format": "PASS",
+        "c2-clippy": "PASS",
+        "observe-tests": "PASS",
+        "packaging-tests": "PASS",
+        "core-processes": "PASS",
+        "observe-gui": "PASS",
+        "ui-install": "PASS",
+        "ui-metadata": "PASS",
+        "ui-test": "PASS",
+        "ui-build": "PASS",
+        "tauri-fmt": "PASS",
+        "tauri-clippy": "PASS",
+        "tauri-build": "PASS",
+        "tauri-test": "PASS",
+        "product-gui": "PASS",
+        "historical-checkout": "PASS",
+        "original-s1-d-g0-wrappers": "PASS",
+        "clean-checkout": "PASS",
+        "clean-reproduction": "PASS"
+      }
+    },
+    "complete_validation": {
+      "result": "PASS",
+      "head": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "candidate_dirty": false,
+      "historical_head": "39f4da80aeb6dcd99df309855ab7a9ebd562f002",
+      "historical_i06_d_head": "4a1e900d71b3f197f2f2763816fa98800ce93feb",
+      "historical_cases": 24,
+      "historical_typed_tests": 24,
+      "historical_g0_tests": 27,
+      "historical_first_batch_tests": 44,
+      "binary_identities": {
+        "candidate": {
+          "agentguard-core.exe": "f358021c1c1c4d2b00b0a6fcc3c1ee2f452953be76137924650f59c12273fea3",
+          "agentguard-desktop.exe": "f6f7bc12b5d8656f457404e429efa8a637736704f326297661f64666841d01fa"
+        },
+        "clean_room": {
+          "agentguard-core.exe": "bf2868cff4a738e47a60ea938b51c456e7c45c159f0529eeee197c740bffb145",
+          "agentguard-desktop.exe": "321828e14c3c4682332c6ed6e8e3a2a1fe8b38dc8ceeba5c0a5c163a125aba4c"
+        }
+      },
+      "note": "Synthetic integrated engineering evidence; no real-agent or OS-isolation certification."
+    },
+    "native": {
+      "result": "PASS",
+      "checks": [
+        "native_windows_uia_identity",
+        "native_least_privilege_capabilities",
+        "actual_core_start_via_uia",
+        "untrusted_cli_parent_rejected",
+        "seven_real_agents_l0",
+        "native_approval_default_reject_focus",
+        "actual_core_deny_before_launch",
+        "actual_single_use_approval_and_observed_execution",
+        "native_floating_window",
+        "approval_window_reopens_after_close",
+        "actual_i08_readonly_replay",
+        "actual_redacted_page_export",
+        "actual_core_audit_canary_redacted_end_to_end",
+        "actual_core_retention_settings",
+        "actual_disconnect_disables_permission",
+        "actual_restart_no_authorization_restoration",
+        "historical_replay_explicit_mac_boundary",
+        "ui_close_preserves_core_and_reopen_reconnects"
+      ],
+      "errors": []
+    },
+    "canary": {
+      "result": "PASS",
+      "same_session": true,
+      "coverage": [
+        "command",
+        "arguments",
+        "url",
+        "diagnostic",
+        "tool_result"
+      ],
+      "canary_count": 5,
+      "canary_hits": 0,
+      "scope": "Fixed in-memory Core audit event input through actual audit DB, reopened UI history and UI export. WAL scanned after the ordinary append checkpoint; byte counts are retained."
+    },
+    "processes": {
+      "status": "PASS",
+      "checks": [
+        {
+          "id": "normal",
+          "status": "PASS"
+        },
+        {
+          "id": "control-connection-contention",
+          "status": "PASS"
+        },
+        {
+          "id": "denied-and-stale",
+          "status": "PASS"
+        },
+        {
+          "id": "protocol",
+          "status": "PASS"
+        },
+        {
+          "id": "forged-preparation",
+          "status": "PASS"
+        },
+        {
+          "id": "prepare-before-spawn",
+          "status": "PASS"
+        },
+        {
+          "id": "heartbeat-timeout",
+          "status": "PASS"
+        },
+        {
+          "id": "preparation-closure-failure",
+          "status": "PASS"
+        },
+        {
+          "id": "approval-ledger-failure",
+          "status": "PASS"
+        },
+        {
+          "id": "broker-after-reserve",
+          "status": "PASS"
+        },
+        {
+          "id": "broker-before-launch",
+          "status": "PASS"
+        },
+        {
+          "id": "consume-response-lost",
+          "status": "PASS"
+        },
+        {
+          "id": "consume-take-lost",
+          "status": "PASS"
+        },
+        {
+          "id": "observer-missing",
+          "status": "PASS"
+        },
+        {
+          "id": "forged-worker-success",
+          "status": "PASS"
+        },
+        {
+          "id": "worker-failure",
+          "status": "PASS"
+        },
+        {
+          "id": "duplicate-launch",
+          "status": "PASS"
+        },
+        {
+          "id": "expired-before-launch",
+          "status": "PASS"
+        },
+        {
+          "id": "cancel",
+          "status": "PASS"
+        },
+        {
+          "id": "cancel-ack-only",
+          "status": "PASS"
+        },
+        {
+          "id": "crash-pending",
+          "status": "PASS"
+        },
+        {
+          "id": "crash-running",
+          "status": "PASS"
+        },
+        {
+          "id": "restart-broker",
+          "status": "PASS"
+        },
+        {
+          "id": "restart-worker",
+          "status": "PASS"
+        },
+        {
+          "id": "audit-before-approve",
+          "status": "PASS"
+        },
+        {
+          "id": "audit-after-reserve",
+          "status": "PASS"
+        },
+        {
+          "id": "pending-expiry",
+          "status": "PASS"
+        }
+      ],
+      "heartbeat": {
+        "core_still_alive": true,
+        "broker_and_worker_self_terminated": true,
+        "independent_process_handles": true,
+        "automatic_relaunch": false,
+        "elapsed_stop_ms_including_control_ipc": 2165,
+        "business_thread_hang_detection_proven": false
+      }
+    }
+  },
+  "remote": {
+    "path": "D:\\AgentGuard-P1A\\.work\\completion\\ci-47335954088\\p1-a-integrated-windows-evidence\\8926e8423e44-6780e64b.zip",
+    "sha256": "96565e4a2658f455734e0dbadb9cb0cd20ffe65503b1c025b0a4b4db271cfb75",
+    "member_count": 634,
+    "verified_member_hashes": 633,
+    "summary": {
+      "head": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "dirty": false,
+      "result": "PASS",
+      "historical_wrappers": {
+        "result": "PASS",
+        "sha256": "784466bc9b3310a8e54e4b88254b39a3141d4cf163139a79367f9e2d1acffb97"
+      },
+      "clean_room": {
+        "result": "PASS",
+        "head": "8926e8423e442dac41179f68c690cc10d48293c8",
+        "checkout": "D:\\a\\AgentGuard\\AGC-8926e842-f0914e"
+      },
+      "observe": {
+        "result": "PASS",
+        "tests": 27,
+        "schema_checks": 1248,
+        "invalid_schema_outputs": 0,
+        "scope": "Synthetic local child processes and fixtures; no account CLI invocation or real user logs."
+      },
+      "gates": {
+        "ancestry-s1": "PASS",
+        "ancestry-i04": "PASS",
+        "workspace-metadata": "PASS",
+        "workspace-and-first-batch": "PASS",
+        "workspace-evidence": "PASS",
+        "sqlite-crate-directory-entry": "PASS",
+        "six-domains": "PASS",
+        "frozen-vectors": "PASS",
+        "baseline-checkout": "PASS",
+        "old-writer-lock": "PASS",
+        "old-writer-v3-v4": "PASS",
+        "c2-adapter-tests": "PASS",
+        "c2-probe": "PASS",
+        "c2-format": "PASS",
+        "c2-clippy": "PASS",
+        "observe-tests": "PASS",
+        "packaging-tests": "PASS",
+        "core-processes": "PASS",
+        "observe-gui": "PASS",
+        "ui-install": "PASS",
+        "ui-metadata": "PASS",
+        "ui-test": "PASS",
+        "ui-build": "PASS",
+        "tauri-fmt": "PASS",
+        "tauri-clippy": "PASS",
+        "tauri-build": "PASS",
+        "tauri-test": "PASS",
+        "product-gui": "PASS",
+        "historical-checkout": "PASS",
+        "original-s1-d-g0-wrappers": "PASS",
+        "clean-checkout": "PASS",
+        "clean-reproduction": "PASS"
+      }
+    },
+    "complete_validation": {
+      "result": "PASS",
+      "head": "8926e8423e442dac41179f68c690cc10d48293c8",
+      "candidate_dirty": false,
+      "historical_head": "39f4da80aeb6dcd99df309855ab7a9ebd562f002",
+      "historical_i06_d_head": "4a1e900d71b3f197f2f2763816fa98800ce93feb",
+      "historical_cases": 24,
+      "historical_typed_tests": 24,
+      "historical_g0_tests": 27,
+      "historical_first_batch_tests": 44,
+      "binary_identities": {
+        "candidate": {
+          "agentguard-core.exe": "da0fa93a71c35b4ac8df6e4661d0413783d32ec8717efcb664255eb6e382fa90",
+          "agentguard-desktop.exe": "2fd895ff01dbb66635aaf6536f22d4fdab34a28cea26cde5de70819560c53a67"
+        },
+        "clean_room": {
+          "agentguard-core.exe": "175d7b6306c059c0f4077983da965db69e80c8e1a72eee1e74ee924538319416",
+          "agentguard-desktop.exe": "58d32009dd80db47ed3478b6094ad4a40a32d93517e526ab57157649829730be"
+        }
+      },
+      "note": "Synthetic integrated engineering evidence; no real-agent or OS-isolation certification."
+    },
+    "native": {
+      "result": "PASS",
+      "checks": [
+        "native_windows_uia_identity",
+        "native_least_privilege_capabilities",
+        "actual_core_start_via_uia",
+        "untrusted_cli_parent_rejected",
+        "seven_real_agents_l0",
+        "native_approval_default_reject_focus",
+        "actual_core_deny_before_launch",
+        "actual_single_use_approval_and_observed_execution",
+        "native_floating_window",
+        "approval_window_reopens_after_close",
+        "actual_i08_readonly_replay",
+        "actual_redacted_page_export",
+        "actual_core_audit_canary_redacted_end_to_end",
+        "actual_core_retention_settings",
+        "actual_disconnect_disables_permission",
+        "actual_restart_no_authorization_restoration",
+        "historical_replay_explicit_mac_boundary",
+        "ui_close_preserves_core_and_reopen_reconnects"
+      ],
+      "errors": []
+    },
+    "canary": {
+      "result": "PASS",
+      "same_session": true,
+      "coverage": [
+        "command",
+        "arguments",
+        "url",
+        "diagnostic",
+        "tool_result"
+      ],
+      "canary_count": 5,
+      "canary_hits": 0,
+      "scope": "Fixed in-memory Core audit event input through actual audit DB, reopened UI history and UI export. WAL scanned after the ordinary append checkpoint; byte counts are retained."
+    },
+    "processes": {
+      "status": "PASS",
+      "checks": [
+        {
+          "id": "normal",
+          "status": "PASS"
+        },
+        {
+          "id": "control-connection-contention",
+          "status": "PASS"
+        },
+        {
+          "id": "denied-and-stale",
+          "status": "PASS"
+        },
+        {
+          "id": "protocol",
+          "status": "PASS"
+        },
+        {
+          "id": "forged-preparation",
+          "status": "PASS"
+        },
+        {
+          "id": "prepare-before-spawn",
+          "status": "PASS"
+        },
+        {
+          "id": "heartbeat-timeout",
+          "status": "PASS"
+        },
+        {
+          "id": "preparation-closure-failure",
+          "status": "PASS"
+        },
+        {
+          "id": "approval-ledger-failure",
+          "status": "PASS"
+        },
+        {
+          "id": "broker-after-reserve",
+          "status": "PASS"
+        },
+        {
+          "id": "broker-before-launch",
+          "status": "PASS"
+        },
+        {
+          "id": "consume-response-lost",
+          "status": "PASS"
+        },
+        {
+          "id": "consume-take-lost",
+          "status": "PASS"
+        },
+        {
+          "id": "observer-missing",
+          "status": "PASS"
+        },
+        {
+          "id": "forged-worker-success",
+          "status": "PASS"
+        },
+        {
+          "id": "worker-failure",
+          "status": "PASS"
+        },
+        {
+          "id": "duplicate-launch",
+          "status": "PASS"
+        },
+        {
+          "id": "expired-before-launch",
+          "status": "PASS"
+        },
+        {
+          "id": "cancel",
+          "status": "PASS"
+        },
+        {
+          "id": "cancel-ack-only",
+          "status": "PASS"
+        },
+        {
+          "id": "crash-pending",
+          "status": "PASS"
+        },
+        {
+          "id": "crash-running",
+          "status": "PASS"
+        },
+        {
+          "id": "restart-broker",
+          "status": "PASS"
+        },
+        {
+          "id": "restart-worker",
+          "status": "PASS"
+        },
+        {
+          "id": "audit-before-approve",
+          "status": "PASS"
+        },
+        {
+          "id": "audit-after-reserve",
+          "status": "PASS"
+        },
+        {
+          "id": "pending-expiry",
+          "status": "PASS"
+        }
+      ],
+      "heartbeat": {
+        "core_still_alive": true,
+        "broker_and_worker_self_terminated": true,
+        "independent_process_handles": true,
+        "automatic_relaunch": false,
+        "elapsed_stop_ms_including_control_ipc": 3081,
+        "business_thread_hang_detection_proven": false
+      }
+    },
+    "run_id": 47335954088,
+    "run_url": "https://github.com/lanmaolanglang-ops/AgentGuard/actions/runs/47335954088",
+    "jobs": {
+      "path": "D:\\AgentGuard-P1A\\.work\\completion\\ci-47335954088\\jobs.json",
+      "sha256": "421218e0a5816b3f0a07e6e65b3b6e753cc0ebb714b8f9bc08e02fd51d2453e2"
+    },
+    "platform_digest": "sha256:1772790fdec416a744441cd974e5cdc7bd2533d6617f8e9209c23e5a1a9b3048",
+    "platform_archive": {
+      "path": "D:\\AgentGuard-P1A\\.work\\completion\\ci-47335954088\\artifact-15847085526.zip",
+      "sha256": "1772790fdec416a744441cd974e5cdc7bd2533d6617f8e9209c23e5a1a9b3048"
+    }
+  },
+  "delivery": {
+    "manifest": {
+      "path": "D:\\AgentGuard-Deliveries\\2026-12-04\\AgentGuard-P1A-8926e84\\MANIFEST.json",
+      "sha256": "75e603042d12468e83fac103978afddb788349829df021bb48ba8bf8e68903b5"
+    },
+    "version": {
+      "path": "D:\\AgentGuard-Deliveries\\2026-12-04\\AgentGuard-P1A-8926e84\\VERSION.json",
+      "sha256": "4f10f7886da4762e34c66652afeac032a150a51660fa7ba346282090f8f03f37"
+    },
+    "source": {
+      "path": "D:\\AgentGuard-Deliveries\\2026-12-04\\AgentGuard-P1A-8926e84\\source.zip",
+      "sha256": "e0a86a9f7815834abe019b94fb107ce6afae50b4d332e3539b04ad80b56b9f8d"
+    },
+    "relocation": {
+      "path": "D:\\AgentGuard-P1A\\.work\\completion\\8926-relocated-smoke\\summary.json",
+      "sha256": "42b31a729e0785492061a0160e933777e17dd0bbf82cfbce52ced63cb6007749"
+    },
+    "privacy": {
+      "path": "D:\\AgentGuard-P1A\\.work\\completion\\8926-final-privacy-review\\privacy-review-receipt.json",
+      "sha256": "e88a38584831eddeb39da02fce62874cf375eca3e669c938eb95c8fb8e34d1b0"
+    },
+    "binaries": {
+      "agentguard-core.exe": "f358021c1c1c4d2b00b0a6fcc3c1ee2f452953be76137924650f59c12273fea3",
+      "agentguard-desktop.exe": "f6f7bc12b5d8656f457404e429efa8a637736704f326297661f64666841d01fa"
+    },
+    "relocation_reported_result": "PASS",
+    "privacy_reported_result": "SCOPED_REVIEW_COMPLETE_WITH_METADATA_DISCLOSURE",
+    "review_status": "ROOT_REVIEW_PENDING",
+    "boundary": "Identity binding only; no package/privacy/relocation acceptance inferred or visual review rerun."
+  },
+  "root_adjudication_required": [
+    "seven historical nodes remain valid",
+    "I06/I08/I09/I22 clauses and all closure findings",
+    "27-node/46-AT scoped outcomes",
+    "eight dimension ratings",
+    "supply chain and final source/security review",
+    "privacy metadata disclosures and release scope",
+    "final package check receipt and no applicable blocker"
+  ]
+}

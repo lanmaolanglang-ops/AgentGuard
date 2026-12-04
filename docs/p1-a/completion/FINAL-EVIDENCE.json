@@ -1,0 +1,108 @@
+{
+  "candidate_commit": "8926e8423e442dac41179f68c690cc10d48293c8",
+  "adjudication": "P1A_SCOPED_ACCEPTED",
+  "date": "2026-12-04",
+  "progress": {
+    "p1a": [
+      11,
+      11
+    ],
+    "p1b": [
+      0,
+      14
+    ],
+    "p1c": [
+      0,
+      2
+    ],
+    "overall": [
+      11,
+      27
+    ]
+  },
+  "accepted_new_nodes": [
+    "I06",
+    "I08",
+    "I09",
+    "I22"
+  ],
+  "AT": {
+    "subscope_pass": 30,
+    "not_tested": 16,
+    "global_full_pass": 0
+  },
+  "local": {
+    "gates": 32,
+    "archive_sha256": "3112d3f5d48594252ee236096d1c93808d0383973e3180ae0cc44c9065c5b52f",
+    "manifest_members_verified": 633,
+    "historical": "PASS",
+    "clean_room": "PASS",
+    "elapsed_seconds": 1423.605
+  },
+  "remote": {
+    "run_id": 47335954088,
+    "run_url": "https://github.com/lanmaolanglang-ops/AgentGuard/actions/runs/47335954088",
+    "result": "SUCCESS",
+    "gates": 32,
+    "platform_digest": "sha256:1772790fdec416a744441cd974e5cdc7bd2533d6617f8e9209c23e5a1a9b3048",
+    "archive_sha256": "96565e4a2658f455734e0dbadb9cb0cd20ffe65503b1c025b0a4b4db271cfb75",
+    "historical": "PASS",
+    "clean_room": "PASS"
+  },
+  "coverage": {
+    "processes": 27,
+    "browser_contracts": 20,
+    "tauri_boundary": 4,
+    "native_gui": 18,
+    "observe_tests": 27,
+    "observe_schema": 1248,
+    "observe_invalid": 0,
+    "observe_gui": 6,
+    "relocation": 9
+  },
+  "delivery": {
+    "package_path": "D:\\AgentGuard-Deliveries\\2026-12-04\\AgentGuard-P1A-8926e84",
+    "manifest_sha256": "75e603042d12468e83fac103978afddb788349829df021bb48ba8bf8e68903b5",
+    "source_sha256": "e0a86a9f7815834abe019b94fb107ce6afae50b4d332e3539b04ad80b56b9f8d",
+    "derived_evidence_sha256": "7434adb97eabdf6714a4778ee18d10acc993e7aceb53387bdc3d6777bc651bfd",
+    "binaries": {
+      "agentguard-core.exe": "f358021c1c1c4d2b00b0a6fcc3c1ee2f452953be76137924650f59c12273fea3",
+      "agentguard-desktop.exe": "f6f7bc12b5d8656f457404e429efa8a637736704f326297661f64666841d01fa"
+    },
+    "VERSION_remote_ci": "NOT VERIFIED; actual remote receipt above is authoritative"
+  },
+  "privacy": {
+    "result": "SCOPED_REVIEW_COMPLETE_WITH_METADATA_DISCLOSURE",
+    "receipt_sha256": "e88a38584831eddeb39da02fce62874cf375eca3e669c938eb95c8fb8e34d1b0",
+    "screenshots": 16,
+    "unique_images": 12,
+    "historical_db_occurrences": 190,
+    "historical_db_unique": 154,
+    "metadata_retained": true
+  },
+  "ratings": {
+    "工程集成": "PASS",
+    "功能实现": "LIMITED-GO",
+    "安全边界": "LIMITED-GO",
+    "系统级验证": "PASS",
+    "Observe 产品可用性": "LIMITED-GO",
+    "P1-A 完成情况": "PASS",
+    "P1-B 前置环境准备情况": "NOT-TESTED",
+    "正式发布资格": "NO-GO"
+  },
+  "heartbeat_stop_ms_including_control_ipc": {
+    "final_elapsed_stop_ms_including_control_ipc": 2165,
+    "local_stop_ms_including_control_ipc": 2165,
+    "remote_stop_ms_including_control_ipc": 3081,
+    "scope": "Withheld authenticated pipe replies only; connection health, not business-thread progress; no universal 2-second termination claim."
+  },
+  "source_review": {
+    "path": "D:\\AgentGuard-P1A\\.work\\completion\\final-source-review-8926.json",
+    "sha256": "b43b476134312bfbaa4b70dd39bfa26af163ba619d3136b0f0f9a67e55868637"
+  },
+  "supply_chain_review": {
+    "path": "D:\\AgentGuard-P1A\\.work\\completion\\final-supply-review-8926.json",
+    "sha256": "5651bd93f56acc660d6753c637b76d8f662d6dade2809df5335a2dc89a4d5ffb"
+  },
+  "tested_code_vs_report": "Runtime/source/evidence bind tested code commit; a later docs-only report commit is separately recorded after it exists."
+}

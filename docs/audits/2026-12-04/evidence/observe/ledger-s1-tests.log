@@ -1,0 +1,392 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling version_check v0.9.5
+   Compiling autocfg v1.5.1
+   Compiling serde_core v1.0.229
+   Compiling cfg-if v1.0.5
+   Compiling serde v1.0.229
+   Compiling memchr v2.8.3
+   Compiling getrandom v0.3.4
+   Compiling zmij v1.0.23
+   Compiling zerocopy v0.8.63
+   Compiling typenum v1.20.1
+   Compiling smallvec v1.16.4
+   Compiling serde_json v1.0.151
+   Compiling regex-syntax v0.8.11
+   Compiling ref-cast v1.0.27
+   Compiling parking_lot_core v0.9.12
+   Compiling itoa v1.0.18
+   Compiling scopeguard v1.2.0
+   Compiling once_cell v1.21.4
+   Compiling windows-link v0.2.1
+   Compiling unicode-general-category v1.1.0
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling equivalent v1.0.3
+   Compiling subtle v2.6.1
+   Compiling borrow-or-share v0.2.4
+   Compiling heck v0.5.0
+   Compiling allocator-api2 v0.2.21
+   Compiling foldhash v0.2.0
+   Compiling getrandom v0.4.3
+   Compiling jsonschema-value v0.60.2
+   Compiling bit-vec v0.8.0
+   Compiling lock_api v0.4.14
+   Compiling num-cmp v0.1.0
+   Compiling micromap v0.3.0
+   Compiling pkg-config v0.3.34
+   Compiling generic-array v0.14.7
+   Compiling ahash v0.8.12
+   Compiling outref v0.5.2
+   Compiling vcpkg v0.2.15
+   Compiling bytecount v0.6.9
+   Compiling percent-encoding v2.3.2
+   Compiling vsimd v0.8.0
+   Compiling data-encoding v2.11.1
+   Compiling num-traits v0.2.19
+   Compiling bit-set v0.8.0
+   Compiling cpufeatures v0.2.17
+   Compiling sha1_smol v1.0.1
+   Compiling aho-corasick v1.1.5
+   Compiling cc v1.11.1
+   Compiling hashbrown v0.17.1
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling fallible-iterator v0.3.0
+   Compiling bitflags v2.13.2
+   Compiling uuid-simd v0.8.0
+   Compiling regex-automata v0.4.18
+   Compiling jsonschema-regex v0.60.2
+   Compiling libsqlite3-sys v0.39.1
+   Compiling uuid v1.26.0
+   Compiling parking_lot v0.12.5
+   Compiling regex v1.13.1
+   Compiling fancy-regex v0.19.2
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling num-integer v0.1.47
+   Compiling num-complex v0.4.6
+   Compiling digest v0.10.7
+   Compiling syn v3.0.9
+   Compiling syn v2.0.119
+   Compiling num-bigint v0.4.8
+   Compiling num-iter v0.1.46
+   Compiling sha2 v0.10.9
+   Compiling hmac v0.12.1
+   Compiling num-rational v0.4.2
+   Compiling num v0.4.3
+   Compiling fraction v0.17.0
+   Compiling serde_derive v1.0.229
+   Compiling ref-cast-impl v1.0.27
+   Compiling strum_macros v0.28.0
+   Compiling strum v0.28.0
+   Compiling rusqlite v0.41.1
+   Compiling fluent-uri v0.4.1
+   Compiling email_address v0.2.9
+   Compiling referencing v0.60.2
+   Compiling jsonschema v0.60.2
+   Compiling agentguard-protocol v0.1.0 (D:\AgentGuard-I06-S\crates\protocol)
+   Compiling agentguard-typed-authorization v0.1.0 (D:\AgentGuard-I06-S\crates\typed-authorization)
+   Compiling agentguard-synthetic-ledger v0.1.0 (D:\AgentGuard-I06-S\crates\ledger)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 26.93s
+     Running unittests src\lib.rs (.work/audit-s1-target\debug\deps\agentguard_synthetic_ledger-49e5edd8ffbb3c64.exe)
+
+running 54 tests
+test store::s::tests::process_probe ... ok
+
+thread 'tests::at29_observation_flood_cannot_occupy_control_queue' (22044) panicked at src\tests.rs:40:58:
+called `Result::unwrap()` on an `Err` value: Build
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'tests::at21_reconnect_restart_duplicates_late_events_and_gaps' (40624) panicked at src\tests.rs:40:58:
+called `Result::unwrap()` on an `Err` value: Build
+
+thread 'tests::at29_full_and_audit_write_failure_roll_back_and_fence' (14644) panicked at src\tests.rs:40:58:
+called `Result::unwrap()` on an `Err` value: Build
+
+thread 'tests::at22_at45_100_competing_reservations_and_consumptions' (14156) panicked at src\tests.rs:40:58:
+called `Result::unwrap()` on an `Err` value: Build
+
+thread 'store::s::tests::f02_rule_version_revocation_expiry_no_downgrade' (21716) panicked at src\store\s_tests.rs:75:79:
+called `Result::unwrap()` on an `Err` value: Build
+retained failing synthetic DB fixture: C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-2bfb76c7-9496-4ddb-b0fd-e407e9314883
+retained failing synthetic DB fixture: C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-992e3066-3c27-4051-a836-7bf97ef950f4
+retained failing synthetic DB fixture: C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-fe177c79-ad1d-4d86-934c-d1da70d9fe8d
+
+thread 'tests::at29_at45_independent_sqlite_busy_and_writer_lock_are_distinct' (27736) panicked at src\tests.rs:40:58:
+called `Result::unwrap()` on an `Err` value: Build
+test store::s::tests::f02_rule_version_revocation_expiry_no_downgrade ... FAILED
+retained failing synthetic DB fixture: 
+thread 'store::s::tests::f01_approval_missing_version_source_cross_grant' (23308) panicked at src\store\s_tests.rs:75:79:
+called `Result::unwrap()` on an `Err` value: Build
+C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-08e0944b-bd76-4e28-b0e9-d212c34eb18c
+test tests::at29_observation_flood_cannot_occupy_control_queue ... FAILED
+retained failing synthetic DB fixture: C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-7ac743e0-e1a1-4e3c-b837-a6ab40cb7b0b
+test tests::at29_full_and_audit_write_failure_roll_back_and_fence ... FAILED
+test tests::at22_at45_100_competing_reservations_and_consumptions ... FAILED
+test store::s::tests::f01_approval_missing_version_source_cross_grant ... FAILED
+test tests::at21_reconnect_restart_duplicates_late_events_and_gaps ... FAILED
+test tests::at29_at45_independent_sqlite_busy_and_writer_lock_are_distinct ... FAILED
+
+thread 'store::s::tests::f00_control_reserve_consume_reconcile' (13492) panicked at src\store\s_tests.rs:75:79:
+called `Result::unwrap()` on an `Err` value: Build
+
+thread 'store::s::tests::f22_old_backup_and_lineage_lock' (14192) panicked at src\store\s_tests.rs:75:79:
+called `Result::unwrap()` on an `Err` value: Build
+test store::s::tests::f22_old_backup_and_lineage_lock ... FAILED
+test store::s::tests::f00_control_reserve_consume_reconcile ... FAILED
+
+thread 'store::s::tests::f23_v3_v4_schema_and_independent_rollback' (31924) panicked at src\store\s_tests.rs:1299:46:
+called `Result::unwrap()` on an `Err` value: Build
+
+thread 'store::s::tests::f11_final_macs_peer_and_snapshot' (34068) panicked at src\store\s_tests.rs:75:79:
+called `Result::unwrap()` on an `Err` value: Build
+
+thread 'store::s::tests::f15_consume_precommit_process_kill' (20976) panicked at src\store\s_tests.rs:75:79:
+called `Result::unwrap()` on an `Err` value: Build
+test store::s::tests::f23_v3_v4_schema_and_independent_rollback ... FAILED
+
+thread 'store::s::tests::f24_reconcile_scope_unknown_unavailable_and_redaction' (29680) panicked at src\store\s_tests.rs:75:79:
+called `Result::unwrap()` on an `Err` value: Build
+test store::s::tests::f11_final_macs_peer_and_snapshot ... FAILED
+test tests::child_fixture ... ignored, child-process driver; invoked by the AT suite
+
+thread 'tests::at22_rejected_request_cannot_mutate_after_conditions_change' (31556) panicked at src\tests.rs:40:58:
+called `Result::unwrap()` on an `Err` value: Build
+retained failing synthetic DB fixture: C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-4cd1a9c1-29d4-4996-b12d-6aaa06e44fc2
+test store::s::tests::f15_consume_precommit_process_kill ... FAILED
+test store::s::tests::f24_reconcile_scope_unknown_unavailable_and_redaction ... FAILED
+
+thread 'store::s::tests::f14_consume_every_write_rolls_back' (6480) panicked at src\store\s_tests.rs:75:79:
+called `Result::unwrap()` on an `Err` value: Build
+test tests::at22_rejected_request_cannot_mutate_after_conditions_change ... FAILED
+test store::s::tests::f14_consume_every_write_rolls_back ... FAILED
+
+thread 'store::s::tests::f16_consume_postcommit_process_kill' (29864) panicked at src\store\s_tests.rs:75:79:
+called `Result::unwrap()` on an `Err` value: Build
+test store::s::tests::f16_consume_postcommit_process_kill ... FAILED
+
+thread 'store::s::tests::f17_revoke_and_response_take_order' (28144) panicked at src\store\s_tests.rs:75:79:
+called `Result::unwrap()` on an `Err` value: Build
+test store::s::tests::f17_revoke_and_response_take_order ... FAILED
+
+thread 'store::s::tests::f19_restart_rotation_history_and_quota' (35640) panicked at src\store\s_tests.rs:75:79:
+called `Result::unwrap()` on an `Err` value: Build
+test store::s::tests::f19_restart_rotation_history_and_quota ... FAILED
+
+thread 'store::s::tests::f07_reserve_precommit_process_kill' (18540) panicked at src\store\s_tests.rs:75:79:
+called `Result::unwrap()` on an `Err` value: Build
+
+thread 'store::s::tests::f04_nonce_collision_bound_and_request_conflicts' (29328) panicked at src\store\s_tests.rs:75:79:
+called `Result::unwrap()` on an `Err` value: Build
+
+thread 'store::s::tests::f13_hundred_same_nonce_consumers' (34044) panicked at src\store\s_tests.rs:75:79:
+called `Result::unwrap()` on an `Err` value: Build
+
+thread 'tests::at22_nonce_is_globally_unique_and_input_retries_only_reconcile' (34632) panicked at src\tests.rs:40:58:
+called `Result::unwrap()` on an `Err` value: Build
+retained failing synthetic DB fixture: C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-8efcddf7-cbab-4380-a85a-c181ca20232c
+test store::s::tests::f04_nonce_collision_bound_and_request_conflicts ... FAILED
+test store::s::tests::f13_hundred_same_nonce_consumers ... FAILED
+test store::s::tests::f07_reserve_precommit_process_kill ... FAILED
+test tests::at22_nonce_is_globally_unique_and_input_retries_only_reconcile ... FAILED
+
+thread 'store::s::tests::f08_reserve_postcommit_process_kill' (2128) panicked at src\store\s_tests.rs:75:79:
+called `Result::unwrap()` on an `Err` value: Build
+test store::s::tests::f08_reserve_postcommit_process_kill ... FAILED
+
+thread 'store::s::tests::f12_dual_deadlines_clock_errors_and_late_response' (34048) panicked at src\store\s_tests.rs:75:79:
+called `Result::unwrap()` on an `Err` value: Build
+test store::s::tests::f12_dual_deadlines_clock_errors_and_late_response ... FAILED
+
+thread 'store::s::tests::f21_fence_missing_replaced_and_ahead' (8000) panicked at src\store\s_tests.rs:75:79:
+called `Result::unwrap()` on an `Err` value: Build
+test store::s::tests::f21_fence_missing_replaced_and_ahead ... FAILED
+
+thread 'store::s::tests::f18_legacy_guard_and_global_request_namespace' (38932) panicked at src\store\s_tests.rs:75:79:
+called `Result::unwrap()` on an `Err` value: Build
+test store::s::tests::f18_legacy_guard_and_global_request_namespace ... FAILED
+
+thread 'store::s::tests::f20_os_boot_and_clock_domain_closed' (33936) panicked at src\store\s_tests.rs:75:79:
+called `Result::unwrap()` on an `Err` value: Build
+test store::s::tests::f20_os_boot_and_clock_domain_closed ... FAILED
+
+thread 'store::s::tests::f10_disconnected_original_reply_no_reissue' (14308) panicked at src\store\s_tests.rs:75:79:
+called `Result::unwrap()` on an `Err` value: Build
+test store::s::tests::f10_disconnected_original_reply_no_reissue ... FAILED
+
+thread 'store::s::tests::f09_storage_busy_full_and_commit_unknown' (21576) panicked at src\store\s_tests.rs:75:79:
+called `Result::unwrap()` on an `Err` value: Build
+test store::s::tests::f09_storage_busy_full_and_commit_unknown ... FAILED
+
+thread 'store::s::tests::f06_reserve_every_write_rolls_back' (27204) panicked at src\store\s_tests.rs:75:79:
+called `Result::unwrap()` on an `Err` value: Build
+
+thread 'store::s::tests::f03_hundred_requests_last_quota' (24092) panicked at src\store\s_tests.rs:75:79:
+called `Result::unwrap()` on an `Err` value: Build
+test store::s::tests::f06_reserve_every_write_rolls_back ... FAILED
+test store::s::tests::f03_hundred_requests_last_quota ... FAILED
+
+thread 'store::s::tests::f05_stale_candidate_rechecks_writer_state' (30664) panicked at src\store\s_tests.rs:75:79:
+called `Result::unwrap()` on an `Err` value: Build
+test store::s::tests::f05_stale_candidate_rechecks_writer_state ... FAILED
+
+thread 'tests::g0::g0_before_fix_defects_reproduced_on_pinned_sqlite' (21956) panicked at src\g0_tests.rs:6:57:
+called `Result::unwrap()` on an `Err` value: Build
+
+thread 'tests::g0::g0_migration_refuses_inconsistent_v2_and_keeps_original_bytes' (7928) panicked at src\g0_tests.rs:6:57:
+called `Result::unwrap()` on an `Err` value: Build
+retained failing synthetic DB fixture: C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-f1f6f789-8054-4f81-8138-47bf00c7f0f0
+retained failing synthetic DB fixture: C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-7f4c89a3-9fea-4768-819e-520132d5dc64
+test tests::g0::g0_before_fix_defects_reproduced_on_pinned_sqlite ... FAILED
+
+thread 'tests::g0::g0_migration_preserves_consumed_and_invalidates_old_reserved_with_no_forged_evidence' (23760) panicked at src\g0_tests.rs:6:57:
+called `Result::unwrap()` on an `Err` value: Build
+test tests::g0::g0_migration_refuses_inconsistent_v2_and_keeps_original_bytes ... FAILED
+retained failing synthetic DB fixture: C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-4952104b-1737-417e-b716-007a696d62e0
+test tests::g0::g0_migration_preserves_consumed_and_invalidates_old_reserved_with_no_forged_evidence ... FAILED
+
+thread 'tests::migration_and_archive_preserve_history_and_never_restore_active_grants' (37588) panicked at src\tests.rs:1097:6:
+called `Result::unwrap()` on an `Err` value: Build
+retained failing synthetic DB fixture: C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-7b6c2d9a-3392-4190-abd3-22326c3bd5ce
+test tests::migration_and_archive_preserve_history_and_never_restore_active_grants ... FAILED
+
+thread 'tests::at36_forward_clock_expiry_cannot_be_undone_and_missing_evidence_never_reserves' (17572) panicked at src\tests.rs:40:58:
+called `Result::unwrap()` on an `Err` value: Build
+retained failing synthetic DB fixture: C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-68bc7a30-5fbe-4cfa-a5bf-6257b7139423
+test tests::at36_forward_clock_expiry_cannot_be_undone_and_missing_evidence_never_reserves ... FAILED
+
+thread 'tests::at36_expire_action_handles_preparation_and_reserved_deadlines' (1284) panicked at src\tests.rs:40:58:
+called `Result::unwrap()` on an `Err` value: Build
+retained failing synthetic DB fixture: C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-70d142d7-0a37-429c-a52f-6ae65ddeec6f
+test tests::at36_expire_action_handles_preparation_and_reserved_deadlines ... FAILED
+
+thread 'tests::at45_revoke_commit_order_and_synthetic_worker_failure' (2580) panicked at src\tests.rs:40:58:
+called `Result::unwrap()` on an `Err` value: Build
+retained failing synthetic DB fixture: C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-3347b8c0-3eb0-4492-a8f8-86ba87c61268
+test tests::at45_revoke_commit_order_and_synthetic_worker_failure ... FAILED
+
+thread 'tests::at45_actual_commit_error_returns_no_receipt_and_preserves_reserved' (37288) panicked at src\tests.rs:40:58:
+called `Result::unwrap()` on an `Err` value: Build
+retained failing synthetic DB fixture: C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-f149bfab-25e6-40e4-8ecb-bd54c5363cbe
+test tests::at45_actual_commit_error_returns_no_receipt_and_preserves_reserved ... FAILED
+
+thread 'tests::at36_wall_rollback_monotonic_expiry_and_epoch_restart' (32888) panicked at src\tests.rs:40:58:
+called `Result::unwrap()` on an `Err` value: Build
+retained failing synthetic DB fixture: C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-2f062a72-9369-4dc2-8e91-becfe0ba43c4
+test tests::at36_wall_rollback_monotonic_expiry_and_epoch_restart ... FAILED
+
+thread 'tests::integrity_schema_and_version_fail_closed_without_reinitializing' (10216) panicked at src\tests.rs:40:58:
+called `Result::unwrap()` on an `Err` value: Build
+retained failing synthetic DB fixture: C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-c7846e92-eb2c-44a4-a252-1e93dd7e383d
+test tests::integrity_schema_and_version_fail_closed_without_reinitializing ... FAILED
+
+thread 'tests::g0::g0a_immutable_history_with_recursive_triggers_on_and_off' (29368) panicked at src\tests.rs:40:58:
+called `Result::unwrap()` on an `Err` value: Build
+retained failing synthetic DB fixture: C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-3b8d0775-c069-47c2-b98b-a1c4143c5656
+test tests::g0::g0a_immutable_history_with_recursive_triggers_on_and_off ... FAILED
+
+thread 'tests::at45_database_rejects_all_49_illegal_state_pairs' (36920) panicked at src\tests.rs:40:58:
+called `Result::unwrap()` on an `Err` value: Build
+retained failing synthetic DB fixture: C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-ebe3a731-a82c-4513-a08a-bc83921cea37
+test tests::at45_database_rejects_all_49_illegal_state_pairs ... FAILED
+
+thread 'tests::g0::g0b_wall_and_monotonic_boundaries_are_observed_from_disk' (13764) panicked at src\tests.rs:40:58:
+called `Result::unwrap()` on an `Err` value: Build
+
+thread 'tests::at45_revoke_and_consume_race_from_separate_callers' (29280) panicked at src\tests.rs:40:58:
+called `Result::unwrap()` on an `Err` value: Build
+retained failing synthetic DB fixture: C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-5d0eedda-42e2-43e8-a8b6-1682b74d9bdb
+retained failing synthetic DB fixture: C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-2f2fa9d7-c461-460a-a1ac-6bd3195d6139
+
+thread 'tests::at45_unknown_commit_only_reconciles_and_writer_is_fenced' (37336) panicked at src\tests.rs:40:58:
+called `Result::unwrap()` on an `Err` value: Build
+retained failing synthetic DB fixture: C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-f1c235e3-e6fb-4789-b345-78385feaf907
+
+thread 'tests::sqlite_build_omits_extension_loading_and_enforces_writer_pragmas' (20024) panicked at src\tests.rs:40:58:
+called `Result::unwrap()` on an `Err` value: Build
+test tests::g0::g0b_wall_and_monotonic_boundaries_are_observed_from_disk ... FAILED
+retained failing synthetic DB fixture: C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-95c5a857-0e2a-4ced-87c8-0c0113e3b006
+test tests::at45_revoke_and_consume_race_from_separate_callers ... FAILED
+
+thread 'tests::g0::g0c_supported_raw_writes_require_all_companions' (30952) panicked at src\tests.rs:40:58:
+test tests::at45_unknown_commit_only_reconciles_and_writer_is_fenced ... FAILED
+called `Result::unwrap()` on an `Err` value: Build
+retained failing synthetic DB fixture: C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-244181a0-7846-4427-b0e7-156d913047a3
+
+thread 'tests::g0::g0c_writer_domain_check_rejects_valid_sql_with_wrong_transaction_context' (4588) panicked at src\tests.rs:40:58:
+called `Result::unwrap()` on an `Err` value: Build
+
+thread 'tests::g0::g0b_deadline_columns_are_written_once_and_are_null_safe' (3964) panicked at src\tests.rs:40:58:
+called `Result::unwrap()` on an `Err` value: Build
+test tests::sqlite_build_omits_extension_loading_and_enforces_writer_pragmas ... FAILED
+retained failing synthetic DB fixture: C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-db83e1ba-01ab-4a6a-8f50-4ac7e8af3171
+retained failing synthetic DB fixture: C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-c3ddce0e-f5e8-470f-8aa8-51a98b09fb0e
+test tests::g0::g0c_supported_raw_writes_require_all_companions ... FAILED
+test tests::g0::g0c_writer_domain_check_rejects_valid_sql_with_wrong_transaction_context ... FAILED
+test tests::g0::g0b_deadline_columns_are_written_once_and_are_null_safe ... FAILED
+
+thread 'tests::at45_process_crashes_at_reserve_consume_audit_response_and_launch' (32088) panicked at src\tests.rs:1297:9:
+child reserve-before-audit exited early
+retained failing synthetic DB fixture: C:\Users\烧冬瓜~1\AppData\Local\Temp\agentguard-ledger-cb15d5b2-47fd-4407-8c19-b50c2d1d8a1b
+test tests::at45_process_crashes_at_reserve_consume_audit_response_and_launch ... FAILED
+
+failures:
+
+failures:
+    store::s::tests::f00_control_reserve_consume_reconcile
+    store::s::tests::f01_approval_missing_version_source_cross_grant
+    store::s::tests::f02_rule_version_revocation_expiry_no_downgrade
+    store::s::tests::f03_hundred_requests_last_quota
+    store::s::tests::f04_nonce_collision_bound_and_request_conflicts
+    store::s::tests::f05_stale_candidate_rechecks_writer_state
+    store::s::tests::f06_reserve_every_write_rolls_back
+    store::s::tests::f07_reserve_precommit_process_kill
+    store::s::tests::f08_reserve_postcommit_process_kill
+    store::s::tests::f09_storage_busy_full_and_commit_unknown
+    store::s::tests::f10_disconnected_original_reply_no_reissue
+    store::s::tests::f11_final_macs_peer_and_snapshot
+    store::s::tests::f12_dual_deadlines_clock_errors_and_late_response
+    store::s::tests::f13_hundred_same_nonce_consumers
+    store::s::tests::f14_consume_every_write_rolls_back
+    store::s::tests::f15_consume_precommit_process_kill
+    store::s::tests::f16_consume_postcommit_process_kill
+    store::s::tests::f17_revoke_and_response_take_order
+    store::s::tests::f18_legacy_guard_and_global_request_namespace
+    store::s::tests::f19_restart_rotation_history_and_quota
+    store::s::tests::f20_os_boot_and_clock_domain_closed
+    store::s::tests::f21_fence_missing_replaced_and_ahead
+    store::s::tests::f22_old_backup_and_lineage_lock
+    store::s::tests::f23_v3_v4_schema_and_independent_rollback
+    store::s::tests::f24_reconcile_scope_unknown_unavailable_and_redaction
+    tests::at21_reconnect_restart_duplicates_late_events_and_gaps
+    tests::at22_at45_100_competing_reservations_and_consumptions
+    tests::at22_nonce_is_globally_unique_and_input_retries_only_reconcile
+    tests::at22_rejected_request_cannot_mutate_after_conditions_change
+    tests::at29_at45_independent_sqlite_busy_and_writer_lock_are_distinct
+    tests::at29_full_and_audit_write_failure_roll_back_and_fence
+    tests::at29_observation_flood_cannot_occupy_control_queue
+    tests::at36_expire_action_handles_preparation_and_reserved_deadlines
+    tests::at36_forward_clock_expiry_cannot_be_undone_and_missing_evidence_never_reserves
+    tests::at36_wall_rollback_monotonic_expiry_and_epoch_restart
+    tests::at45_actual_commit_error_returns_no_receipt_and_preserves_reserved
+    tests::at45_database_rejects_all_49_illegal_state_pairs
+    tests::at45_process_crashes_at_reserve_consume_audit_response_and_launch
+    tests::at45_revoke_and_consume_race_from_separate_callers
+    tests::at45_revoke_commit_order_and_synthetic_worker_failure
+    tests::at45_unknown_commit_only_reconciles_and_writer_is_fenced
+    tests::g0::g0_before_fix_defects_reproduced_on_pinned_sqlite
+    tests::g0::g0_migration_preserves_consumed_and_invalidates_old_reserved_with_no_forged_evidence
+    tests::g0::g0_migration_refuses_inconsistent_v2_and_keeps_original_bytes
+    tests::g0::g0a_immutable_history_with_recursive_triggers_on_and_off
+    tests::g0::g0b_deadline_columns_are_written_once_and_are_null_safe
+    tests::g0::g0b_wall_and_monotonic_boundaries_are_observed_from_disk
+    tests::g0::g0c_supported_raw_writes_require_all_companions
+    tests::g0::g0c_writer_domain_check_rejects_valid_sql_with_wrong_transaction_context
+    tests::integrity_schema_and_version_fail_closed_without_reinitializing
+    tests::migration_and_archive_preserve_history_and_never_restore_active_grants
+    tests::sqlite_build_omits_extension_loading_and_enforces_writer_pragmas
+
+test result: FAILED. 1 passed; 52 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+error: test failed, to rerun pass `--lib`

@@ -1,0 +1,15 @@
+{
+  "reader": "python sqlite3, URI mode=ro, query_only, single snapshot",
+  "sqlite_version": "3.50.4",
+  "version": 3,
+  "integrity": "ok",
+  "foreign_key_faults": 0,
+  "states": {},
+  "schema_sha256": "5feb3d442aa05a4fbe3b407abbd7982b8f93b11412027aba51f1d18594ac09c7",
+  "snapshot_sha256": "1e9ff4baac7e5f1252107fda8fed7ec2fc6c2113d531e4ca0bac552b3b512fdf",
+  "files_sha256": {
+    "ledger.sqlite3": "55b7d76c16d3bc0f2cf34cfb6332945fb944e3dbc495e7a67702e4303e13b7e1",
+    "ledger.sqlite3-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+    "ledger.sqlite3-wal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

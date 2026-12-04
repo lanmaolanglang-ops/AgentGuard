@@ -1,0 +1,38 @@
+[
+  {
+    "sha256": "df9decc0f028dbf29a02f2de7e86d0861d643003bbc4378b894452e36e9cd41e",
+    "file": "cargo-audit.json"
+  },
+  {
+    "sha256": "b3715206c784734a80eb1a313fa84b9bfd9dc06d1f3d4f80417957f34a21b211",
+    "file": "cargo-inventory.json"
+  },
+  {
+    "sha256": "fe45fba9ed6671ac01278b417f121dfb90e700647343b214cc4039fd1429a9f2",
+    "file": "inventory_cargo.py"
+  },
+  {
+    "sha256": "0699e4b3cc1e876045a435eb0f7b61578e3aa08903420a602d8432111707a619",
+    "file": "inventory_npm.py"
+  },
+  {
+    "sha256": "08eacd37e37e1e99dd095d87a2cca236ce1225f07805cf0fdf409e6e82336d38",
+    "file": "npm-audit.json"
+  },
+  {
+    "sha256": "73bd48e9bcf70f9756cb0d8c886a79ec5f48ac821854f8c949221b807399bf1b",
+    "file": "npm-inventory.json"
+  },
+  {
+    "sha256": "c47a3684692b615b48253722ef6ce93030656fea2713577ff16d3086393c5ded",
+    "file": "official-sources.json"
+  },
+  {
+    "sha256": "2216fadac26a70ac66c681675507fa1c077ccbcfa9b259178ceb246b59f9ecd2",
+    "file": "review-metadata.json"
+  },
+  {
+    "sha256": "0946bd4170fa22ccb2211d8df094de761fe1c528eb78625311b9f68a1af8a4c8",
+    "file": "RUSTSEC-2026-0543.md"
+  }
+]

@@ -1,0 +1,37 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.28s
+     Running unittests src\lib.rs (.work/i06-d-target\debug\deps\agentguard_typed_authorization-4fad0fa37965f28f.exe)
+
+running 24 tests
+test tests::utc_fixture_formatter_handles_leap_century_and_limits ... ok
+test tests::intent_payload_has_frozen_fields_and_one_claim ... ok
+test tests::secret_validation_rejects_unregistered_and_ambiguous_pointers ... ok
+test tests::semantic_secret_shadow_preserves_unicode_null_and_other_fields ... ok
+test tests::audit_mac_is_typed_and_bound_to_event_segment_previous_key_and_generation ... ok
+test tests::wire_schema_and_parser_reject_before_consuming ... ok
+test tests::rule_budget_is_rechecked_at_reserve_with_two_pending_grants ... ok
+test tests::six_composed_macs_match_independent_references ... ok
+test tests::manual_issue_consume_once_and_no_lookup_ticket ... ok
+test tests::correct_permit_and_operation_macs_cannot_override_stored_binding ... ok
+test tests::rotation_requires_new_id_generation_epoch_and_material ... ok
+test tests::nonce_collision_is_atomic_and_never_reclaims_terminal_nonce ... ok
+test tests::prepared_route_replay_is_denied_and_trusted_retirement_cannot_be_reverted ... ok
+test tests::role_checks_and_rule_is_not_automatic_approval ... ok
+test tests::rule_version_and_exact_scope_and_revoke ... ok
+test tests::ttl_limits_prepared_and_approval_deadlines ... ok
+test tests::unknown_commits_are_lookup_only_and_keep_nonce_and_quota ... ok
+test tests::revoke_or_reject_does_not_refund_or_reissue ... ok
+test tests::prepared_generation_deadline_and_decision_changes_invalidate_at_reserve ... ok
+test tests::separate_epochs_and_os_reboot_invalidate_all_pending_authority ... ok
+test tests::utc_monotonic_rollback_and_clock_unavailability_never_extend_tickets ... ok
+test tests::frozen_grant_schema_agrees_on_all_64_transition_pairs ... ok
+test tests::deny_and_unknown_fail_closed_at_preparation_and_redemption ... ok
+test tests::prepared_snapshot_mutations_permanently_retire_grant ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.64s
+
+   Doc-tests agentguard_typed_authorization
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,13 @@
+* text=auto
+/docs/p0/** -text
+/docs/p0.1/** -text
+*.rs text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+*.yml text eol=lf
+# Historical evidence is byte-addressed. Keep these rules after extension rules.
+/docs/audits/** -text
+/evidence/historical/** -text
+/docs/p1-a/completion/evidence/** -text
