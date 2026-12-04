@@ -19,7 +19,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 GUIDE = "docs/p1-a/completion/START-AND-STOP-ZH.md"
 REQUIRED_GATES = {
-    "ancestry-s1", "ancestry-i04", "workspace-metadata", "workspace-and-first-batch",
+    "ancestry-s1", "ancestry-i04", "workspace-metadata", "workspace-and-first-batch", "workspace-evidence",
     "sqlite-crate-directory-entry", "six-domains", "frozen-vectors", "c2-probe",
     "c2-format", "c2-clippy", "observe-tests", "core-processes", "observe-gui",
     "ui-install", "ui-metadata", "ui-test", "ui-build", "tauri-fmt",

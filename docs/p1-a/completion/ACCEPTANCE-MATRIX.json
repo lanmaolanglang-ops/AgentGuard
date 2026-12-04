@@ -5,7 +5,7 @@
   "scope": "Frozen 27-node plan and 46 global ATs; current P1-A development candidate only",
   "worktree": "D:\\AgentGuard-P1A",
   "branch": "codex/p1a-completion",
-  "observed_head": "d62171b78e078d9c259a56ebab0298455ca60cf0",
+  "observed_head": "92d610e61e2743fc37a0e0e3a53c5bdd54e7d47a",
   "observed_worktree_dirty": true,
   "final_commit": null,
   "final_evidence_sha256": null,
@@ -158,6 +158,49 @@
       "tests": 27,
       "schema_checks": 1248,
       "invalid_schema_outputs": 0
+    },
+    {
+      "path": ".work/completion/approval-ledger-before/summary.json",
+      "sha256": "91980d7bf072f0286fa01ccd4fe002de0db23957d919f9291a92e6b6349a7e57",
+      "status": "FAIL",
+      "final_candidate_evidence": false,
+      "exe_sha256": "113547bd5ef96fd563abc90d77359686b0ab0ab8f5f34673d7baea68cba22cff",
+      "total": 1,
+      "passed": 0
+    },
+    {
+      "path": ".work/completion/approval-ledger-before-2/summary.json",
+      "sha256": "310ab4bfaf0e6f6149c62c1908f8ed11f29bfcf312ea43105bc8f7d4266c7069",
+      "status": "FAIL",
+      "final_candidate_evidence": false,
+      "exe_sha256": "113547bd5ef96fd563abc90d77359686b0ab0ab8f5f34673d7baea68cba22cff",
+      "total": 1,
+      "passed": 0
+    },
+    {
+      "path": ".work/completion/approval-ledger-after/summary.json",
+      "sha256": "d8fb95c42786d2349fd3526e7cf79ed72a43720d6444a8106f81ea0c87d0c265",
+      "status": "PASS",
+      "final_candidate_evidence": false,
+      "exe_sha256": "715fa453ab2b010289bf897c26041ab4567c07d679ca0809eb6dd24d345f2bda",
+      "total": 3,
+      "passed": 3
+    },
+    {
+      "path": ".work/completion/62206e820abf-ad292f5e/summary.json",
+      "sha256": "cc35638909ffbdd4f1ee41cca777e6a8d2c2f3e7112d0e8b0729f1f78ce730a2",
+      "status": "FAIL",
+      "head": "62206e820abf56d121bcf3e8058efdcd3e89f501",
+      "final_candidate_evidence": false,
+      "error": "UnicodeDecodeError: 'gbk' codec can't decode byte 0x8c in position 4738: illegal multibyte sequence"
+    },
+    {
+      "path": ".work/completion/92d610e61e27-658ade29/summary.json",
+      "sha256": "d2607595b4f4e999258bb053ae3fac4014cce8041ab4e018bdab61b89afebf7f",
+      "status": "FAIL",
+      "head": "92d610e61e2743fc37a0e0e3a53c5bdd54e7d47a",
+      "final_candidate_evidence": false,
+      "error": "RuntimeError: historical test missing or not passed: S1/f04_nonce_collision_bound_and_request_conflicts"
     }
   ],
   "nodes": [
@@ -1472,7 +1515,7 @@
         "docs/p1-a/i06-s/I06-S-S1-FINAL-ACCEPTANCE.md",
         "tools/test_completion.py"
       ],
-      "limitations": "最新25组过程套件须同最终提交复核；物理掉电、OS副作用exactly-once、同SID整体回滚未覆盖。",
+      "limitations": "最新26组过程套件须同最终提交复核；物理掉电、OS副作用exactly-once、同SID整体回滚未覆盖。",
       "global_result": "NOT_FULLY_ACCEPTED",
       "final_candidate_result": "PENDING"
     },
@@ -1660,6 +1703,24 @@
         "ui/tests/desktop.spec.ts"
       ],
       "repair": "任务/会话树、风险分项、L0证书与未知详情、授权scope/主体/次数/expiry、脱敏本地导出、受限通知和参数差异已补齐，19契约及17步原生诊断已有证据；最终同提交重跑后才能关闭。真实DPI/读屏/理解实验仍归I19。"
+    },
+    {
+      "id": "C11",
+      "severity": "P2",
+      "nodes": [
+        "I06",
+        "I09",
+        "I22"
+      ],
+      "status": "DIAGNOSTIC_FIX_VERIFIED_FINAL_PENDING",
+      "title": "审批登记账本故障应向Core与UI传播授权不可用",
+      "evidence": [
+        "crates/core/src/completion/control.rs",
+        "tools/test_completion.py:approval_ledger_failure",
+        ".work/completion/approval-ledger-before-2/summary.json",
+        ".work/completion/approval-ledger-after/summary.json"
+      ],
+      "repair": "真实RegisterPrepared写锁已复现底层writer封锁但Core仍显示可批；修复后禁批及新提议、独立子进程退出、零Reserve/Launch、重启旧pending失效，普通stale和normal仍通过；最终26组同提交复核。"
     }
   ],
   "history_ci_boundary": "Historical I03 run 42152532076 and S1 run 42350924634 bind their historical commits only; neither proves the current integrated candidate.",
@@ -1671,8 +1732,11 @@
     "preparation-lease-1/2: failed after adding prepare gate; client 15s timeout and shared current-thread reactor starved lease replies.",
     "preparation-lease-3: independent lease-server reactor plus client wait aligned with 30s preparation gate passed normal, durable-before-spawn and no-reply checks.",
     "Independent review then requested actual-open deadline rechecks, failure-closure fencing and cross-field lease-context checks; final same-commit rerun remains required.",
-    "process-v6-full-1: all 24 process groups passed; the newer 25-group suite and frozen final source still require unified rerun.",
-    "i09-native-diagnostic-2: all 17 actual native GUI checks passed, including redacted export; newer final UI source requires same-candidate rerun."
+    "process-v6-full-1: all 24 process groups passed; the newer 26-group suite and frozen final source still require unified rerun.",
+    "i09-native-diagnostic-2: all 17 actual native GUI checks passed, including redacted export; newer final UI source requires same-candidate rerun.",
+    "62206e8 full gate: 10/10 first-batch gates passed; verifier failed decoding UTF-8 Cargo output using local GBK; fixed explicit encodings.",
+    "92d610e full gate: 10/10 first-batch gates passed; nocapture diagnostic interleaving broke exact result-line attribution. Original runner retained; added grouped --show-output evidence run with all 101 historical results required in both logs.",
+    "approval-ledger-before: failed before target injection with preparation IPC closed; preserved separately, not used as approval failure reproduction. before-2 reproduced stale availability. after passed failure, denied/stale and normal/recovery; final suite has 26 groups."
   ],
   "heartbeat_boundary": {
     "meaning": "Authenticated lease connection health; not business-loop progress or OS isolation.",

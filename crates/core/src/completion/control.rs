@@ -637,6 +637,29 @@ impl State {
                     .ok_or_else(|| error("operation_not_current"))?;
                 let result = self.change(op, &request, &mut entry, context).await;
                 if let Err(ref cause) = result
+                    && [
+                        "writer_closed",
+                        "writer_queue",
+                        "writer_timeout",
+                        "ledger_rejected",
+                        "permit_queue",
+                        "permit_timeout",
+                        "permit_unavailable",
+                        "permit_type",
+                        "permit_nonce",
+                        "launch_queue",
+                        "launch_timeout",
+                        "launch_unavailable",
+                        "launch_type",
+                    ]
+                    .contains(&cause.code)
+                {
+                    // A failed approval write can fence the ledger before any
+                    // reservation exists. Propagate that loss of authority even
+                    // while the in-memory grant still says pending/reserved.
+                    self.last_error = Some("authorization_journal_unavailable".into());
+                }
+                if let Err(ref cause) = result
                     && ["consumed", "unknown"].contains(&entry.prepared.pending.state)
                     && entry.running.is_none()
                     && entry.result.is_null()

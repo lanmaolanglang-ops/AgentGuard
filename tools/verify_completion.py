@@ -136,7 +136,7 @@ def package_provenance(metadata):
             "sqlite_amalgamation_sha3_256": sqlite, "sqlite_flags": SQLITE_FLAGS}
 
 
-def historical_tests(log):
+def historical_tests(log, evidence_log):
     groups = (
         ("I04", I04, "crates/policy/src/tests.rs", "tests::", 10),
         ("I05", G0, "crates/ledger/src/tests.rs", "tests::", 19),
@@ -153,16 +153,18 @@ def historical_tests(log):
         for name in names:
             require(re.search(rf"(?m)^test {re.escape(prefix + name)} \.\.\. ok$", log),
                     f"historical test missing or not passed: {label}/{name}")
+            require(re.search(rf"(?m)^test {re.escape(prefix + name)} \.\.\. ok$", evidence_log),
+                    f"historical evidence test missing or not passed: {label}/{name}")
         result[label] = {"passed": len(names), "names": names, "baseline": revision}
-    observed = set(re.findall(r"(?m)^EVIDENCE (G0[abc]-\d\d) ", log))
+    observed = set(re.findall(r"(?m)^EVIDENCE (G0[abc]-\d\d) ", evidence_log))
     expected = {f"G0{group}-{i:02}" for group, count in (("a", 10), ("b", 12), ("c", 14))
                 for i in range(1, count + 1)}
     require(observed == expected, "G0 36-case evidence incomplete")
-    require(len(re.findall(r"(?m)^EVIDENCE AT45 fault=", log)) == 7, "seven G0 crash points missing")
+    require(len(re.findall(r"(?m)^EVIDENCE AT45 fault=", evidence_log)) == 7, "seven G0 crash points missing")
     for marker in ("database_pairs=64 legal=15 rejected=49", "recursive=1 trusted_schema=0",
                    "omit=1 enable=0 load_function=missing", "G0-migration 2->3",
                    "G0-migration-invalid", "G0-before version=3.54.1"):
-        require(marker in log, f"historical evidence missing: {marker}")
+        require(marker in evidence_log, f"historical evidence missing: {marker}")
     return {"groups": result, "g0_cases": sorted(observed), "g0_crash_points": 7}
 
 
@@ -257,8 +259,12 @@ def main():
     head = git("rev-parse", "HEAD").decode().strip()
     out = ROOT / ".work/completion" / f"{head[:12]}-{uuid.uuid4().hex[:8]}"
     out.mkdir(parents=True)
-    environment = dict(os.environ, PYTHONUTF8="1", CARGO_NET_OFFLINE="true", RUST_TEST_NOCAPTURE="1",
+    environment = dict(os.environ, PYTHONUTF8="1", CARGO_NET_OFFLINE="true",
                        AG_S1_PYTHON=sys.executable, AG_S1_OBSERVATIONS=str(out / "observations"))
+    # The original runner keeps canonical per-test results. A separate
+    # --show-output run groups successful diagnostics without interleaving them
+    # into another test's result line; no original wrapper or test is changed.
+    environment.pop("RUST_TEST_NOCAPTURE", None)
     summary = {"result": "FAIL", "head": head, "scope": "integrated synthetic engineering; no real-agent certification",
                "historical_wrappers": "NOT RUN", "clean_room": "NOT RUN", "gates": {}}
     summary["ci_environment"] = {"observed": os.environ.get("GITHUB_ACTIONS") == "true",
@@ -304,7 +310,7 @@ def main():
         require(required <= set(summary["workspace"]), "an integrated module is absent from the root workspace")
 
         # The original first-batch runner now builds/lints/tests the whole workspace.
-        # NOCAPTURE preserves all G0/S1 independent-evidence lines without editing it.
+        # Keep its normal captured output for exact historical test attribution.
         gate("workspace-and-first-batch", [sys.executable, "-B", "tools/ci.py"])
         shutil.copytree(ROOT / ".work/ci", out / "first-batch")
         first = json.loads((out / "first-batch/summary.json").read_text(encoding="utf-8"))
@@ -312,7 +318,8 @@ def main():
         for name, expected in (("python-tests", "Ran 17 tests"), ("windows-ipc", "Ran 13 tests")):
             require(expected in (out / f"first-batch/{name}.log").read_text(encoding="utf-8"), f"missing first-batch tests: {name}")
         log = (out / "first-batch/rust-tests.log").read_text(encoding="utf-8")
-        summary["historical_regressions"] = historical_tests(log)
+        evidence_log = gate("workspace-evidence", ["cargo", "test", "--workspace", "--locked", "--offline", "--", "--show-output"])
+        summary["historical_regressions"] = historical_tests(log, evidence_log)
         links = list((ROOT / "target/debug/build").glob("libsqlite3-sys-*/output"))
         require(links and all("cargo:rustc-link-lib=static=sqlite3" in p.read_text(encoding="utf-8") for p in links), "SQLite static link evidence missing")
         summary["sqlite_static_link_outputs"] = [{"path": str(p.relative_to(ROOT)), "sha256": sha(p)} for p in links]
@@ -320,7 +327,7 @@ def main():
              "agentguard-synthetic-ledger", "--lib", "tests::sqlite_build_omits_extension_loading_and_enforces_writer_pragmas",
              "--", "--exact", "--nocapture"], cwd=ROOT / "crates/ledger")
         references = json.loads(gate("six-domains", [sys.executable, "-B", "-m", "tools.check_i06_d_reference"]))
-        require(len(references["domains"]) == 6 and references["rust_check"] in log, "six-domain evidence missing")
+        require(len(references["domains"]) == 6 and references["rust_check"] in evidence_log, "six-domain evidence missing")
         summary["six_domains"] = references
         vectors = json.loads(gate("frozen-vectors", [sys.executable, "-B", "-m", "tools.check_crypto"]))
         require(vectors["vectors"] == 21 and vectors["python_mismatches"] == vectors["node_mismatches"] == 0, "frozen cross-language vectors failed")

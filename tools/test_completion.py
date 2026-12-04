@@ -292,6 +292,35 @@ def preparation_closure_failure(out):
     return {'actual_write_lock_blocks_cleanup':True,'unconfirmed_closure_fences_dispatch':True,'resources_never_prepared':True,'restart_invalidates_unattested_pending':True}
 
 
+def approval_ledger_failure(out):
+    with Core(out/'initial') as core:
+        p=core.propose(); prepared=core.entry(p['operation_id']); witnesses=core.retain(prepared)
+        database=Path(core.manifest()['ledger_root'])/'ledger.sqlite3'
+        with sqlite3.connect(database) as lock:
+            lock.execute('BEGIN IMMEDIATE')
+            failure=core.approve(p,ok=False)
+            lock.rollback()
+        assert failure['code']=='ledger_rejected',failure
+        status=core.request(op='status'); dump(out/'after-approval-failure.json',status)
+        snapshot=core.snapshot('approval-write-lock'); assert_no_launch(snapshot)
+        assert snapshot['counts']['s_approval_claims']==0 and snapshot['counts']['s_reservations']==0,snapshot
+        assert not status['authorization_available'],{'authorization_available':status['authorization_available'],'last_error':status['last_error']}
+        assert all(not pending['allow_enabled'] for pending in status['pending']),status['pending']
+        wait_for(lambda:all(not witness.alive() for witness in witnesses))
+        assert not (Path(prepared['fixture_root'])/'started.sentinel').exists()
+        assert core.approve(p,ok=False)['code']=='authorization_unavailable'
+        assert core.request(op='propose',ok=False)['code']=='authorization_unavailable'
+        assert_no_launch(core.snapshot('fenced-no-retry'))
+        session=core.session
+    with Core(out/'reopened',session) as recovered:
+        status=recovered.request(op='status'); assert status['authorization_available'] and status['pending']==[],status
+        snapshot=recovered.snapshot('recovered'); assert_no_launch(snapshot)
+        assert [g['state'] for g in snapshot['grants']]==['invalidated'],snapshot
+        recovered.approve(p,ok=False)
+    return {'actual_register_prepared_write_lock':True,'core_health_propagates_ledger_fence':True,
+            'permission_disabled_and_children_stopped':True,'no_reservation_or_launch':True,'restart_invalidates_pending':True}
+
+
 def restart_child(out,role):
     with Core(out) as core:
         p=core.propose('delayed'); prepared=core.entry(p['operation_id']); witnesses=core.retain(prepared)
@@ -395,7 +424,7 @@ def run(output,smoke=False,cases=None,executable=None):
     global EXE
     source=executable or EXE; binary=output/'bin/agentguard-core.exe'; binary.parent.mkdir(parents=True,exist_ok=True)
     shutil.copy2(source,binary); EXE=binary.resolve()
-    groups={'normal':normal,'denied-and-stale':denied_and_stale,'protocol':protocol,'forged-preparation':forged_preparation,'prepare-before-spawn':prepare_before_spawn,'heartbeat-timeout':heartbeat_timeout,'preparation-closure-failure':preparation_closure_failure}
+    groups={'normal':normal,'denied-and-stale':denied_and_stale,'protocol':protocol,'forged-preparation':forged_preparation,'prepare-before-spawn':prepare_before_spawn,'heartbeat-timeout':heartbeat_timeout,'preparation-closure-failure':preparation_closure_failure,'approval-ledger-failure':approval_ledger_failure}
     for scenario in ('broker-after-reserve','broker-before-launch','consume-response-lost','consume-take-lost','observer-missing','forged-worker-success','worker-failure','duplicate-launch','expired-before-launch'):
         groups[scenario]=lambda out,s=scenario:fault(out,s)
     groups.update({'cancel':cancellation,'cancel-ack-only':lambda out:cancellation(out,True),'crash-pending':crash,'crash-running':lambda out:crash(out,True),'restart-broker':lambda out:restart_child(out,'broker'),'restart-worker':lambda out:restart_child(out,'worker'),'audit-before-approve':audit_failure,'audit-after-reserve':lambda out:audit_failure(out,True),'pending-expiry':expiry})

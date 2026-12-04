@@ -8,7 +8,7 @@
 
 - 早期进程18/19组通过，protocol断言未接纳Windows233；第二轮又发现JSON/进程输出提取缺陷。第三轮protocol、同映像错误PID及Broker/Worker原始args重启三组通过。早期失败保留。
 - Broker独立对象/句柄查询已实现，正常及伪造Worker manifest、对象两项拒绝诊断通过。
-- process-v6-full-1完整24组过程诊断通过；最新套件为25组，最终冻结源码须由统一门禁覆盖。
+- process-v6-full-1完整24组过程诊断通过；最新套件为26组，最终冻结源码须由统一门禁覆盖。
 - v6准备登记与lease前两轮失败，暴露客户端15秒等待与Core单线程reactor饥饿。独立lease reactor后，normal、准备前耐久pending/数据库锁、无ACK退出三组通过；后续期限复核和失败关闭审阅修复仍需同提交重跑。
 - Observe同轮27测试、1,248条event-v2 schema校验通过，0不合格输出。统一入口已使用该包装器。
 - 新增任务树、通知、导出、认证与授权详情已形成候选；19项浏览器契约、4项原生单元测试和17步实际原生GUI诊断通过。原生证据早于最终少量文案变更，须同最终候选重跑。
@@ -61,8 +61,9 @@
 | C08 | DIAGNOSTIC_FIX_VERIFIED_FINAL_PENDING | 新增v6先pending后准备及未知闭合封锁。真实数据库锁证明耐久pending先于spawn、关闭失败后新派发被封且重启失效未attested pending；Worker追加受原期限约束的握手，实际open前后检查，最终同候选回归仍待验。 |
 | C09 | DIAGNOSTIC_FIX_VERIFIED_FINAL_PENDING | 独立reactor有界typed心跳及无ACK退出已诊断。Core/Broker各自独立reactor，绝对120s不可续；真正pipe withholding证明B/W退出且旧批准拒绝。只证连接健康；原15s进程等待不冒充已测2s退出，最终收集实测延迟。 |
 | C10 | IMPLEMENTED_CANDIDATE_FINAL_PENDING | 09规范更宽的I09界面功能已实现候选。任务/会话树、风险分项、L0证书与未知详情、授权scope/主体/次数/expiry、脱敏本地导出、受限通知和参数差异已补齐，19契约及17步原生诊断已有证据；最终同提交重跑后才能关闭。真实DPI/读屏/理解实验仍归I19。 |
+| C11 | DIAGNOSTIC_FIX_VERIFIED_FINAL_PENDING | 审批登记账本写锁后授权可用状态未传播的问题已复现并修复。新增真实故障、普通拒绝和正常恢复3组诊断通过；最终26组门禁重新验证。 |
 
-C01仍阻止完整验收；C02—C05、C08—C10已有候选实现或增量诊断，但证据来自不同开发时点，必须随最终候选复核。C06—C07为永久范围披露，不能靠改写报告变成能力。
+C01仍阻止完整验收；C02—C05、C08—C11已有候选实现或增量诊断，但证据来自不同开发时点，必须随最终候选复核。C06—C07为永久范围披露，不能靠改写报告变成能力。
 
 ## 46项AT分层映射
 
@@ -114,7 +115,7 @@ C01仍阻止完整验收；C02—C05、C08—C10已有候选实现或增量诊�
 | AT42 GUI隔离与窗口消息 | 无GUI隔离实验；docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md | 未测试 | UIA功能测试不等于窗口消息/桌面/COM安全隔离。 |
 | AT43 AppContainer网络隔离 | 无AppContainer网络实验；docs/p0.1/10-TEST-AND-ACCEPTANCE-PLAN.md | 未测试 | 双栈/UDP/QUIC/DoH/loopback/既有socket均未验。 |
 | AT44 Broker句柄与IPC权限混淆 | Broker独立保留查询对象及GrantedAccess、比较Worker报告；crates/core/src/windows.rs; crates/core/src/completion/fixture.rs; crates/core/src/completion/execution.rs | 正常与伪造对象/manifest拒绝诊断通过 | 不接受外来HANDLE整数；无跨进程DuplicateHandle或process/token/socket混淆全矩阵，不授句柄隔离证书。 |
-| AT45 Grant生命周期与审计一致性 | 64状态对/100并发/F01–28局部及v6先pending准备；docs/p1-a/i06-s/I06-S-S1-FINAL-ACCEPTANCE.md; tools/test_completion.py | 历史及24/24真实进程组诊断通过，最终未验 | 最新25组过程套件须同最终提交复核；物理掉电、OS副作用exactly-once、同SID整体回滚未覆盖。 |
+| AT45 Grant生命周期与审计一致性 | 64状态对/100并发/F01–28局部及v6先pending准备；docs/p1-a/i06-s/I06-S-S1-FINAL-ACCEPTANCE.md; tools/test_completion.py | 历史及24/24真实进程组诊断通过，最终未验 | 最新26组过程套件须同最终提交复核；物理掉电、OS副作用exactly-once、同SID整体回滚未覆盖。 |
 | AT46 更新包、签名与版本降级 | 固定lock、增量依赖来源及公告审查；docs/p1-a/I20-A-ACCEPTANCE.md | I20-A增量诊断已归档，正式发布未验 | 0已知漏洞与1维护告警保留；先执行后补审如实记录。无签名安装/更新/最低版本/撤销信任链验收。 |
 
 ## 必须保留的解释

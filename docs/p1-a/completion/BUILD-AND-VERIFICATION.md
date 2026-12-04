@@ -27,6 +27,8 @@ Tauri 存在时先执行 `cargo fetch --locked --manifest-path ui/src-tauri/Carg
 
 `verify_completion.py` 要求候选提交及工作区干净；每次输出 `.work/completion/<提交>-<随机标识>.zip`、SHA-256 清单及逐门禁日志。`--allow-dirty` 仅用于开发，结果明确标记 DEVELOPMENT PASS，不能作为交付证据。`--clean-room` 从同一提交建立短路径干净 checkout，重新冷构建并完整运行统一门禁；记录实际位置，不删除或重置已有用户工作区。
 
+原 `tools/ci.py` 保持正常捕获输出，完整保留各测试的独立通过行。新增 `workspace-evidence` 以 `cargo test --workspace --locked --offline -- --show-output` 再跑工作区，按测试分组保存诊断；历史测试名必须在两轮中都明确通过，G0/S1 证据另按原标准核对。这样避免 `--nocapture` 并发诊断插入其他测试结果行而造成归属误判，不放宽通过断言。
+
 Core 进程、Observe 原生窗口和产品 GUI 的 JSON、日志及截图均通过 `--output` 保存到本次证据目录；Playwright 使用 `AG_UI_EVIDENCE_DIR`，避免混入上次运行留下的报告。CI 若缺少桌面能力必须真实失败并保留日志，不把 `--contract-only` 结果标成完整产品验收。
 
 原 `verify_g0.py`、`verify_i06_d.py`、`verify_i06_s.py` 保持不变。它们包含历史阶段独立范围和嵌套锁断言，不能直接用来判定合并后的 workspace。统一入口在候选上执行严格等效检查：

@@ -16,6 +16,7 @@
 | R08 | 新心跳server与Core准备主链共享current_thread reactor，同步身份/映像复核阻塞后误判失联；简单把已建pipe移线程仍依赖原reactor。 | Core/Broker分别用独立线程及runtime，pipe在所属runtime内创建。心跳1秒间隔、2秒回复期限、绝对最大120秒不可续；拒绝binding变更、重放、额外字段和时钟回退。完整exchange耗时额外检查，迟到ACK不得恢复健康。第三轮正常与真实不回复诊断通过。 |
 | R09 | 初次检查30秒准备许可后，Broker等待lease握手，再仅检查120秒outer lease便打开资源；Worker原来仅因Broker启动便立即打开资源，连接等待可能跨过准备期限。 | 当前补丁在Core fixture/spawn/发送许可及Broker实际open/spawn/提交prepared前重查原30秒双期限；Worker通过当前认证连接完成prepare_ready握手，收到绑定Worker实例的原期限信号后才开资源，并在open前后检查。lease与许可的epoch/boot/grant/prepared/holder精确交叉核对。启动首次WMI boot查询先于读取当前时间，避免查询延迟穿过期限后仍使用旧时间。最终同提交期限负例待统一验证。 |
 | R10 | 准备失败时忽略Cancel持久化失败；Begin写入确认丢失或准备成功后的审计写入失败可能留下不可见pending且未封锁下一次派发。 | Begin结果不确定、闭合不能由Inspection确认为终态时返回专用错误，control设置last_error封新授权；准备审计失败关闭进程并尝试deny。真实DB锁造成关闭失败的专项已通过，确认未spawn、下一次派发被封、重启将旧pending转invalidated；最终同提交门禁待验。 |
+| R11 | 非后端实现者交叉审查发现：审批 RegisterPrepared 遇真实 SQLite 写锁后，writer 已封锁，但 Core pending/available 仍可显示允许审批。没有 Reserve/Launch 绕过，属于状态真实性缺陷。 | before-2 已复现；Core 将 writer/ledger/permit/launch 通道失败传播为授权不可用，关闭本次自有进程。新增 approval-ledger-failure 实际过程用例验证禁批、禁止新提议、零 Reserve/Launch 和重启失效旧 pending；最终同提交门禁待验。 |
 
 ## 已确认的代码约束
 

@@ -8,12 +8,12 @@
     "T01": "integration worktree created; I04 merged into S1; Observe and audit/source evidence saved in local commit",
     "T02": "unified workspace, SQLite configuration, complete historical wrappers and verification entry implemented; final candidate regression pending",
     "T03": "actual runtime policy and typed ledger connected; parameter/native/hard-deny classification tests passed",
-    "T04": "S2-S4 approved; v6/lease and Worker preparation deadline implemented; earlier 24-group process diagnosis passed 24/24; final suite has 25 groups and requires same-candidate regression",
+    "T04": "S2-S4 approved; previous 24-group diagnosis passed; suite expanded to 26 groups including approval-stage ledger failure propagation; final same-candidate regression pending",
     "T05": "I08 candidate and actual invocation/scope/policy audit association implemented; Core 17 unit tests and strict workspace Clippy passed",
     "T06": "UI/Observe source released; latest 19 UI contracts, 4 native boundary tests, fmt and strict Clippy passed; earlier expanded native diagnostic 17/17 passed; final same-commit rerun pending",
     "T07": "independent lease runtimes, nonrenewable deadlines and Job lifecycle implemented; prepare-before-spawn, no-ACK autonomous exit and unattested recovery diagnosis passed",
     "T08": "Observe candidate: 27 tests, 1248 event-v2 records and real GUI passed; final candidate rerun pending",
-    "T09": "same-candidate gates and clean-checkout tools ready; not yet final PASS",
+    "T09": "Full-gate attempts preserved: 62206e8 failed UTF-8 reading after 10/10 first-batch gates; 92d610e failed strict attribution due nocapture output interleaving after 10/10 gates; grouped evidence gate verified 101 historical tests, 36 G0 cases and 7 crash points",
     "T10": "read-only preflight completed; no verified VM rollback environment, I02-B/I07-A NOT-TESTED"
   },
   "owners": {
@@ -44,9 +44,12 @@
     "preparation_closure": ".work/completion/preparation-closure-1/summary.json (2 PASS)",
     "ledger": "69 passed, 1 ignored in earlier v6 full suite; 8 preparation-specific tests passed after journal-companion check",
     "core": "17 unit tests passed; latest full workspace strict Clippy passed",
-    "remote_ci": "only historical S1 run 42350924634 verified successful; current candidate not pushed or CI-verified",
+    "remote_ci": "62206e8 run 47275222262 superseded/cancelled; 92d610e run 47275420451 running diagnostic gates; no final candidate remote PASS",
     "process_v6_full": ".work/completion/process-v6-full-1/summary.json (24/24 PASS, before final closure/Worker preparation/audit association changes)",
-    "worker_preparation": ".work/completion/worker-preparation-1/summary.json (2 groups PASS: normal/recovery and 3 preparation rejection variants)"
+    "worker_preparation": ".work/completion/worker-preparation-1/summary.json (2 groups PASS: normal/recovery and 3 preparation rejection variants)",
+    "grouped_output": ".work/completion/grouped-output-diagnostic/rust-tests.log (101 historical tests, 36 G0 cases, 7 crash points and 95 independent snapshots verified)",
+    "approval_ledger_before": ".work/completion/approval-ledger-before-2/summary.json (P2 reproduced: ledger fenced but approval availability remained true; no reservation/launch)",
+    "approval_ledger_after": ".work/completion/approval-ledger-after/summary.json (3/3 PASS: write-lock health propagation, denied-and-stale, normal/recovery; Core SHA715fa453ab2b010289bf897c26041ab4567c07d679ca0809eb6dd24d345f2bda)"
   },
   "disclosures": [
     "Heartbeat confirms only its authenticated channel health; a stalled business thread with live lease thread remains bounded by absolute 120-second deadline.",
