@@ -6,14 +6,14 @@
   "status": "in_progress",
   "tasks": {
     "T01": "integration worktree created; I04 merged into S1; Observe and audit/source evidence saved in local commit",
-    "T02": "unified workspace, SQLite configuration, complete historical wrappers and verification entry implemented; final candidate regression pending",
+    "T02": "unified workspace, SQLite configuration, original historical wrappers and verification entry implemented; 2244e325 remote passed 19 gates, then failed ui-install; historical and clean-room stages were not reached in that run",
     "T03": "actual runtime policy and typed ledger connected; parameter/native/hard-deny classification tests passed",
-    "T04": "S2-S4 approved; previous 24-group diagnosis passed; suite expanded to 26 groups including approval-stage ledger failure propagation; final same-candidate regression pending",
-    "T05": "I08 candidate and actual invocation/scope/policy audit association implemented; Core 17 unit tests and strict workspace Clippy passed",
-    "T06": "UI/Observe source released; latest 19 UI contracts, 4 native boundary tests, fmt and strict Clippy passed; earlier expanded native diagnostic 17/17 passed; final same-commit rerun pending",
-    "T07": "independent lease runtimes, nonrenewable deadlines and Job lifecycle implemented; prepare-before-spawn, no-ACK autonomous exit and unattested recovery diagnosis passed",
-    "T08": "Observe candidate: 27 tests, 1248 event-v2 records and real GUI passed; final candidate rerun pending",
-    "T09": "C2 adapter fixed and tested. Remote 16c2bac failed four result-path cases (22/26 PASS). Remote 64d62f4 diagnostic failed earlier at preparation (0/4), while the same source passed locally (4/4). Preparation stage, retained-process exit and initial lease exchange diagnostics added without changing deadlines. Full same-candidate verification remains pending.",
+    "T04": "S2-S4 approved; strict Cancel execution/generation/reason/original-deadline contract implemented and independently reviewed. Six new unit tests, strict workspace Clippy and four actual process groups (normal/cancel/cancel-ack-only/expired-before-launch) PASS. Final same-candidate 26-group regression pending.",
+    "T05": "I08 fixed five-field canary passed through actual Core append, DB/WAL scan, same-session reopened native UI and real export in audit-canary-native-4; retained artifacts pass packaging validation; final candidate rerun required. WAL observed after append checkpoint, 0 bytes.",
+    "T06": "20 browser contracts PASS including source-gap/truncated/pruned warnings; 4 native boundary tests and 18 native GUI checks PASS in development diagnostics; final same-commit rerun pending.",
+    "T07": "independent lease runtimes, nonrenewable deadlines and Job lifecycle implemented; 2244e325 sha2-only dev optimization retained all identity checks and deadlines; remote diagnostic 47288986338 passed 9/9 with initial lease exchanges 39-53 ms; final updated-candidate acceptance pending",
+    "T08": "2244e325 remote integrated run passed 27 Observe tests, 1248 event-v2 checks with zero invalid outputs, and all 6 native Observe GUI checks; final updated-candidate rerun pending",
+    "T09": "C2 adapter passed remotely. After 330c899 initial-heartbeat timeouts, 2244e325 diagnostic run 47288986338 passed 9/9; integrated run 47288986362 passed 19 gates and 26/26 process groups, then FAILED ui-install with ENOTCACHED for vite-8.4.1.tgz. Explicit shared npm cache and consistent npm.cmd/cwd preparation fix is not validated by these runs. No final same-candidate P1-A PASS.",
     "T10": "read-only preflight completed; no verified VM rollback environment, I02-B/I07-A NOT-TESTED"
   },
   "owners": {
@@ -22,7 +22,10 @@
     "requirements_progress": "audit/result journal, authorization uncertainty fixes, independent safety review",
     "observe_security_audit": "Observe productization, native Tauri UI, GUI validation"
   },
-  "blockers": [],
+  "blockers": [
+    "Latest verified integrated CI 47288986362 failed ui-install: locked vite-8.4.1.tgz was unavailable in the offline cache; the subsequent cache-preparation fix has no same-commit integrated acceptance evidence yet.",
+    "No single final committed candidate has passed the full integrated pipeline, original historical wrappers, native product GUI and same-HEAD clean-room reproduction with verified remote artifacts."
+  ],
   "formal_accepted_nodes": [
     "I01",
     "I02-A",
@@ -34,6 +37,7 @@
   ],
   "formal_agent_level": "L0",
   "next_actions": [
+    "freeze all reviewed candidate sources, then run the complete same-commit local and remote acceptance",
     "freeze and commit all released candidate sources after final CI/independent review",
     "run tools/verify_completion.py --historical --clean-room from clean committed candidate",
     "verify candidate remote CI conclusion and commit identity; update 27-node/46-AT acceptance mapping from final evidence",
@@ -44,7 +48,7 @@
     "preparation_closure": ".work/completion/preparation-closure-1/summary.json (2 PASS)",
     "ledger": "69 passed, 1 ignored in earlier v6 full suite; 8 preparation-specific tests passed after journal-companion check",
     "core": "17 unit tests passed; latest full workspace strict Clippy passed",
-    "remote_ci": "16c2bac run 47276590042 FAILED at core-processes: normal, observer-missing, forged-worker-success, duplicate-launch. Artifact and all 544 members verified; no final candidate remote PASS",
+    "remote_ci": "Latest verified head 2244e32587b7529d9ff433f0b70deeb48f18faa7: diagnostic 47288986338 SUCCESS 9/9; integrated 47288986362 FAILURE after 19 PASS gates, including 26/26 processes and 6 native Observe GUI checks, at ui-install ENOTCACHED. No final candidate remote PASS.",
     "process_v6_full": ".work/completion/process-v6-full-1/summary.json (24/24 PASS, before final closure/Worker preparation/audit association changes)",
     "worker_preparation": ".work/completion/worker-preparation-1/summary.json (2 groups PASS: normal/recovery and 3 preparation rejection variants)",
     "grouped_output": ".work/completion/grouped-output-diagnostic/rust-tests.log (101 historical tests, 36 G0 cases, 7 crash points and 95 independent snapshots verified)",
@@ -57,12 +61,23 @@
     "remote_failure_analysis": ".work/completion/ci-47276590042/analysis.json (four required result paths end ipc_closed; child cause not observable in original candidate)",
     "worker_finish_diagnostic": ".work/completion/worker-finish-diagnostic-local/summary.json: 64d62f4 local 4/4 PASS; remote run 47282434035 failed all four at propose before this diagnostic boundary",
     "remote_preparation_analysis": ".work/completion/ci-47282434035/analysis.json: exact 64d62f4 artifact and actual EXE SHA verified; propose 11.6-12.0s ipc_closed; no child exit cause observable; full CI 47282433936 intentionally cancelled by root to investigate",
-    "preparation_diagnostic": "initial lease connect/exchange stage, error code and elapsed time returned only on authenticated failure path; Core records failure stage and original-handle exit observation before cleanup; fmt/build/strict workspace Clippy PASS"
+    "preparation_diagnostic": "initial lease connect/exchange stage, error code and elapsed time returned only on authenticated failure path; Core records failure stage and original-handle exit observation before cleanup; fmt/build/strict workspace Clippy PASS",
+    "remote_initial_lease_failure": ".work/completion/ci-47285363581/analysis.json: exact 330c899 diagnostic 0/4; first exchanges 2049/2007/2149/2056 ms exceeded unchanged 2000 ms deadline; seq=0; Broker alive at observation and exit code unknown; full run 47285363531 intentionally cancelled by root",
+    "remote_sha2_fix_diagnostic": ".work/completion/ci-47288986338/analysis.json: exact 2244e325 9/9 PASS; original four first exchanges 39/45/43/45 ms; actual binary SHA256 468ad36ebef458af09d3f01157d0b1e63b4d8c82e43c48332d65829c9fb793ef verified",
+    "remote_sha2_fix_integrated": ".work/completion/ci-47288986362/analysis.json: exact 2244e325 19 gates PASS then ui-install FAIL; 26/26 processes and Observe GUI 6/6 PASS; evidence ZIP SHA256 83f59f1da2c25beaac2386d30bb398f5508692dceb2336497850bba32d383cb8 and all 557 member hashes verified; actual binary SHA256 d7cd1c57ed7f0ef54bfb33ba7e6268984ed49c0fa23c6e92b775d84414b19dd8 verified",
+    "npm_cache_preparation_fix": "Job-wide NPM_CONFIG_CACHE under runner.temp, npm.cmd in ui cwd for online installation and immediate offline verification; pending a new committed-candidate CI run. Online preparation effective cache was not logged in failed run; npm.ps1/npm.cmd divergence is not established as root cause.",
+    "core_ui_canary": ".work/completion/audit-canary-native-4/native.json: PASS 18/18; same-record five-field canary DB/post-shutdown/reopened/UI/export scans PASS, nine authority tables zero; exact actual four artifacts pass validate_audit_canary; Core SHA256 3a4e83e285300422d6d9e437f2d8686429c4d4b4ab1f32327790432930a81a21. WAL 0 bytes after normal checkpoint.",
+    "ui_gap_contract": ".work/completion/ui-gap-contract-20/playwright.json: 20/20 PASS, no unexpected/flaky/skipped; SHA256 2751f5a6ae5bd38eef91aeaad3d26f75a833b7239b61af6253b06f01ba20184f",
+    "packaging_canary": "13 packaging tests PASS, including content/hash/session/ingest/source-sequence/history-boundary tamper rejection; actual native-4 artifacts validated against the same rules.",
+    "strict_cancel_contract": ".work/completion/cancel-contract-process-1/summary.json: 4/4 PASS; Core SHA256 8f81e670324d7ef18d83edd663c9ae540aefffc4e03f2b6d057cc86a586ea007. Six unit tests, fmt and strict workspace/all-targets Clippy PASS; independent read-only review found no remaining blocking defect. Final full regression pending."
   },
   "disclosures": [
     "Heartbeat confirms only its authenticated channel health; a stalled business thread with live lease thread remains bounded by absolute 120-second deadline.",
     "No real Agent, independent file-read syscall trace, OS isolation or production release certification.",
-    "UI supply-chain review occurred after initial prototype execution; reviewed fixed candidate verification remains required."
+    "UI supply-chain review occurred after initial prototype execution; reviewed fixed candidate verification remains required.",
+    "2244e325 diagnostic and integrated runs have different verified binary hashes; each result belongs to its own artifact. Neither covers subsequent cache, canary or other worktree changes."
   ],
+  "last_verified_remote_head": "2244e32587b7529d9ff433f0b70deeb48f18faa7",
+  "final_p1a_pass": false,
   "engineering_milestone_commit": "d62171b"
 }

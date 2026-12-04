@@ -40,6 +40,16 @@
 
 I08 的最终状态应依据 Core 审计失败封锁、正式 UI 回放/设置、Observe 隐私回归和统一验收结果判定，不能只凭上述 14 个模块测试标记整项验收完成。
 
+## 同一记录的 Core、存储、界面与导出验证
+
+`tools/test_ui.py` 与 `ui/tools/native-test.mjs` 新增固定 canary 链。专用 `test_control` Core 只接受无附加内容的 `audit-canary` 请求，在内存生成 command、arguments、URL、diagnostic、tool_result 五项固定假秘密，调用普通 `AuditLog::append`。该入口拒绝 UI bridge 和用户提供的文本，不提议、批准或执行操作；九张授权、准备与执行表在写入前后均须零记录。
+
+测试扫描实际审计数据库、WAL、Core 输出和历史响应，停止首个 Core 后重新扫描；原生 UI 在同一专用 TEMP 会话中启动新 Core，筛选相同入库序号，展开脱敏事件，再通过 Windows UIA 调用实际导出按钮。保留页面、原始导出字节与 SHA-256；打包门禁还核对会话、来源序号、历史结构校验边界和对应事件。扫描覆盖 UTF-8、UTF-16LE 与 UTF-16BE，失败诊断不输出假秘密原文。
+
+2026-12-04 开发诊断 `.work/completion/audit-canary-native-4/native.json` 为 18/18 PASS，实际四份 canary/UI/导出证据通过打包器校验，九表均为零。Core SHA-256 为 `3a4e83e285300422d6d9e437f2d8686429c4d4b4ab1f32327790432930a81a21`。此前 UIA 可见性失败保留；此结果不覆盖后续代码改动，最终仍须同提交统一重跑。
+
+WAL 扫描发生在普通 append 已执行 checkpoint 之后，本次实测为 0 字节；这不是对未 checkpoint 的有效 WAL 帧的端到端扫描。diagnostic/tool_result 是送入普通审计写入器的固定字段，不冒充真实 stderr 或工具返回。真实 Agent 的日志采集和全字段覆盖仍不在本次范围内。
+
 ## 补充：受限 Result 与恢复 API
 
 经本轮集成要求新增可选 `005-p1a-results.sql`；冻结的 001–004 迁移保持原字节，旧 `create_s` 仍创建 v4，只有 `Ledger::enable_results()` 显式升级为 v5。`SCommand::RecordResult` 通过同一 Writer 在独立事务中写入结果、request、launch/grant 绑定及 audit-v2 MAC；原 G0 的 consumed 见证和未知执行行不重写。v5 结果表是补充的执行事实日志，不是授权入口。

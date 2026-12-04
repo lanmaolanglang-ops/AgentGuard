@@ -25,6 +25,21 @@ def archive_of(files):
 
 
 def binary_evidence(core_hash, ui_hash):
+    export_page = {"format": "agentguard-redacted-audit-page-v1", "authorization_available": False,
+                   "read_only": True, "partial_page": True,
+                   "entries": [{"ingest_seq": 2, "verification": "historical_structure_only",
+                                "event": {"event_type": "task.updated", "execution_state": "unknown"},
+                                "explanation": {"verified_facts": [], "unknown": []}}]}
+    export_sha = package.digest(json.dumps(export_page).encode())
+    ui_page = {
+        "format": "agentguard-synthetic-audit-ui-v1", "session": "synthetic-session",
+        "text": "synthetic redacted page", "ingest_seq": 2, "presented_same_ingest": True,
+        "verification": "historical_structure_only",
+        "record": {"receipt": {"ingest_seq": 2}, "verification": "historical_structure_only",
+                   "event": {"event_type": "task.updated", "execution_state": "unknown", "source": {"sequence": 2}},
+                   "explanation": {"verified_facts": [], "unknown": []}},
+    }
+    ui_sha256 = package.digest(json.dumps(ui_page).encode())
     return {
         "core-processes/summary.json": {
             "status": "PASS", "exe_sha256": core_hash,
@@ -32,7 +47,21 @@ def binary_evidence(core_hash, ui_hash):
             "real_agents_tested": False, "os_isolation_verified": False,
         },
         "product-gui/tests.json": {"result": "PASS", "contract_only": False},
-        "product-gui/native.json": {"result": "PASS", "checks": sorted(package.NATIVE_CHECKS), "errors": []},
+        "product-gui/native.json": {"result": "PASS", "checks": sorted(package.NATIVE_CHECKS), "errors": [], "session": "synthetic-session"},
+        "product-gui/native-audit-canary.json": {
+            "result": "PASS", "same_session": True, "session": "synthetic-session", "core_sha256": core_hash,
+            "coverage": ["command", "arguments", "url", "diagnostic", "tool_result"], "canary_count": 5, "canary_hits": 0, "ingest_seq": 2, "source_sequence": 2,
+            "live": {"files_scanned": 3, "wal_present": True, "canary_hits": 0},
+            "post_shutdown": {"files_scanned": 1, "canary_hits": 0}, "reopened": {"files_scanned": 3, "canary_hits": 0},
+            "ui": {"checked": True, "canary_hits": 0, "sha256": ui_sha256, "presented_same_ingest": True},
+            "export": {"checked": True, "canary_hits": 0, "sha256": export_sha, "includes_same_ingest": True},
+            "historical_verification": "historical_structure_only",
+            "authority_counts_before": {"grants": 0, "reservations": 0, "launches": 0},
+            "authority_counts_after": {"grants": 0, "reservations": 0, "launches": 0},
+        },
+        "product-gui/native-exported-audit-page.json": export_page,
+        "product-gui/native-export-verification.json": {"sha256": export_sha},
+        "product-gui/native-audit-canary-ui.json": ui_page,
         "product-gui/native-binaries.json": [
             {"path": "C:\\test\\agentguard-core.exe", "sha256": core_hash},
             {"path": "C:\\test\\agentguard-desktop.exe", "sha256": ui_hash},
@@ -137,6 +166,20 @@ class PackagingBoundaries(unittest.TestCase):
                 with binary_archive(evidence) as archive, patch.object(package, "sha", side_effect=[core_hash, ui_hash]), self.assertRaisesRegex(RuntimeError, "retained exactly"):
                     package.validate_binaries(archive, manifest, Path("core"), Path("ui"))
 
+    def test_audit_canary_requires_same_session_full_chain_and_zero_authority(self):
+        core_hash, ui_hash = "a" * 64, "b" * 64
+        evidence = binary_evidence(core_hash, ui_hash)
+        for replacement in ({"session": "other"}, {"core_sha256": "c" * 64},
+                            {"coverage": ["command"]}, {"canary_hits": 1}, {"live": {"files_scanned": 1, "canary_hits": 0}},
+                            {"post_shutdown": {"files_scanned": 0, "canary_hits": 0}},
+                            {"ui": {"checked": False}}, {"export": {"checked": False}},
+                            {"authority_counts_after": {"grants": 1, "reservations": 0, "launches": 0}},
+                            {"historical_verification": "verified_with_current_key"}):
+            changed = deepcopy(evidence)
+            changed["product-gui/native-audit-canary.json"].update(replacement)
+            with binary_archive(changed) as archive, patch.object(package, "sha", side_effect=[core_hash, ui_hash]), self.assertRaises(RuntimeError):
+                package.validate_binaries(archive, binary_manifest(core_hash, ui_hash), Path("core"), Path("ui"))
+
     def test_nested_clean_reproduction_must_be_complete_and_same_head(self):
         head = "a" * 40
         good = {"result": "PASS", "dirty": False, "head": head,
@@ -156,6 +199,75 @@ class PackagingBoundaries(unittest.TestCase):
             archive.writestr("SHA256SUMS", f"{'f' * 64}  summary.json\n")
         with archive_of({"clean-reproduction.zip": corrupt.getvalue()}) as archive, self.assertRaisesRegex(RuntimeError, "member changed"):
             package.validate_clean_reproduction(archive, head)
+
+    def test_retained_canary_surfaces_and_target_event_are_checked(self):
+        core_hash, ui_hash = "a" * 64, "b" * 64
+        evidence = binary_evidence(core_hash, ui_hash)
+        for variant in ("export-bytes", "ui-bytes", "reported-hash", "export-check-hash",
+                        "wrong-ingest", "wrong-event", "wrong-format", "writable", "missing-explanation"):
+            changed = deepcopy(evidence)
+            report = changed["product-gui/native-audit-canary.json"]
+            exported = changed["product-gui/native-exported-audit-page.json"]
+            if variant == "ui-bytes":
+                changed["product-gui/native-audit-canary-ui.json"]["text"] = "different"
+            elif variant == "reported-hash":
+                report["export"]["sha256"] = "e" * 64
+            elif variant == "export-check-hash":
+                changed["product-gui/native-export-verification.json"]["sha256"] = "e" * 64
+            elif variant == "wrong-ingest":
+                report["ingest_seq"] = 3
+            else:
+                if variant == "export-bytes": exported["extra"] = True
+                if variant == "wrong-event": exported["entries"][0]["event"]["event_type"] = "session.started"
+                if variant == "wrong-format": exported["format"] = "not-an-audit-export"
+                if variant == "writable": exported["read_only"] = False
+                if variant == "missing-explanation": exported["entries"][0].pop("explanation")
+                if variant != "export-bytes":
+                    new_hash = package.digest(json.dumps(exported).encode())
+                    report["export"]["sha256"] = new_hash
+                    changed["product-gui/native-export-verification.json"]["sha256"] = new_hash
+            with self.subTest(variant=variant), binary_archive(changed) as archive, patch.object(package, "sha", side_effect=[core_hash, ui_hash]), self.assertRaises(RuntimeError):
+                package.validate_binaries(archive, binary_manifest(core_hash, ui_hash), Path("core"), Path("ui"))
+
+    def test_retained_ui_metadata_and_record_cannot_rebind_canary_evidence(self):
+        core_hash, ui_hash = "a" * 64, "b" * 64
+        evidence = binary_evidence(core_hash, ui_hash)
+        variants = (
+            ("format", ("format",), "unrelated-ui"),
+            ("session", ("session",), "another-session"),
+            ("ingest", ("ingest_seq",), 999),
+            ("boolean-ingest", ("ingest_seq",), True),
+            ("presented", ("presented_same_ingest",), False),
+            ("verification", ("verification",), "current_activation_mac"),
+            ("text", ("text",), ""),
+            ("record", ("record",), None),
+            ("record-receipt", ("record", "receipt"), {}),
+            ("record-ingest", ("record", "receipt", "ingest_seq"), 999),
+            ("record-verification", ("record", "verification"), "current_activation_mac"),
+            ("record-event", ("record", "event", "event_type"), "session.started"),
+            ("record-execution", ("record", "event", "execution_state"), "succeeded"),
+            ("record-source", ("record", "event", "source", "sequence"), 999),
+            ("record-explanation", ("record", "explanation"), {}),
+        )
+        for name, path, replacement in variants:
+            changed = deepcopy(evidence)
+            ui = changed["product-gui/native-audit-canary-ui.json"]
+            target = ui
+            for field in path[:-1]:
+                target = target[field]
+            target[path[-1]] = replacement
+            changed["product-gui/native-audit-canary.json"]["ui"]["sha256"] = package.digest(json.dumps(ui).encode())
+            with self.subTest(variant=name), binary_archive(changed) as archive, self.assertRaises(RuntimeError):
+                package.validate_audit_canary(archive, changed["product-gui/native.json"], core_hash)
+        for name in ("presented_same_ingest", "source_sequence"):
+            changed = deepcopy(evidence)
+            report = changed["product-gui/native-audit-canary.json"]
+            if name == "presented_same_ingest":
+                report["ui"][name] = False
+            else:
+                report[name] = 999
+            with self.subTest(report_field=name), binary_archive(changed) as archive, self.assertRaises(RuntimeError):
+                package.validate_audit_canary(archive, changed["product-gui/native.json"], core_hash)
 
     def test_filtered_evidence_retains_original_and_derived_digests(self):
         with tempfile.TemporaryDirectory(prefix="agentguard-package-test-") as temp:

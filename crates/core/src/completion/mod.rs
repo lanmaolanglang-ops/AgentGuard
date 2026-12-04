@@ -1,5 +1,6 @@
 //! Approved P1-A fixed-recipe integration. No real Agent or arbitrary command entry.
 pub mod authorization;
+pub mod cancel;
 pub mod control;
 pub mod execution;
 pub mod fixture;

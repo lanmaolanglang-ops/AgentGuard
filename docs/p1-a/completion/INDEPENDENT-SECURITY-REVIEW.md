@@ -20,6 +20,10 @@
 
 ## 已确认的代码约束
 
+补充复核发现原 Cancel 通道仅携带 operation_id/launch_id 并回显 ACK，没有完整表达冻结 Broker 合同要求的 execution_id、generation、原因和截止时间。现新增严格类型：execution_id 绑定真实 Launch UUID，generation 绑定 Core epoch、OS boot、prepared/Broker/Worker 实例，原因限制为枚举，双时钟截止时间精确沿用原 Launch。Broker 从独立认证的 Launch 通道取得绑定，不从 Cancel 补值；缺失、未知字段、错误实例或期限、过期、非规范 UUID 和伪造停止 ACK 均拒绝。无效或超时消息不跳过 Core 原持有 Job 的独立终止与停止核验。
+
+2026-12-04 新增 Cancel 六项单元测试、fmt、严格 workspace/all-targets Clippy 通过。新构建实际执行 normal、cancel、cancel-ack-only、expired-before-launch 四组均通过，证据 `.work/completion/cancel-contract-process-1/summary.json`，Core SHA-256 `8f81e670324d7ef18d83edd663c9ae540aefffc4e03f2b6d057cc86a586ea007`。这些是开发诊断，最终完整 26 组、原生 UI、历史与干净复现仍须绑定同一提交。Tokio 只为一次性异步通道启用现有固定版本的 sync feature，未新增依赖或改锁。
+
 - `PreparedScope` 的允许入口仅为固定 `file.read.v1`，不接受命令、脚本或网络；完整操作快照采用 typed encoding 绑定决策摘要，目标、运行身份、manifest 和工作目录变化使旧快照不可继续批准。
 - 文件和目录打开后保留真实句柄，Windows share mode 仅共享读取；拒绝 reparse 和多链接文件。固定输入内容与摘要在准备及执行时核对。该判断不替代实际对象替换负例。
 - 普通 Broker/Worker/Observer 通道要求实际 OS peer PID 匹配已启动进程，并重验创建时间、令牌和镜像；每连接 challenge、role、sequence 检查和有界帧仍有效。

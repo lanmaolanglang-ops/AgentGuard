@@ -197,6 +197,27 @@ struct State {
     session: PathBuf,
     control_mode: &'static str,
 }
+
+#[derive(Clone, Copy)]
+enum AuditContent {
+    Runtime,
+    FixedCanary,
+}
+
+fn fixed_audit_canary(event: &mut Value) {
+    // Synthetic in-memory values only. The control request supplies no content,
+    // and the ordinary audit writer must redact them before persistence.
+    event["command"] = json!("AG_I08_E2E_COMMAND_FAKE_KEY_20261204");
+    event["arguments"] = json!({
+        "token": "AG_I08_E2E_ARGS_FAKE_KEY_20261204",
+        "url": "https://example.invalid/?token=AG_I08_E2E_URL_FAKE_KEY_20261204",
+    });
+    event["extensions"] = json!({
+        "diagnostic.stderr": "AG_I08_E2E_DIAGNOSTIC_FAKE_KEY_20261204",
+        "diagnostic.tool_result": "AG_I08_E2E_TOOL_RESULT_FAKE_KEY_20261204",
+    });
+}
+
 fn bind_audit_context(
     event: &mut Value,
     kind: &str,
@@ -230,6 +251,20 @@ fn bind_audit_context(
 
 impl State {
     fn audit_event(&mut self, kind: &str, entry: Option<&Entry>) -> Result<()> {
+        self.audit_event_with_content(kind, entry, AuditContent::Runtime)
+            .map(|_| ())
+    }
+    fn audit_event_with_content(
+        &mut self,
+        kind: &str,
+        entry: Option<&Entry>,
+        content: AuditContent,
+    ) -> Result<agentguard_audit::Receipt> {
+        if matches!(content, AuditContent::FixedCanary)
+            && (self.control_mode != "test_control" || entry.is_some() || kind != "task.updated")
+        {
+            return Err(error("test_scenario_scope"));
+        }
         // A failed or ambiguous state change must never fabricate a transition.
         // Keep it as a status observation until the ledger confirms the state.
         let kind = if kind.starts_with("grant.")
@@ -312,8 +347,11 @@ impl State {
             }
             event["extensions"] = json!({"diagnostic.scope":"approved_fixed_fixture"});
         }
+        if matches!(content, AuditContent::FixedCanary) {
+            fixed_audit_canary(&mut event);
+        }
         match self.audit.append(&event, now_ms() as i64) {
-            Ok(_) => Ok(()),
+            Ok(receipt) => Ok(receipt),
             Err(_) => {
                 self.last_error = Some("audit_unavailable".into());
                 Err(error("audit_unavailable"))
@@ -529,7 +567,7 @@ impl State {
     async fn handle(&mut self, request: Value, context: (Uuid, Uuid)) -> Result<Value> {
         let op = request["op"].as_str().ok_or_else(|| error("control_op"))?;
         let fields: &[&str] = match op {
-            "status" | "shutdown" => &["op"],
+            "status" | "shutdown" | "audit-canary" => &["op"],
             "propose" => &["op", "scenario"],
             "approve" => &["op", "operation_id", "snapshot_digest", "intent_id"],
             "deny" | "cancel" | "withhold-heartbeat" => &["op", "operation_id"],
@@ -545,6 +583,18 @@ impl State {
         }
         match op {
             "status" => Ok(self.status()),
+            "audit-canary" => {
+                let receipt =
+                    self.audit_event_with_content("task.updated", None, AuditContent::FixedCanary)?;
+                // This observation never calls the authorization or execution
+                // paths. Return only coverage and committed audit counters.
+                Ok(json!({
+                    "events_written": 1,
+                    "coverage": ["command", "arguments", "url", "diagnostic", "tool_result"],
+                    "ingest_seq": receipt.ingest_seq,
+                    "source_sequence": self.sequence,
+                }))
+            }
             "withhold-heartbeat" => {
                 if self.control_mode != "test_control" {
                     return Err(error("test_scenario_scope"));
@@ -874,16 +924,15 @@ impl State {
                 entry.execution_state = "unknown";
                 entry.stage = "cancel_requested";
                 let running = entry.running.as_mut().expect("checked");
-                if let Some(mut channel) = running.cancel.take() {
-                    let command = json!({"op":"cancel","operation_id":entry.prepared.pending.id.to_string(),"launch_id":entry.prepared.pending.launch.to_string()});
-                    if channel.send(&command).await.is_ok()
-                        && let Ok(ack) = channel.receive().await
-                    {
-                        entry.cancel_acknowledged = ack["type"] == "cancel_ack"
-                            && ack["operation_id"] == command["operation_id"]
-                            && ack["launch_id"] == command["launch_id"];
-                        let _ = channel.send(&json!({"received":true})).await;
-                    }
+                // Expired/invalid cancellation or ACK closes only the message
+                // path. Core still stops and observes its own Job below.
+                if let Some(mut channel) = running.cancel.take()
+                    && let Ok(command) = running.cancel_binding.command()
+                    && channel.send(&command).await.is_ok()
+                    && let Ok(ack) = channel.receive().await
+                {
+                    entry.cancel_acknowledged = running.cancel_binding.accept_ack(ack).is_ok();
+                    let _ = channel.send(&json!({"received":true})).await;
                 }
                 if entry.scenario == "cancel-ack-only" {
                     entry.force_stop_at = Some(monotonic_ms() + 2000);
@@ -1125,6 +1174,112 @@ mod audit_context_tests {
         let fixtures: Vec<Value> =
             serde_json::from_str(include_str!("../../../../fixtures/p0.1.json")).unwrap();
         fixtures.into_iter().find(|item| item["id"] == id).unwrap()["value"].clone()
+    }
+
+    #[tokio::test]
+    async fn fixed_canary_uses_audit_writer_without_accepting_content_or_creating_operations() {
+        let canaries = [
+            "AG_I08_E2E_COMMAND_FAKE_KEY_20261204",
+            "AG_I08_E2E_ARGS_FAKE_KEY_20261204",
+            "AG_I08_E2E_URL_FAKE_KEY_20261204",
+            "AG_I08_E2E_DIAGNOSTIC_FAKE_KEY_20261204",
+            "AG_I08_E2E_TOOL_RESULT_FAKE_KEY_20261204",
+        ];
+        let mut raw = fixture("EV01");
+        fixed_audit_canary(&mut raw);
+        assert_eq!(raw["command"], canaries[0]);
+        assert_eq!(raw["arguments"]["token"], canaries[1]);
+        assert_eq!(
+            raw["arguments"]["url"],
+            format!("https://example.invalid/?token={}", canaries[2])
+        );
+        assert_eq!(raw["extensions"]["diagnostic.stderr"], canaries[3]);
+        assert_eq!(raw["extensions"]["diagnostic.tool_result"], canaries[4]);
+        agentguard_audit::redact_event(&raw).unwrap();
+
+        let session = std::env::temp_dir().join(format!(
+            "agentguard-control-audit-canary-{}",
+            Uuid::new_v4()
+        ));
+        let audit_root = session.join("audit");
+        fs::create_dir(&session).unwrap();
+        fs::create_dir(&audit_root).unwrap();
+        let settings = RetentionPolicy::default();
+        let auth = Authorization::new().unwrap();
+        let ledger_root = auth.root.clone();
+        let ledger_fence = auth.fence.clone();
+        let mut state = State {
+            auth,
+            audit: AuditLog::open(
+                &audit_root,
+                AuditKey::new("control-canary-test", [6; 32], [1; 32]).unwrap(),
+                settings.clone(),
+                now_ms() as i64,
+            )
+            .unwrap(),
+            entries: BTreeMap::new(),
+            sequence: 0,
+            last_error: None,
+            settings,
+            stopping: false,
+            session: session.clone(),
+            control_mode: "ui_bridge",
+        };
+        let context = (Uuid::new_v4(), Uuid::new_v4());
+        assert_eq!(
+            state
+                .handle(json!({"op":"audit-canary"}), context)
+                .await
+                .unwrap_err()
+                .code,
+            "test_scenario_scope"
+        );
+        state.control_mode = "test_control";
+        for field in ["command", "arguments", "url", "path", "event", "scenario"] {
+            let mut request = json!({"op":"audit-canary"});
+            request[field] = json!("caller-supplied-content");
+            assert_eq!(
+                state.handle(request, context).await.unwrap_err().code,
+                "control_fields"
+            );
+        }
+        assert_eq!(state.sequence, 0);
+        assert!(state.audit.replay().unwrap().entries.is_empty());
+        let before = state.status();
+        let reply = state
+            .handle(json!({"op":"audit-canary"}), context)
+            .await
+            .unwrap();
+        assert_eq!(state.status(), before);
+        assert_eq!(state.entries.len(), 0);
+        assert!(!state.stopping);
+        let replay = state.audit.replay().unwrap();
+        assert_eq!(replay.entries.len(), 1);
+        let entry = &replay.entries[0];
+        assert_eq!(
+            reply,
+            json!({
+                "events_written": 1,
+                "coverage": ["command", "arguments", "url", "diagnostic", "tool_result"],
+                "ingest_seq": entry.receipt.ingest_seq,
+                "source_sequence": 1,
+            })
+        );
+        assert_eq!(entry.event["event_type"], "task.updated");
+        assert_eq!(entry.event["source"]["sequence"], 1);
+        assert_eq!(entry.event["execution_state"], "unknown");
+        assert!(entry.event["grant"].is_null());
+        assert!(entry.event["command"].is_null());
+        assert!(entry.event["arguments"].is_null());
+        assert_eq!(entry.verification, "current_activation_mac");
+        let rendered = format!("{}{}", reply, serde_json::to_string(&replay).unwrap());
+        for canary in canaries {
+            assert!(!rendered.contains(canary));
+        }
+        drop(state);
+        for directory in [session, ledger_root, ledger_fence] {
+            fs::remove_dir_all(directory).unwrap();
+        }
     }
 
     #[test]

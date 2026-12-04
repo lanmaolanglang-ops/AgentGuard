@@ -44,6 +44,7 @@ NATIVE_CHECKS = {
     "actual_redacted_page_export", "actual_core_retention_settings", "actual_disconnect_disables_permission",
     "actual_restart_no_authorization_restoration", "historical_replay_explicit_mac_boundary",
     "ui_close_preserves_core_and_reopen_reconnects",
+    "actual_core_audit_canary_redacted_end_to_end",
 }
 FORBIDDEN_PARTS = {".git", ".work", ".venv", "node_modules", "target", "__pycache__",
                    "sessions", "session", "captures", "capture", "raw", "raw-logs", "credentials"}
@@ -179,6 +180,84 @@ def complete_checks(values, expected, message):
             and len(values) == len(expected) and set(values) == expected, message)
 
 
+def validate_audit_canary(archive, native, core_sha):
+    report = json_member(archive, "product-gui/native-audit-canary.json")
+    require(report.get("result") == "PASS" and report.get("same_session") is True
+            and report.get("session") == native.get("session") and bool(native.get("session"))
+            and report.get("core_sha256") == core_sha,
+            "audit canary evidence does not bind the actual Core and UI session")
+    complete_checks(report.get("coverage"), {"command", "arguments", "url", "diagnostic", "tool_result"},
+                    "audit canary field coverage is incomplete")
+    require(report.get("canary_count") == 5 and report.get("canary_hits") == 0,
+            "audit canary scan did not pass")
+    for phase in ("live", "post_shutdown", "reopened"):
+        scan = report.get(phase, {})
+        require(isinstance(scan.get("files_scanned"), int) and scan["files_scanned"] > 0
+                and scan.get("canary_hits") == 0, f"audit canary {phase} scan is incomplete")
+    require(report["live"].get("wal_present") is True, "live audit WAL was not scanned")
+    for surface in ("ui", "export"):
+        scan = report.get(surface, {})
+        require(scan.get("checked") is True and scan.get("canary_hits") == 0
+                and re.fullmatch(r"[0-9a-f]{64}", scan.get("sha256", "")),
+                f"audit canary {surface} scan is incomplete")
+    ui_bytes = archive.read("product-gui/native-audit-canary-ui.json")
+    require(digest(ui_bytes) == report["ui"]["sha256"] and b"AG_I08_E2E_" not in ui_bytes,
+            "retained UI evidence differs from the canary-checked page")
+    ui_evidence = json.loads(ui_bytes)
+    require(isinstance(ui_evidence, dict)
+            and ui_evidence.get("format") == "agentguard-synthetic-audit-ui-v1"
+            and ui_evidence.get("session") == report["session"] == native["session"]
+            and type(report.get("ingest_seq")) is int and report["ingest_seq"] > 0
+            and type(ui_evidence.get("ingest_seq")) is int
+            and ui_evidence["ingest_seq"] == report["ingest_seq"]
+            and report["ui"].get("presented_same_ingest") is True
+            and ui_evidence.get("presented_same_ingest") is True
+            and ui_evidence.get("verification") == "historical_structure_only"
+            and isinstance(ui_evidence.get("text"), str) and bool(ui_evidence["text"]),
+            "retained UI evidence does not bind the presented canary record")
+    ui_record = ui_evidence.get("record")
+    require(isinstance(ui_record, dict)
+            and isinstance(ui_record.get("receipt"), dict)
+            and type(ui_record["receipt"].get("ingest_seq")) is int
+            and ui_record["receipt"]["ingest_seq"] == report["ingest_seq"]
+            and ui_record.get("verification") == ui_evidence["verification"]
+            and isinstance(ui_record.get("event"), dict)
+            and ui_record["event"].get("event_type") == "task.updated"
+            and ui_record["event"].get("execution_state") == "unknown"
+            and isinstance(ui_record["event"].get("source"), dict)
+            and type(report.get("source_sequence")) is int and report["source_sequence"] > 0
+            and type(ui_record["event"]["source"].get("sequence")) is int
+            and ui_record["event"]["source"]["sequence"] == report["source_sequence"]
+            and isinstance(ui_record.get("explanation"), dict)
+            and isinstance(ui_record["explanation"].get("verified_facts"), list)
+            and isinstance(ui_record["explanation"].get("unknown"), list),
+            "retained UI record differs from the committed canary audit event")
+    require(report["export"].get("includes_same_ingest") is True
+            and report.get("historical_verification") == "historical_structure_only",
+            "audit canary replay/export did not retain the actual event and verification boundary")
+    exported_bytes = archive.read("product-gui/native-exported-audit-page.json")
+    require(b"AG_I08_E2E_" not in exported_bytes, "synthetic secret leaked into retained export")
+    export_check = json_member(archive, "product-gui/native-export-verification.json")
+    require(digest(exported_bytes) == report["export"]["sha256"] == export_check.get("sha256"),
+            "retained redacted export differs from the canary-checked export")
+    exported = json.loads(exported_bytes)
+    require(exported.get("format") == "agentguard-redacted-audit-page-v1"
+            and exported.get("read_only") is True and exported.get("partial_page") is True
+            and exported.get("authorization_available") is False
+            and isinstance(report.get("ingest_seq"), int) and report["ingest_seq"] > 0
+            and any(row.get("ingest_seq") == report["ingest_seq"]
+                    and row.get("verification") == "historical_structure_only"
+                    and row.get("event", {}).get("event_type") == "task.updated"
+                    and row.get("event", {}).get("execution_state") == "unknown"
+                    and isinstance(row.get("explanation", {}).get("verified_facts"), list)
+                    and isinstance(row.get("explanation", {}).get("unknown"), list)
+                    for row in exported.get("entries", [])),
+            "retained export omits the actual canary audit record")
+    counts = {"grants": 0, "reservations": 0, "launches": 0}
+    require(report.get("authority_counts_before") == counts and report.get("authority_counts_after") == counts,
+            "audit-only canary created execution authority")
+
+
 def validate_binaries(archive, manifest, core, ui):
     process = json_member(archive, "core-processes/summary.json")
     require(process.get("status") == "PASS" and isinstance(process.get("checks"), list)
@@ -201,6 +280,7 @@ def validate_binaries(archive, manifest, core, ui):
     complete_checks(native.get("checks"), NATIVE_CHECKS,
                     "actual native GUI verification does not contain every unique required check")
     require(native.get("errors") == [], "native GUI evidence contains errors or omits error status")
+    validate_audit_canary(archive, native, core_sha)
     binaries = json_member(archive, "product-gui/native-binaries.json")
     actual = {}
     for row in binaries:

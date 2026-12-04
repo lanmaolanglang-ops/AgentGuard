@@ -13,6 +13,7 @@ jobs:
     env:
       RUSTUP_TOOLCHAIN: '1.97.1'
       PYTHONUTF8: '1'
+      NPM_CONFIG_CACHE: ${{ runner.temp }}/agentguard-npm-cache
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -37,8 +38,15 @@ jobs:
           if (Test-Path ui/src-tauri/Cargo.toml) {
             cargo fetch --locked --manifest-path ui/src-tauri/Cargo.toml
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            npm --prefix ui ci --ignore-scripts
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            Push-Location ui
+            try {
+              npm.cmd ci --ignore-scripts
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+              npm.cmd ci --ignore-scripts --offline
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            } finally {
+              Pop-Location
+            }
           }
       - name: Same-candidate regression, original wrappers and clean reproduction
         run: python -B tools/verify_completion.py --historical --clean-room

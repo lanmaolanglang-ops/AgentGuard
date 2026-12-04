@@ -1,7 +1,7 @@
 import {test,expect,type Page} from '@playwright/test';
 const evidence=process.env.AG_UI_EVIDENCE_DIR||'../.work/completion/ui';
 const operation='81f32390-06a5-4b34-b20e-568604ea70d5';
-async function bridge(page:Page,options:{connected?:boolean;expires?:number;approvalError?:boolean;approvalUnconfirmed?:boolean;risk?:string;target?:string}={}){
+async function bridge(page:Page,options:{connected?:boolean;expires?:number;approvalError?:boolean;approvalUnconfirmed?:boolean;risk?:string;target?:string;historyGaps?:boolean}={}){
   await page.addInitScript(({operation,options})=>{
     const flags={telemetry_verified:false,pre_execution_block_verified:false,parameter_binding_verified:false,single_use_grant_verified:false,os_isolation_verified:false};
     const pending={operation_id:operation,snapshot_digest:'a'.repeat(64),grant_id:'02d4567e-ab85-4e2b-899e-1886294c2cbb',grant_state:'pending',execution_state:'prepared',risk:options.risk||'low',explanation:'已核对固定夹具文件对象。',recipe:'file.read.v1',agent_id:'A01',target:options.target||'本次受控测试文件 input.txt',max_bytes:4096,expires_at_ms:Date.now()+(options.expires??60000),evidence_scope:'approved synthetic fixture',allow_enabled:true,continuous_authorization_available:false};
@@ -23,7 +23,7 @@ async function bridge(page:Page,options:{connected?:boolean;expires?:number;appr
         return {ok:true,result:{operation_id:operation,grant_state:body.op==='approve'?'consumed':'revoked',execution_state:'unknown'}};
       }
       if(body.op==='settings'){state.status.settings={retention_days:body.retention_days,max_bytes:body.max_bytes};return {ok:true,result:state.status.settings};}
-      if(body.op==='history')return {ok:true,result:{read_only:true,authorization_available:false,next_after_ingest:null,source_gaps:[],pruned_segments:0,entries:[{event:{event_type:'tool.proposed',received_at:'2026-12-04T00:00:00Z',risk_level:'low',correlation_id:operation,execution_state:'prepared'},explanation:{version:'zh-audit-1',verified_facts:['固定对象身份已核验'],agent_reason:['<script>window.injected=true</script>'],inference:['尚无结果证据'],unknown:['执行结果未知']},receipt:{ingest_seq:1,segment_id:'synthetic',sequence:1,event_digest:'a'.repeat(64),chain_mac:'b'.repeat(64),duplicate:false},verification:'historical_structure_only'}]}};
+      if(body.op==='history')return {ok:true,result:{read_only:true,authorization_available:false,next_after_ingest:null,source_gaps:options.historyGaps?[{source_instance:'73d2b0e3-f9a3-41ce-a579-c5e4bf89cf24',first_missing:2,last_missing:4},{source_instance:'73d2b0e3-f9a3-41ce-a579-c5e4bf89cf24',first_missing:7,last_missing:8}]:[],source_gaps_truncated:options.historyGaps===true,pruned_segments:options.historyGaps?3:0,entries:[{event:{event_type:'tool.proposed',received_at:'2026-12-04T00:00:00Z',risk_level:'low',correlation_id:operation,execution_state:'prepared'},explanation:{version:'zh-audit-1',verified_facts:['固定对象身份已核验'],agent_reason:['<script>window.injected=true</script>'],inference:['尚无结果证据'],unknown:['执行结果未知']},receipt:{ingest_seq:1,segment_id:'synthetic',sequence:1,event_digest:'a'.repeat(64),chain_mac:'b'.repeat(64),duplicate:false},verification:'historical_structure_only'}]}};
       return {ok:true,result:pending};
     }};
   },{operation,options});
@@ -163,6 +163,23 @@ test('history renders separate evidence classes as text and contains no permit a
   expect(await page.evaluate(()=>(window as any).injected)).toBeUndefined();
   await expect(page.getByRole('button',{name:'仅允许这一次'})).toHaveCount(0);
   for(const name of ['已验证事实','Agent 的说法','系统推断','仍未知'])await expect(page.getByText(name,{exact:true})).toBeVisible();
+});
+test('history discloses source gaps truncation and pruned segments without granting authority',async({page})=>{
+  await bridge(page,{historyGaps:true});await page.goto('/');await page.getByRole('button',{name:'操作历史',exact:true}).click();
+  await expect(page.getByText('来源事件存在 2 处缺口；不能据此推断没有发生操作。',{exact:true})).toBeVisible();
+  await expect(page.getByText('缺口列表已达到显示限制。',{exact:true})).toBeVisible();
+  await expect(page.getByText('3 个观察记录段已按留存策略清理；当前回放不代表完整历史。',{exact:true})).toBeVisible();
+  await expect(page.getByText('只读回放 · 不恢复许可 · 不执行原操作',{exact:true})).toBeVisible();
+  await expect(page.getByRole('article',{name:'只读审计记录'})).toBeVisible();
+  await expect(page.getByText('历史结构校验通过；未用本次启动密钥验证历史 MAC。',{exact:true})).toBeVisible();
+  for(const name of ['仅允许这一次','撤销尚未消费的授权','取消在途操作'])await expect(page.getByRole('button',{name,exact:true})).toHaveCount(0);
+  await page.getByRole('button',{name:'刷新记录',exact:true}).click();
+  await expect(page.getByRole('button',{name:'刷新记录',exact:true})).toBeEnabled();
+  await expect(page.getByText('来源事件存在 2 处缺口；不能据此推断没有发生操作。',{exact:true})).toBeVisible();
+  const calls=await page.evaluate(()=>(window as any).auditTest.calls);
+  expect(calls.filter((call:any)=>call?.op==='history')).toEqual([{op:'history',after:0},{op:'history',after:0}]);
+  expect(calls.every((call:any)=>['status','history'].includes(call?.op))).toBe(true);
+  await page.screenshot({path:`${evidence}/history-gaps-contract.png`,fullPage:true});
 });
 test('retention settings submit actual core fields',async({page})=>{
   await bridge(page);await page.goto('/');await page.getByRole('button',{name:'设置',exact:true}).click();

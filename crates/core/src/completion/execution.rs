@@ -1,6 +1,6 @@
 use super::{
     authorization::{Authorization, Pending, PreparationPermit},
-    checked, error,
+    cancel, checked, error,
     fixture::{self, PreparedRead},
     lease,
     process::{Process, current_exe},
@@ -28,6 +28,7 @@ pub struct PreparedExecution {
     pub root: PathBuf,
     pub prepared_evidence: Value,
     cancel: Option<ServerChannel>,
+    cancel_generation: cancel::Generation,
     pub lease_withhold: Arc<AtomicBool>,
 }
 pub struct RunningExecution {
@@ -35,6 +36,7 @@ pub struct RunningExecution {
     pub receiver: Receiver<Result<Value>>,
     pub root: PathBuf,
     pub cancel: Option<ServerChannel>,
+    pub cancel_binding: cancel::Binding,
 }
 
 pub async fn prepare(auth: &Authorization, scenario: &str) -> Result<PreparedExecution> {
@@ -220,6 +222,13 @@ async fn prepare_registered(
     }
     phase = "attestation";
     let pending = auth.attest(operation, peer, permit)?;
+    let cancel_generation = cancel::Generation::new(
+        auth.epoch.core.0,
+        auth.boot,
+        pending.preparation.id,
+        pending.preparation.peer.broker_instance,
+        pending.preparation.peer.worker_instance,
+    );
     let evidence = json!({"broker":channel.peer.evidence(),"worker":worker.evidence(),"os_isolation_verified":false,"root":root.to_string_lossy(),"scenario":scenario,
         "object_evidence_source":"broker_independent_retained_handles","worker_claim_matched":true,
             "pending_committed_before_spawn":true,"proposal_digest":agentguard_protocol::crypto::hex(&permit.proposal_digest),
@@ -236,6 +245,7 @@ async fn prepare_registered(
         root,
         prepared_evidence: evidence,
         cancel: Some(cancel),
+        cancel_generation,
         lease_withhold,
     })
     }.await;
@@ -272,6 +282,11 @@ impl PreparedExecution {
             "expected_target":self.pending.operation["targets"][0],"deadline_ms":metadata.deadline.utc.unix_millis(),
             "deadline_monotonic_ms":metadata.deadline.monotonic_ms,
             "os_boot_id":Uuid::from_bytes(metadata.activation.os_boot.0).to_string()});
+        let cancel_binding = cancel::Binding::from_launch(
+            &command,
+            self.cancel_generation.clone(),
+            self.pending.id,
+        )?;
         // Closed fixture fault: a deadline made stale must never reach the recipe.
         if self.prepared_evidence["scenario"] == "expired-before-launch" {
             command["deadline_monotonic_ms"] =
@@ -314,6 +329,7 @@ impl PreparedExecution {
             receiver,
             root: self.root.clone(),
             cancel: self.cancel.take(),
+            cancel_binding,
         })
     }
     pub async fn close(&mut self) -> Result<()> {
@@ -472,18 +488,31 @@ pub async fn broker(
         return Err(error("worker_prepared_evidence"));
     }
     let cancel_name = cancel_pipe.to_owned();
+    let cancel_generation = cancel::Generation::new(
+        parse_id("core_epoch")?,
+        boot,
+        parse_id("prepared_id")?,
+        instance,
+        worker_instance,
+    );
+    let (cancel_binding_tx, cancel_binding_rx) = tokio::sync::oneshot::channel::<cancel::Binding>();
     let cancel_task = tokio::spawn(async move {
         let mut channel = ClientChannel::connect(&cancel_name, parent, "cancel").await?;
         let request = channel
             .request_wait(json!({"type":"cancel_ready"}), Duration::from_secs(120))
             .await?;
-        if request["op"] != "cancel" {
-            return Err(error("cancel_command"));
-        }
-        let _ = channel
-            .request(json!({"type":"cancel_ack","launch_id":request["launch_id"],
-            "operation_id":request["operation_id"],"termination_confirmed":false}))
-            .await?;
+        // Preparation needs this channel connected before Launch. The binding
+        // arrives only from the separate authenticated Launch path, never from
+        // the cancellation packet, and waiting cannot extend its deadline.
+        let binding = checked(
+            checked(
+                tokio::time::timeout(Duration::from_secs(2), cancel_binding_rx).await,
+                "cancel_launch_wait",
+            )?,
+            "cancel_launch_binding",
+        )?;
+        let acknowledgement = binding.acknowledge(request)?;
+        let _ = channel.request(acknowledgement).await?;
         Ok::<(), agentguard_protocol::ProtocolError>(())
     });
     let runtime = json!({"product":"agentguard-approved-fixture-worker","version":env!("CARGO_PKG_VERSION"),
@@ -522,6 +551,12 @@ pub async fn broker(
     if command["expected_target"] != broker_prepared.target || !launch_current(&command)? {
         return Err(error("launch_target"));
     }
+    let cancel_binding =
+        cancel::Binding::from_launch(&command, cancel_generation, parse_id("operation_id")?)?;
+    checked(
+        cancel_binding_tx.send(cancel_binding),
+        "cancel_launch_channel",
+    )?;
     worker_channel.send(&command).await?;
     let mut outcome = worker_channel.receive().await?;
     if outcome["type"] == "started" {

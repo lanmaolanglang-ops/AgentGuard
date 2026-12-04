@@ -15,7 +15,22 @@ cargo test --workspace --locked --offline
 python -B tools/verify_completion.py --historical --clean-room
 ```
 
-Tauri 存在时先执行 `cargo fetch --locked --manifest-path ui/src-tauri/Cargo.toml` 和 `npm --prefix ui ci --ignore-scripts` 填充固定依赖缓存。统一验证默认离线，验证程序不读取真实 Agent 会话。
+Tauri 存在时先执行 `cargo fetch --locked --manifest-path ui/src-tauri/Cargo.toml`。npm 在线准备、离线门禁和 clean-room 必须继承同一个明确的 `NPM_CONFIG_CACHE`；使用同一个 `npm.cmd`，并在 `ui` 工作目录在线安装后立即验证离线重装：
+
+```powershell
+$env:NPM_CONFIG_CACHE = Join-Path ([System.IO.Path]::GetTempPath()) 'agentguard-npm-cache'
+Push-Location ui
+try {
+    npm.cmd ci --ignore-scripts
+    if ($LASTEXITCODE -ne 0) { throw 'npm online preparation failed' }
+    npm.cmd ci --ignore-scripts --offline
+    if ($LASTEXITCODE -ne 0) { throw 'npm offline preparation check failed' }
+} finally {
+    Pop-Location
+}
+```
+
+CI 的对应缓存位于 `${{ runner.temp }}/agentguard-npm-cache`。这是 `2244e325` 完整 CI 在 `ui-install` 出现 ENOTCACHED 后加入的准备修复，尚无包含该修复的同提交完整验收结果；不得去掉 `--offline` 或忽略安装失败。验证程序不读取真实 Agent 会话。
 
 本机已核验的 Python 解释器为 `D:\AgentGuard\.venv\Scripts\python.exe`，版本 3.14.6，已包含 `requirements-ci.lock` 的依赖。默认 `D:\python\python.exe` 缺少 jsonschema，不应直接代替。提交候选并确认工作区干净后，在候选工作区执行：
 
@@ -23,7 +38,9 @@ Tauri 存在时先执行 `cargo fetch --locked --manifest-path ui/src-tauri/Carg
 & 'D:\AgentGuard\.venv\Scripts\python.exe' -B tools/verify_completion.py --historical --clean-room
 ```
 
-开发诊断可用同一解释器加 `--allow-dirty`，但不要同时加 `--clean-room`。近期单轮固定进程诊断每组约 20–75 秒；完整进程组、原生 UI、原历史包装及干净 checkout 会分别重跑，完整命令可能需要 30–60 分钟或更久，冷构建与新增用例会改变耗时。此估计不构成通过结果。
+开发诊断可用同一解释器加 `--allow-dirty`，但不要同时加 `--clean-room`。`2244e325` 远端完整进程套件 26 组实测约 208 秒，其中含真实 60 秒到期用例；原生 UI、原历史包装及干净 checkout 还会分别运行，不能由此推算完整命令耗时或结果。
+
+截至本次记录，`2244e32587b7529d9ff433f0b70deeb48f18faa7` 的远端诊断 CI `47288986338` 为 9/9 PASS；完整 CI `47288986362` 在前 19 项门禁通过后因 `ui-install` ENOTCACHED 失败，后续产品 UI、原历史包装和 clean-room 未运行。缓存修复与正在调试的隐私 canary 尚未获得同提交完整验收，P1-A 仍无最终 PASS。原始证据、哈希和测量边界见 [LEASE-PERFORMANCE-FIX.md](LEASE-PERFORMANCE-FIX.md)。
 
 `verify_completion.py` 要求候选提交及工作区干净；每次输出 `.work/completion/<提交>-<随机标识>.zip`、SHA-256 清单及逐门禁日志。`--allow-dirty` 仅用于开发，结果明确标记 DEVELOPMENT PASS，不能作为交付证据。`--clean-room` 从同一提交建立短路径干净 checkout，重新冷构建并完整运行统一门禁；记录实际位置，不删除或重置已有用户工作区。
 
